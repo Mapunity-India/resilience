@@ -145,6 +145,46 @@ td.h{font-weight:600;white-space:nowrap}
 .wk em{font-style:normal;font-family:var(--mono);font-size:10.5px;letter-spacing:.5px;color:var(--muted);opacity:.8;margin-left:auto;flex:none;padding-top:2px}
 @media (max-width:1000px){.plan{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:700px){.plan{grid-template-columns:1fr}}
+.firstrow{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin:0 0 16px;align-items:stretch}
+.climate{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px 10px}
+.res{background:#fff;border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
+.res__head{background:#f2eee6;border-bottom:1px solid var(--line);padding:12px 16px 11px}
+.res__body{padding:10px 16px 12px;display:flex;flex-direction:column;flex:1}
+.res .card__t{margin:0 0 3px;font-size:12.5px;color:#6b655d}
+.res__top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:-7px 0 2px}
+.res__name{font-family:var(--display);font-size:24px;line-height:1.15;color:var(--ink)}
+.res__big{font-family:var(--display);font-size:35px;line-height:1;color:var(--accent);flex:none}
+.res__sub{font-size:14px;color:var(--muted);margin:0}
+.res__row{display:grid;grid-template-columns:1fr auto;gap:10px;padding:7px 0;border-top:1px solid #f1ece3}
+.res__col{display:flex;flex-direction:column;gap:2px;min-width:0}
+.res__col--r{align-items:flex-end;text-align:right}
+.res__l2{font-family:var(--mono);font-size:11.5px;letter-spacing:.3px;color:var(--muted)}
+.res__row:first-of-type{border-top:none;padding-top:2px}
+.res__n{flex:1;font-weight:600;font-size:14.5px}
+.res__p{font-size:14.5px;font-weight:600;color:var(--ink)}
+.res__lv{font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap}
+.res__src{font-family:var(--mono);font-size:10.5px;letter-spacing:.4px;color:var(--muted);opacity:.8;
+ margin:10px 0 0;padding-top:8px;border-top:1px solid #f1ece3;line-height:1.5}
+.res__f{font-family:var(--mono);font-size:10px;color:var(--muted);opacity:.85;white-space:nowrap}
+@media (max-width:900px){.firstrow{grid-template-columns:1fr}}
+.climate svg{width:100%;height:auto;display:block}
+.climate__head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 6px}
+.climate__t{font-family:var(--mono);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;
+ color:var(--accent);font-weight:700}
+.climate__key{font-family:var(--mono);font-size:10.5px;letter-spacing:.6px;color:var(--muted);opacity:.85}
+.climate__key{white-space:nowrap}
+.season{margin:1px 0 2px;padding-top:12px;border-top:1px solid #efe9df}
+.season__h{display:flex;align-items:baseline;gap:10px;margin:0 0 6px}
+.season__t{font-family:var(--mono);font-size:10.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);flex:1}
+.season__b{font-family:var(--mono);font-size:10px;color:var(--muted);opacity:.7}
+.srow{display:grid;grid-template-columns:130px 1fr 108px;gap:10px;align-items:center;padding:3px 0}
+.srow__n{font-size:13.5px;color:var(--ink)}
+.srow__bar{position:relative;height:14px;background:#f1ece3;border-radius:3px;overflow:hidden}
+.srow__fill{position:absolute;left:0;top:0;bottom:0;background:#9dc4e0;border-radius:3px}
+.srow__mark{position:absolute;top:-2px;bottom:-2px;width:2px;background:#8a3f14}
+.srow__v{font-family:var(--mono);font-size:12px;text-align:right;color:var(--muted)}
+.srow__v b{color:var(--accent);font-weight:700}
+.climate__key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
 .footrule{margin:36px -24px 34px;height:2px;box-sizing:content-box;
  border-top:4px solid #205800;border-bottom:4px solid #60a000}
 .measured{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
@@ -277,7 +317,99 @@ function cityPage(c){
            '<span class="n">' + esc(l.n) + '</span></div>';
   }).join('');
 
-  return '<div class="top">' + map +
+  var climate = '';
+  if (c.climate && c.climate.rain && c.climate.rain.length === 12){
+    var cl = c.climate, W = 660, H = 170, top = 12, base = 138, bw = 26;
+    var rainMax = Math.max.apply(null, cl.rain) * 1.15;
+    var tHi = 40, tLo = 10;
+    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    function yRain(v){ return base - (v / rainMax) * (base - top); }
+    function yTemp(v){ return base - ((v - tLo) / (tHi - tLo)) * (base - top); }
+    var slot = W / 12;
+    var bars = '', labels = '', tmaxPts = [], tminPts = [];
+    cl.rain.forEach(function(v, i){
+      var cx = slot * i + slot / 2;
+      bars += '<rect x="' + (cx - bw/2).toFixed(1) + '" y="' + yRain(v).toFixed(1) + '" width="' + bw +
+              '" height="' + (base - yRain(v)).toFixed(1) + '" rx="2" fill="#9dc4e0"/>';
+      labels += '<text x="' + cx.toFixed(1) + '" y="' + (base + 16) + '" text-anchor="middle" ' +
+                'font-family="JetBrains Mono, monospace" font-size="11.5" fill="#2b2721">' + months[i] + '</text>';
+      tmaxPts.push([cx, yTemp(cl.tmax[i])]);
+      tminPts.push([cx, yTemp(cl.tmin[i])]);
+    });
+    var band = 'M' + tmaxPts.map(function(p){ return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L') +
+               ' L' + tminPts.slice().reverse().map(function(p){ return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L') + ' Z';
+    var line = 'M' + tmaxPts.map(function(p){ return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L');
+    var tAxis = '';
+    [10, 20, 30, 40].forEach(function(v){
+      tAxis += '<text x="' + (W - 2) + '" y="' + (yTemp(v) + 3).toFixed(1) + '" text-anchor="end" ' +
+               'font-family="JetBrains Mono, monospace" font-size="10.5" fill="#8a3f14">' + v + '&#176;</text>';
+    });
+    var grid = '';
+    [0, 50, 100, 150, 200].forEach(function(v){
+      if (v <= rainMax){
+        grid += '<line x1="0" y1="' + yRain(v).toFixed(1) + '" x2="' + W + '" y2="' + yRain(v).toFixed(1) +
+                '" stroke="#efe9df" stroke-width="1"/>' +
+                '<text x="2" y="' + (yRain(v) - 3).toFixed(1) + '" font-family="JetBrains Mono, monospace" ' +
+                'font-size="10.5" fill="#57514a">' + v + '</text>';
+      }
+    });
+    var seasonBlock = '';
+    if (cl.seasons && cl.seasons.length){
+      seasonBlock = '<div class="season"><div class="season__h">' +
+          '<span class="season__t">This season, against normal</span>' +
+          '<span class="season__b">' + esc(cl.seasons[0].basis.split(',')[0]) + '</span></div>' +
+        cl.seasons.map(function(sn){
+          var ratio = sn.actual / sn.normal;
+          var dep = (sn.actual - sn.normal) / sn.normal * 100;
+          var w = Math.min(ratio, 1.25) / 1.25 * 100;
+          var mark = 1 / 1.25 * 100;
+          return '<div class="srow"><span class="srow__n">' + esc(sn.name) + '</span>' +
+            '<span class="srow__bar"><span class="srow__fill" style="width:' + w.toFixed(1) + '%"></span>' +
+            '<span class="srow__mark" style="left:' + mark.toFixed(1) + '%"></span></span>' +
+            '<span class="srow__v">' + sn.actual.toFixed(0) + ' of ' + sn.normal.toFixed(0) + ' mm &nbsp;' +
+            '<b>' + (dep > 0 ? '+' : '') + dep.toFixed(0) + '%</b></span></div>';
+        }).join('') +
+        '<div class="srow" style="grid-template-columns:1fr"><span class="srow__v" style="text-align:left">' +
+          esc(cl.seasons.map(function(sn){ return sn.name + ', ' + sn.period; }).join(' \u00b7 ')) + '</span></div>' +
+        '</div>';
+    }
+    climate = '<div class="climate"><div class="climate__head">' +
+        '<span class="climate__t">The year, month by month</span>' +
+        '<span class="climate__key"><i style="background:#9dc4e0"></i>Rain, mm' +
+          '<i style="background:#c25a12;opacity:.35"></i>Temperature, ' + '&#176;C' + ' (min to max)</span>' +
+        '<span class="climate__key" style="flex-basis:100%;margin-top:2px;opacity:.75">' + esc(c.climate.source) + '</span></div>' +
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Monthly rainfall and temperature normals">' +
+        grid + tAxis +
+        '<path d="' + band + '" fill="#c25a12" fill-opacity=".10" stroke="none"/>' +
+        '<path d="' + line + '" fill="none" stroke="#c25a12" stroke-width="2" stroke-linejoin="round"/>' +
+        bars + labels +
+      '</svg>' + seasonBlock + '</div>';
+  }
+
+  var res = '';
+  if (c.reservoirs){
+    var rv = c.reservoirs;
+    var damRows = rv.dams.map(function(x){
+      var pct = (x.percent != null) ? x.percent.toFixed(1) + '%' : '';
+      var lvl = (x.level_ft != null) ? x.level_ft.toFixed(2) + ' of ' + x.full_ft.toFixed(2) + ' ft' : '';
+      var flow = (x.inflow != null)
+        ? 'in ' + x.inflow.toLocaleString() + ' \u00b7 out ' + x.outflow.toLocaleString() + ' cusecs'
+        : '';
+      return '<div class="res__row">' +
+               '<div class="res__col"><span class="res__n">' + esc(x.name) + '</span>' +
+                 '<span class="res__l2">' + flow + '</span></div>' +
+               '<div class="res__col res__col--r"><span class="res__p">' + pct + '</span>' +
+                 '<span class="res__lv">' + lvl + '</span></div></div>';
+    }).join('');
+    res = '<div class="res"><div class="res__head"><div class="card__t">Storage levels</div>' +
+      '<div class="res__top"><span class="res__name">' + esc(rv.basin) + ' Reservoirs</span>' +
+      '<span class="res__big">' + rv.percent + '%</span></div>' +
+      '<p class="res__sub">' + rv.live_tmc + ' of ' + rv.capacity_tmc + ' TMC &middot; ' + esc(rv.as_of) + '</p></div>' +
+      '<div class="res__body">' + damRows +
+      '<p class="res__src">' + esc(rv.source) + ', both ' + esc(rv.as_of) + '.</p></div></div>';
+  }
+
+  return '<div class="firstrow">' + climate + res + '</div>' + '<div class="top">' + map +
       '<div class="stack">' + eventsCard + '</div></div>' +
     '<h2>Responding to triggers</h2>' +
     rules +

@@ -3850,5 +3850,292 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-climate-strip",
+  "date": "2026-12-01",
+  "change": "The Cities page opens on the year: a full-width strip above the map and the events card carrying twelve months of rainfall and temperature. Rain is drawn as bars against a left scale in millimetres, temperature as a band between the mean daily minimum and maximum with its own right-hand scale, so the two measures never share an axis and neither is misread. The figures are IMD climatological normals for Bengaluru city, 1981-2010, twelve months of each, held in the city file with their source named on the strip itself. September is the wettest month at 212.8 mm and April the hottest at 34.0 C mean maximum; the year totals 986.8 mm",
+  "scope": "cities.html, data/city/bengaluru-south.json, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "The year, month by month",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "cities-season-departure"
+ },
+ {
+  "id": "cities-climate-axis-darker",
+  "date": "2026-12-01",
+  "change": "The axis labels on the climate strip are darkened so they can be read. The millimetre scale was a light warm grey that disappeared against the card, the temperature scale a pale orange, the months a mid grey; they now sit at 57514a, 8a3f14 and 2b2721 respectively, each half a point larger. The month names are the ones that matter most at a glance, so they carry the page ink rather than a tint",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "fill=\"#57514a\"",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-first-row-reservoirs",
+  "date": "2026-12-01",
+  "change": "The first row is split: the climate chart takes the left column, the same width as the map beneath it, and the rest carries the Cauvery reservoirs. The chart's drawing is redrawn at 660 units wide so its type keeps its size at the smaller column instead of shrinking with the viewBox. The reservoir card leads with 26.7 per cent live storage across the four Cauvery dams, 27.954 of 104.551 TMC, then KRS at 36.7 with inflows and outflows, Kabini at 59.9, Harangi at 51.8 and Hemavathi at 2,896 ft of 2,922. It carries the line that matters: Bengaluru drinks from this basin and the dams are not the corporation's to operate. Per-dam figures are dated 28 November and the basin total 30 November, and the card says which is which",
+  "scope": "cities.html, data/city/bengaluru-south.json, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "Reservoirs &middot;",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "cities-reservoir-card-head"
+ },
+ {
+  "id": "cities-reservoir-card-head",
+  "date": "2026-12-01",
+  "change": "The reservoir card is reheaded. The crumb reads Storage levels, the card's name Cauvery Reservoirs sits on the left, and the 26.7 per cent moves to the right-hand end of the same line, so the figure is what the eye lands on first while the card still says what it is about",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "Reservoirs</span>",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "cities-res-one-date"
+ },
+ {
+  "id": "cities-res-head-tightened",
+  "date": "2026-12-01",
+  "change": "The card's name and figure sit closer to the crumb above them: the row moves up four pixels and the gap under Storage levels tightens from seven to three. Measured after, the row now starts 31.8px below the top of the card rather than 36, and the name and the number share that line exactly",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": ".res .card__t{margin:0 0 3px}",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "cities-firstrow-type-bump"
+ },
+ {
+  "id": "cities-res-head-up-again",
+  "date": "2026-12-01",
+  "change": "The name and figure move up a further three pixels, to 28.8px below the top of the card. The crumb stays where it was at 15",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "margin:-7px 0 2px",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-res-subline-shortened",
+  "date": "2026-12-01",
+  "change": "The words live storage come off the reservoir card's sub-line, which now reads 27.954 of 104.551 TMC, 30 November 2026. The figure above it already says per cent of capacity, so the phrase was explaining what the reader had just read",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "absent",
+   "pattern": "live storage, ",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-res-date-short",
+  "date": "2026-12-01",
+  "change": "The dates on the reservoir card are abbreviated: 30 Nov 2026 and 28 Nov 2026 rather than spelling the month, in the sub-line and in the note that dates the per-dam figures. The two armed windows on the trigger cards follow, 15 May to 30 Nov, so the page does not spell the same month two ways",
+  "scope": "cities.html, data/city/bengaluru-south.json, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "30 Nov 2026",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "cities-res-one-date"
+ },
+ {
+  "id": "cities-res-one-date",
+  "date": "2026-12-01",
+  "change": "Every figure on the reservoir card now carries one date, 30 Nov 2026. It had been showing two: the basin total from KWRIS dated the 30th, and the four per-dam figures from a news report of the state bulletin dated the 28th, because KWRIS's own per-reservoir endpoint still returns an error and I could not pull both from the same place on the same day. The dams are now taken from the Tamil Nadu reservoir portal, which publishes the Karnataka dams that feed Mettur and carries a full table for 30-11-2026: KRS 37.5 per cent at 94.10 of 124.80 ft with 769 in and 4,739 out, Kabini 59.0, Harangi 50.9, Hemavathy 47.4. The card's note names both sources and states the single date",
+  "scope": "cities.html, data/city/bengaluru-south.json, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "Tamil Nadu reservoir portal",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-footrule-removed",
+  "date": "2026-12-01",
+  "change": "The double rule at the foot of the Cities page comes off, with its style. The page now ends on the last plan card. The rule had been added to mirror the one at the top; with the page running to seven thrust cards it read as a closing flourish rather than a boundary",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "absent",
+   "pattern": "footrule",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "cities-res-caption-removed"
+ },
+ {
+  "id": "cities-res-caption-removed",
+  "date": "2026-12-01",
+  "change": "The caption at the foot of the reservoir card comes off. It carried two sentences, that Bengaluru drinks from this basin and that the dams are not the corporation's to operate, followed by the sources and the date. The card now ends on the last dam row. The closing double rule at the foot of the page stays, restored after I took it off by mistake when this was asked for the first time",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "absent",
+   "pattern": "res__note",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-season-departure",
+  "date": "2026-12-01",
+  "change": "The climate card now says how this year is running against normal, not only what normal looks like. Two rows under the chart: the southwest monsoon of 2026 at 259 mm against 452, a departure of minus 43 per cent, and the northeast monsoon to 26 November at 123 against 195, minus 37. Each row draws the rain received as a bar on a track whose mark is the normal, so the shortfall is visible as the gap to the mark rather than only as a number. Both figures are Bengaluru Urban district from IMD, the same basis for both seasons; the district, not the corporation, because IMD publishes no corporation-level series. The state picture is worse than the city's, Karnataka at minus 35 per cent for the southwest monsoon, its worst since 1971, but that belongs on the national page rather than here",
+  "scope": "cities.html, data/city/bengaluru-south.json, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "This season, against normal",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-seasons-abbreviated",
+  "date": "2026-12-01",
+  "change": "The two seasons on the climate card are shortened to SW monsoon and NE monsoon, in the rows and in the line that dates them below. The full names were taking the width the bars needed and the abbreviation is the one the forecast bulletins use",
+  "scope": "cities.html, data/city/bengaluru-south.json, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "SW monsoon",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-dam-rows-two-lines",
+  "date": "2026-12-01",
+  "change": "Each dam in the reservoir card now takes two lines: the name with its percentage and its actual height against full level, 37.5 per cent and 94.10 of 124.80 ft for KRS, and beneath it the flows, in 769 and out 4,739 cusecs. The percentages had been sharing a line with the flows, which left the flows cramped and the heights off the card altogether even though they are what a water engineer reads first",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "res__l2",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-dam-rows-symmetric",
+  "date": "2026-12-01",
+  "change": "The dam rows are now two columns of two lines, name over flows on the left and percentage over height on the right, so the two sides of the card balance. The heights had been trailing the percentage on the same line, which pushed the right column wide and left the left column short",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "res__col--r",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-pct-same-face",
+  "date": "2026-12-01",
+  "change": "The percentages in the reservoir card are set in the same face as the dam names rather than the monospace: DM Sans at 13.5px and weight 600, matching the name on the opposite side of the row. Measured after, name and percentage both return DM Sans, 13.5px, weight 600. The heights and flows stay in mono, where the column of figures wants alignment",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": ".res__p{font-size:13.5px;font-weight:600",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "cities-firstrow-type-bump"
+ },
+ {
+  "id": "cities-res-sources-line",
+  "date": "2026-12-01",
+  "change": "The reservoir card carries its sources again, as a single line under the dam rows rather than the paragraph that was removed: KWRIS for the basin total, the Tamil Nadu reservoir portal for the four dams, both 30 Nov 2026. It is set small, in mono, above a hairline, so it credits the data without competing with it",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "res__src",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-climate-rule-even",
+  "date": "2026-12-01",
+  "change": "The rule between the multi-year chart and the current season is spaced evenly: measured on the render, 15px of white above it and 15px below. The chart's own drawing had carried 30 units of empty space under the month labels, which pushed the rule away from the chart and left it hugging the season block; the drawing is trimmed to end just below the labels, so the spacing is set by the margin rather than by leftover space inside the chart",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": ".season{margin:1px 0 2px;padding-top:12px",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-firstrow-type-bump",
+  "date": "2026-12-01",
+  "change": "Both cards in the first row go up a point. In the climate card: the title 10 to 11, the legend and season labels 9.5 to 10.5, the season rows 12.5 to 13.5, the row values 11 to 12, and the chart's own axis labels a point each. In the reservoir card: the name 23 to 24, the figure 34 to 35, the sub-line 13 to 14, the dam names and percentages 13.5 to 14.5, the flows and heights 10.5 to 11.5, the sources 9.5 to 10.5, and the card label to 12.5. The label change is scoped to this card so the Events card keeps its own size",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": ".res__n{flex:1;font-weight:600;font-size:14.5px}",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-res-head-band",
+  "date": "2026-12-01",
+  "change": "The reservoir card gets a tinted header band, the same warm shade the map card uses, carrying the crumb, the name, the 26.7 per cent and the TMC line, with the dam rows on white beneath. The card had been white from edge to edge beside a climate card that is mostly chart, so the two read as one pale block. The band also ties the two cards in the row to the two below them, which already carry a band",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "res__head",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
