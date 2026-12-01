@@ -3705,7 +3705,8 @@
     "cities.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "cities-section-renamed"
  },
  {
   "id": "cities-footer-removed",
@@ -5109,6 +5110,49 @@
   "check": {
    "type": "contains",
    "pattern": "Threshold levels at 64.5, 115.5 and 204.4 mm in 24 hours",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-rules-second",
+  "date": "2026-12-01",
+  "change": "Responding to triggers moves up to be the second section, directly under the status row and the three cards, so the page reads what is on today, what that sets off, then where it lands and what the plan commits. The map and events follow, and the climate action plan closes",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "Responding to triggers</h2>' +\n    rules",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "cities-section-renamed"
+ },
+ {
+  "id": "cities-section-renamed",
+  "date": "2026-12-01",
+  "change": "The section head reads Triggers and responses rather than Responding to triggers, which describes the pair rather than only the acting half",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "Triggers and responses",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-chips-below-text",
+  "date": "2026-12-01",
+  "change": "The asset chips under What starts now sit on their own line beneath each action rather than trailing the sentence, so a long action is not broken by a row of tags and the tags line up in a column of their own. The list rows take a little more air to keep the pairs apart",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": ".stepchips{display:flex",
    "paths": [
     "cities.html"
    ],

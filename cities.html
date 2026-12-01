@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- cities | built 2026-12-01 17:47 IST -->
+<!-- cities | built 2026-12-01 18:20 IST -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -116,8 +116,8 @@ td.h{font-weight:600;white-space:nowrap}
 .rule__v{display:flex;align-items:center;font-size:15px;padding:5px 0;border-top:1px solid #f1ece3}
 .rule__v b{font-weight:600}
 .steps{margin:0;padding-left:17px}
-.steps li{margin:2px 0;padding-left:1px}
-.stepchips{display:inline-flex;flex-wrap:wrap;gap:5px;margin-left:7px;vertical-align:1px}
+.steps li{margin:3px 0 7px;padding-left:1px}
+.stepchips{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 0}
 .stepchips span{font-family:var(--mono);font-size:9.5px;letter-spacing:.4px;background:#eef3e6;
  border:1px solid #cddcb8;border-radius:4px;padding:1px 5px;color:#3f5a24}
 .rule__on{display:flex;flex-wrap:wrap;gap:6px}
@@ -515,10 +515,11 @@ function cityPage(c){
       '</div>';
   }
 
-  return statusBar + '<div class="firstrow">' + climate + forecastCard + res + '</div>' + '<div class="top">' + map +
-      '<div class="stack">' + eventsCard + '</div></div>' +
-    '<h2>Responding to triggers</h2>' +
+  return statusBar + '<div class="firstrow">' + climate + forecastCard + res + '</div>' +
+    '<h2>Triggers and responses</h2>' +
     rules +
+    '<div class="top">' + map +
+      '<div class="stack">' + eventsCard + '</div></div>' +
     planBlock;
 }
 
