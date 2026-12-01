@@ -124,11 +124,6 @@ td.h{font-weight:600;white-space:nowrap}
 .rule{border:1px solid var(--line);border-radius:10px;background:#fff;margin:0 0 12px;overflow:hidden}
 .rule__when{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 16px;
  background:#f2eee6;border-bottom:1px solid var(--line)}
-.ladder{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px}
-.ladder__i{font-family:var(--mono);font-size:9.5px;letter-spacing:1.1px;text-transform:uppercase;
- border:1px solid var(--lc);border-radius:4px;padding:2px 7px;color:var(--lc);opacity:.55}
-.ladder__i--on{background:var(--lc);border-color:var(--lc);color:#fff;opacity:1;font-weight:700}
-.ladder__n{font-family:var(--mono);font-size:10px;color:var(--muted);opacity:.8;margin-left:4px}
 .rule__th{font-family:var(--display);font-size:20px;line-height:1.25;flex:1;min-width:220px}
 .rule__body{display:grid;grid-template-columns:118px 1fr;gap:0 16px;padding:12px 16px}
 .rule__k{display:flex;align-items:center;font-family:var(--mono);font-size:10.5px;letter-spacing:1.1px;
@@ -157,8 +152,12 @@ td.h{font-weight:600;white-space:nowrap}
 .wk em{font-style:normal;font-family:var(--mono);font-size:10.5px;letter-spacing:.5px;color:var(--muted);opacity:.8;margin-left:auto;flex:none;padding-top:2px}
 @media (max-width:1000px){.plan{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:700px){.plan{grid-template-columns:1fr}}
-.statusbar{display:flex;align-items:center;gap:15px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);
- border-radius:12px;padding:11px 18px;margin:0 0 16px}
+.statusbar{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:center;
+ background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:0 0 16px}
+.statusbar__group{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;
+ padding-right:16px}
+.statusbar__when{font-family:var(--mono);font-size:11px;letter-spacing:.7px;color:var(--muted);
+ opacity:.85;justify-self:end}
 .statusbar__t{font-family:var(--mono);font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;
  color:var(--accent);font-weight:700;flex:none}
 .fc{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;letter-spacing:.5px;
@@ -304,17 +303,9 @@ function cityPage(c){
   }).join('');
   var ruleCards = (c.hazards || []).map(function(h){
     var src = levelOf(h) || h;
-    var ladder = '';
-    if (h.levels){
-      ladder = '<div class="ladder">' + h.levels.map(function(l){
-        var cur = (l.name === (h.level || ''));
-        return '<span class="ladder__i' + (cur ? ' ladder__i--on' : '') + '" style="--lc:' + esc(l.colour) + '">' +
-               esc(l.name) + '</span>';
-      }).join('') +
-      (h.level ? '' : '<span class="ladder__n">' + esc(h.level_note || 'no level reached') + '</span>') + '</div>';
-    }
     return '<div class="rule">' +
-      '<div class="rule__when"><span class="rule__th">' + esc(src.threshold) + '</span>' + ladder + '</div>' +
+      '<div class="rule__when"><span class="rule__th">' +
+        esc(h.levels ? (h.level_note || '') : (src.threshold || src.trigger || '')) + '</span></div>' +
       '<div class="rule__body">' +
         '<div class="rule__k">Who acts</div><div class="rule__v"><b>' + esc(src.owner) + '</b></div>' +
         '<div class="rule__k' + (Array.isArray(src.starts) ? ' rule__k--top' : '') + '">What starts</div><div class="rule__v">' +
@@ -527,7 +518,7 @@ function cityPage(c){
     var ordered = c.status.triggers.slice().sort(function(a,b){ return (a.state in rank ? rank[a.state] : 2) - (b.state in rank ? rank[b.state] : 2); });
     var on = c.status.triggers.filter(function(t){ return t.state === 'on'; }).length;
     var label = on + ' trigger' + (on === 1 ? '' : 's') + ' today';
-    statusBar = '<div class="statusbar"><span class="statusbar__t">' + label + '</span>' +
+    statusBar = '<div class="statusbar"><span class="statusbar__group"><span class="statusbar__t">' + label + '</span>' +
       ordered.map(function(t){
         var h = (c.hazards || []).filter(function(x){ return x.id === t.id; })[0] || {};
         var cls = t.state === 'on' ? ' st--on' : (t.state === 'unknown' ? ' st--unknown' : '');
@@ -535,9 +526,8 @@ function cityPage(c){
                (h.pillColour ? ' style="--c:' + esc(h.pillColour) + '"' : '') + '>' +
                '<span class="st__dot"></span>' + esc(h.pill || h.hazard || t.id) +
                (t.state === 'unknown' ? ' <span class="st__e">not checked</span>' : '') + '</span>';
-      }).join('') +
-
-
+      }).join('') + '</span>' +
+      '<span class="statusbar__when">Checked ' + esc(c.status.as_of) + '</span>' +
       '</div>';
   }
 

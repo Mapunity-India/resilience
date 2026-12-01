@@ -4440,7 +4440,8 @@
     "cities.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "cities-ladder-pills-removed"
  },
  {
   "id": "cities-forecast-left-aligned",
@@ -4937,6 +4938,177 @@
   "check": {
    "type": "contains",
    "pattern": "flex:1 1 auto;align-content:center",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-air-quality-trigger",
+  "date": "2026-12-01",
+  "change": "Air quality joins the triggers as a fourth rule with four levels on the CPCB scale: moderate at AQI 101 to 200, poor to 300, very poor to 400, severe above. The actions come from the plan's own air thrust rather than being written for the page: AQ-1 prevention at source, AQ-2 keeping standards through planning and greening, AQ-4 the health action plan, AQ-5 monitoring and feedback. It is armed all year with a winter peak, unlike the event triggers, and its Where names the five wards with the highest PM2.5 baseline from the NOTF ward data. Nothing was read today, so the trigger row shows it as not checked and the card says so plainly, quoting the last city figure of AQI 310 on 21 Nov rather than presenting it as current",
+  "scope": "cities.html, data/city/bengaluru-south.json, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "Air quality",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-air-read-live",
+  "date": "2026-12-01",
+  "change": "The air quality trigger stops saying not checked. A live reading was taken from Mugilu for the point 12.912, 77.62 at 15:45 IST on 1 Dec, covering the seven stations inside the corporation: Silk Board AQI 63, BTM Layout 85, Jayanagar 5th Block 57, AECS C Block Begur 38, JP Nagar 7th phase 24, Kaikondrahalli 34, and JP Nagar 2nd phase not reporting. The worst is BTM Layout at 85, satisfactory, so the trigger is off against a moderate threshold of 101. The readings are stored in the city file with their station, network and distance, so a station card can be built from them without another fetch",
+  "scope": "cities.html, data/city/bengaluru-south.json, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "BTM Layout",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-checked-at",
+  "date": "2026-12-01",
+  "change": "The trigger bar carries the time of the check at its right end: Checked 1 Dec 2026, 17:00 IST. The status as_of moves from the rainfall reading time of 08:50 to the time the row was last verified, since the row now draws on four sources read at different hours and the per-source times live in each trigger's evidence",
+  "scope": "cities.html, data/city/bengaluru-south.json, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "statusbar__when",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-trigger-row-spread",
+  "date": "2026-12-01",
+  "change": "The trigger count and the four checks are spread across the width of the graph card beneath them, with the check time alone in the right-hand column over the forecast card. The row is now a two-column grid matching the row below, so the four states end where the climate card ends: measured, the last check finishes at 785.5 against a card edge of 788.3. The row keeps its card background, which a careless rule replacement had stripped",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "statusbar__group",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-trigger-row-mm-align",
+  "date": "2026-12-01",
+  "change": "The trigger group comes back sixteen pixels so its right edge meets the right edge of the Rain, mm key in the graph card rather than the card's border. Measured: the last check ends at 769.5 against the key's 769.3",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "padding-right:16px}",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-rule-when-fixed",
+  "date": "2026-12-01",
+  "change": "Two of the four rule cards were headed undefined: heat and water security. The renderer read only the threshold field, which the two levelled rules carry, while these two carry their condition in trigger. It now falls back to that, so the heat card heads Maximum at or above 40 C, or 4.5 C above normal and the water card heads Live storage in the four Cauvery reservoirs below 30 per cent at the end of the northeast monsoon, with no rain forecast. The word undefined no longer appears anywhere in the page",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "src.threshold || src.trigger",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-aq-note-thresholds",
+  "date": "2026-12-01",
+  "change": "The note beside the air quality ladder states the thresholds rather than today's reading: Levels begin at AQI 101, 201, 301 and 401, and the reading that decides is the worst station inside the corporation. The card is the rule, so it says where the rungs fall and what decides the level; the reading of 85 at BTM Layout stays in the trigger row, where the state belongs",
+  "scope": "cities.html, data/city/bengaluru-south.json, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "Levels begin at AQI 101, 201, 301 and 401",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "cities-aq-note-wording"
+ },
+ {
+  "id": "cities-aq-note-wording",
+  "date": "2026-12-01",
+  "change": "The air quality note reads Threshold levels at AQI 101, 201, 301 and 401. Highest risk among multiple stations is shown",
+  "scope": "cities.html, data/city/bengaluru-south.json, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "Threshold levels at AQI 101, 201, 301 and 401",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-ladder-pills-removed",
+  "date": "2026-12-01",
+  "change": "The level pills come out of the rule card head. Moderate, Poor, Very poor and Severe were drawn as four boxed chips beside the threshold, and they took about a third of the band; the note that carries the same information now sits on one line at both 1440 and 1280 pixels wide, where before it had to wrap. The ladder styles go with them",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "rule__note",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "cities-rule-note-as-headline"
+ },
+ {
+  "id": "cities-rule-headline-fixed",
+  "date": "2026-12-01",
+  "change": "The two levelled rules were headed with their first rung as though it were the whole trigger: AQI 101 to 200 and 64.5 to 115.5 mm in 24 hours, when the trigger in each case covers everything above the first threshold. Each now carries its own headline: Air quality index above 100, and Rain above 64.5 mm in 24 hours. The rainfall note is also rewritten to state the rungs rather than comment on the reading, matching the air card",
+  "scope": "cities.html, data/city/bengaluru-south.json, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "Air quality index above 100",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "cities-rule-note-as-headline"
+ },
+ {
+  "id": "cities-rule-note-as-headline",
+  "date": "2026-12-01",
+  "change": "The air quality card drops its Air quality index above 100 headline and puts the threshold note there instead, on the left: Threshold levels at AQI 101, 201, 301 and 401. Highest risk among multiple stations is shown. The rainfall card follows the same shape, so every card now carries one sentence at its head: the condition for the flat rules, the levels for the levelled ones",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "Threshold levels at AQI 101, 201, 301 and 401",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-rain-note-wording",
+  "date": "2026-12-01",
+  "change": "The rainfall card's head reads Threshold levels at 64.5, 115.5 and 204.4 mm in 24 hours, in the same form as the air quality card",
+  "scope": "cities.html, data/city/bengaluru-south.json, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "Threshold levels at 64.5, 115.5 and 204.4 mm in 24 hours",
    "paths": [
     "cities.html"
    ],

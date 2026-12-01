@@ -18,7 +18,7 @@
       "pill": "Rainfall",
       "pillColour": "#e0b422",
       "level": "",
-      "level_note": "0.0 mm in the 24 hours to 1 Dec. No level reached.",
+      "level_note": "Threshold levels at 64.5, 115.5 and 204.4 mm in 24 hours",
       "levels": [
         {
           "name": "Yellow",
@@ -133,7 +133,8 @@
             }
           ]
         }
-      ]
+      ],
+      "threshold": "Rain above 64.5 mm in 24 hours"
     },
     {
       "id": "heat-wave",
@@ -211,6 +212,117 @@
         "kiosks"
       ],
       "source": "Cauvery storage as published by KWRIS"
+    },
+    {
+      "id": "air-quality",
+      "hazard": "Air",
+      "pill": "Air quality",
+      "pillColour": "#7b5ea7",
+      "level": "",
+      "level_note": "Threshold levels at AQI 101, 201, 301 and 401. Highest risk among multiple stations is shown.",
+      "levels": [
+        {
+          "name": "Moderate",
+          "colour": "#c9a227",
+          "threshold": "AQI 101 to 200",
+          "owner": "The corporation's environment and health sections, with KSPCB",
+          "window": "On the daily reading, held while the band stays above satisfactory",
+          "armed": "All year, with the winter peak from October to February",
+          "where": "The wards carrying the highest PM2.5 baseline: Talagattapura, Shakambarinagar, Doresanipalya, Kadirenahalli and S.G Palya",
+          "starts": [
+            {
+              "t": "Sprinkle the arterial roads and the junctions where dust collects",
+              "a": []
+            },
+            {
+              "t": "Inspect construction sites for dust control and stop the ones that fail",
+              "a": []
+            },
+            {
+              "t": "Stop waste and leaf burning, and cite the spots that repeat",
+              "a": []
+            }
+          ]
+        },
+        {
+          "name": "Poor",
+          "colour": "#c96a1e",
+          "threshold": "AQI 201 to 300",
+          "owner": "The corporation, with KSPCB and the district health office",
+          "window": "On the daily reading, held until the band drops",
+          "armed": "All year, with the winter peak from October to February",
+          "where": "The same wards, plus the school and hospital catchments inside them",
+          "starts": [
+            {
+              "t": "Everything at moderate, run through the day rather than on complaint",
+              "a": []
+            },
+            {
+              "t": "Issue the health advisory to schools, outdoor workers and clinics",
+              "a": []
+            },
+            {
+              "t": "Publish the day's band to the ward offices and the monitoring feed",
+              "a": []
+            }
+          ]
+        },
+        {
+          "name": "Very poor",
+          "colour": "#b3261e",
+          "threshold": "AQI 301 to 400",
+          "owner": "The corporation, with the district authority and KSPCB",
+          "window": "On the daily reading, and the next day's forecast",
+          "armed": "All year, with the winter peak from October to February",
+          "where": "The whole corporation, led by the five wards with the highest baseline",
+          "starts": [
+            {
+              "t": "Halt construction, demolition and earthwork until the band drops",
+              "a": []
+            },
+            {
+              "t": "Run the sprinklers through the day on the arterial roads",
+              "a": []
+            },
+            {
+              "t": "Move school sport and outdoor work indoors, and advise masks",
+              "a": []
+            },
+            {
+              "t": "Open clean-air rooms in the public buildings that have them",
+              "a": []
+            }
+          ]
+        },
+        {
+          "name": "Severe",
+          "colour": "#7a1a14",
+          "threshold": "AQI above 400",
+          "owner": "The corporation and the district authority, with KSPCB",
+          "window": "On the reading, held until the band falls two levels",
+          "armed": "All year, with the winter peak from October to February",
+          "where": "Every ward, with the outdoor workforce and the schools first",
+          "starts": [
+            {
+              "t": "Close the worst sites and stop all demolition and earthwork",
+              "a": []
+            },
+            {
+              "t": "Open clean-air shelters and say where they are",
+              "a": []
+            },
+            {
+              "t": "Daily public bulletin, ward by ward, with the stations that back it",
+              "a": []
+            },
+            {
+              "t": "Suspend outdoor municipal work except emergency crews",
+              "a": []
+            }
+          ]
+        }
+      ],
+      "threshold": "Air quality index above 100"
     }
   ],
   "assets": [
@@ -456,8 +568,8 @@
     "caption": "The corporation outline, and the 28 places that held water in February 2017 and no longer do."
   },
   "status": {
-    "as_of": "1 Dec 2026, 08:50 IST",
-    "source": "IMD Bengaluru district rainfall summary, 1 Dec 2026; KWRIS storage, 30 Nov 2026",
+    "as_of": "1 Dec 2026, 17:00 IST",
+    "source": "IMD Bengaluru district rainfall summary, 1 Dec 2026; KWRIS storage, 30 Nov 2026; air quality from Mugilu, 1 Dec 2026, 15:45 IST",
     "triggers": [
       {
         "id": "rainfall",
@@ -473,6 +585,11 @@
         "id": "water-security",
         "state": "on",
         "evidence": "Cauvery live storage 26.7 per cent on 30 Nov, below the 30 per cent threshold."
+      },
+      {
+        "id": "air-quality",
+        "state": "off",
+        "evidence": "Worst of the seven stations inside the corporation: BTM Layout, AQI 85, satisfactory, 15:45 IST on 1 Dec. The moderate level starts at 101."
       }
     ]
   },
@@ -962,5 +1079,80 @@
         "tmin": 18.9
       }
     ]
+  },
+  "air": {
+    "as_of": "1 Dec 2026, 15:45 IST",
+    "source": "Mugilu (mugilu.live), mirroring CPCB and Airnet (CSTEP) via the OAQ broker",
+    "point": "12.912, 77.62",
+    "stations": [
+      {
+        "name": "Silk Board",
+        "net": "CPCB",
+        "km": 0.7,
+        "aqi": 63,
+        "band": "satisfactory",
+        "pm25": 28.0,
+        "pm10": 63.0
+      },
+      {
+        "name": "BTM Layout",
+        "net": "CPCB",
+        "km": 2.7,
+        "aqi": 85,
+        "band": "satisfactory",
+        "pm25": 34.0,
+        "pm10": 85.2
+      },
+      {
+        "name": "JP Nagar 2nd phase",
+        "net": "Airnet",
+        "km": 3.6,
+        "aqi": null,
+        "band": "not reporting",
+        "pm25": null,
+        "pm10": null
+      },
+      {
+        "name": "Jayanagar 5th Block",
+        "net": "CPCB",
+        "km": 3.9,
+        "aqi": 57,
+        "band": "satisfactory",
+        "pm25": 32.0,
+        "pm10": 57.0
+      },
+      {
+        "name": "AECS C Block, Begur",
+        "net": "Airnet",
+        "km": 4.6,
+        "aqi": 38,
+        "band": "good",
+        "pm25": 23.1,
+        "pm10": 28.1
+      },
+      {
+        "name": "JP Nagar 7th phase",
+        "net": "Airnet",
+        "km": 5.5,
+        "aqi": 24,
+        "band": "good",
+        "pm25": 14.3,
+        "pm10": null
+      },
+      {
+        "name": "Kaikondrahalli",
+        "net": "Airnet",
+        "km": 6.9,
+        "aqi": 34,
+        "band": "good",
+        "pm25": 20.3,
+        "pm10": 24.6
+      }
+    ],
+    "worst": {
+      "name": "BTM Layout",
+      "aqi": 85,
+      "band": "satisfactory"
+    }
   }
 }
