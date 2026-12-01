@@ -93,6 +93,64 @@ The page keeps its live content after retirement, frozen at what it held when th
 storm crossed. Deaths, shelters and crop loss are deliberately not on it yet;
 they arrive over weeks, and `postevent.py` is where they go when they do.
 
+## The Cities page
+
+`cities.html` is one page per city, generated from `data/city/*.json` by
+`tools/build_city.py`. Add a city by adding a file; with one file the page renders
+it directly, with more than one it renders a chooser. Bengaluru South is the only
+city so far.
+
+The page reads in this order: the trigger row (what is on today, and when it was
+checked), three cards (the climate year, the three-day forecast, the reservoirs),
+then Triggers and responses, then the map and events, then the climate action plan.
+
+### Where each reading comes from
+
+    rain        IMD district rainfall summary, mausam.imd.gov.in/bengaluru/mcdata/
+                cum_stats.pdf, parsed with pdftotext -layout
+    reservoirs  basin total from water.karnataka.gov.in/ReservoirPublic.aspx,
+                per-dam figures from tnagriculture.in/ARS/home/reservoir; the
+                KWRIS per-dam endpoint returns 500 and its documented paths 404
+    forecast    Open-Meteo, daily precipitation_sum and temperature_2m_max/min
+    air         Mugilu, mugilu.live, which mirrors CPCB and Airnet (CSTEP) via the
+                OAQ broker; near?lat=&lon=&n= gives the nearest stations with AQI
+
+Mugilu also returns heat, rain, the official NDMA/IMD warning and the ERA5 heat
+anomaly in one call, so three of the four triggers can be refreshed together. The
+sandbox cannot reach mugilu.live from the shell; the fetch tool can, and a browser
+can. `c/{lat},{lon}.json` needs a literal comma in the URL, which the fetch tool
+splits, so use `near?lat=&lon=` for now.
+
+### Rules that came from mistakes here
+
+- **A stale reading is worse than no reading.** The reservoir card stays blank
+  rather than showing yesterday's number, and the air card says when it was last
+  read instead of presenting an old figure as current.
+- **"Checked" means when the check was made**, not when the reading was taken. The
+  row draws on four sources read at different hours, and each trigger's own time
+  lives in its evidence.
+- **A levelled rule shows its levels, not its first rung.** Air quality is "above
+  100" across four bands, not "101 to 200"; the same error had the rainfall card
+  headed with the yellow band alone.
+- **A flat rule carries its condition in `trigger`; a levelled one in `levels`.**
+  The renderer reads both, and the word undefined in a card head means it read
+  neither.
+- **The trigger row sets off real actions**, so automation should write readings
+  and let the page's rules decide the state, or have a person confirm anything
+  that goes on.
+- **Every change is logged** in `changelog.json` with a fingerprint that must exist
+  in the built file. JS-built strings ("Cauvery Reservoirs", "rt-0") fail as
+  fingerprints; use text that survives into the HTML.
+- **Check the built file, not the stylesheet.** Alignment and layout claims are
+  worth nothing until measured in the render.
+
+### What is still open
+
+- Nothing on the site links to `cities.html`; it is reachable by URL only.
+- The air reading is a snapshot, taken by hand on 1 Dec 2026.
+- No scheduled refresh runs yet. The plan is a GitHub Action hourly for air and
+  forecast, with the two PDF and portal sources on a daily pass.
+
 ## Open questions
 
 - **Netlify.** Pushes reach GitHub reliably, but the published site has at times

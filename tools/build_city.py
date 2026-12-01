@@ -191,7 +191,7 @@ td.h{font-weight:600;white-space:nowrap}
 .fc-unit{font-family:var(--mono);font-size:11.5px;color:var(--muted);opacity:.85;text-align:center}
 .fc-lab svg{width:17px;height:17px;flex:none}
 .fc-v{font-family:var(--mono);font-size:16px;color:var(--ink);font-weight:700;text-align:center}
-.fc-v small{font-weight:400;font-size:12.5px;color:var(--muted);opacity:.85}
+.fc-lo{font-weight:400;color:var(--muted);opacity:.9}
 .fc-card__src{font-family:var(--mono);font-size:10.5px;letter-spacing:.4px;color:var(--muted);opacity:.8;flex:none}
 .res{background:#fff;border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
 .res__head{background:#f2eee6;border-bottom:1px solid var(--line);padding:12px 16px 11px}
@@ -504,7 +504,7 @@ function cityPage(c){
         '<span class="fcd__n">Units</span>' +
         '<span class="fc-rule"></span>' +
         '<span class="fc-lab">' + therm + '</span>' +
-          c.forecast.days.map(function(x){ return '<span class="fc-v">' + x.tmax.toFixed(0) + '<small>/' + x.tmin.toFixed(0) + '</small></span>'; }).join('') +
+          c.forecast.days.map(function(x){ return '<span class="fc-v">' + x.tmax.toFixed(0) + '<span class="fc-lo">/' + x.tmin.toFixed(0) + '</span></span>'; }).join('') +
           '<span class="fc-unit">&deg;C</span>' +
         '<span class="fc-lab">' + drop + '</span>' +
           c.forecast.days.map(function(x){ return '<span class="fc-v">' + x.rain.toFixed(1) + '</span>'; }).join('') +

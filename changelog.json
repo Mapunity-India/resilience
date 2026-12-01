@@ -4486,7 +4486,8 @@
     "cities.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "cities-forecast-low-plain"
  },
  {
   "id": "cities-forecast-rows-swapped",
@@ -5155,6 +5156,34 @@
    "pattern": ".stepchips{display:flex",
    "paths": [
     "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-forecast-low-plain",
+  "date": "2026-12-01",
+  "change": "The low temperature in the forecast is set at the same size as the high and in a plain weight rather than a smaller one, so 28/16 reads as one figure with the maximum leading rather than as a number and a footnote",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "fc-lo",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-handoff-note",
+  "date": "2026-12-01",
+  "change": "HANDOFF.md carries a Cities section, so a fresh conversation can pick the page up without this one: how it is built, where each of the four readings comes from and how often it moves, the rules that came out of mistakes here (a stale reading is worse than none, Checked means when the check was made, a levelled rule shows its levels rather than its first rung), and what is still open. Written because the repository is the only thing that survives a session, and the reasoning behind these choices was not in it",
+  "scope": "HANDOFF.md, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "## The Cities page",
+   "paths": [
+    "HANDOFF.md"
    ],
    "min": 1
   }
