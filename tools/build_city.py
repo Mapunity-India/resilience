@@ -213,7 +213,7 @@ td.h{font-weight:600;white-space:nowrap}
 .res__p{font-size:14.5px;font-weight:600;line-height:1.4;color:var(--ink)}
 .res__lv{font-family:var(--mono);line-height:1.42;font-size:11.5px;color:var(--muted);white-space:nowrap}
 .res__src{font-family:var(--mono);font-size:10.5px;letter-spacing:.4px;color:var(--muted);opacity:.8;
- margin:10px 0 0;padding-top:8px;border-top:1px solid #f1ece3;line-height:1.5}
+ margin:auto 0 0;padding:8px 0 4px;border-top:1px solid #f1ece3;line-height:1.5}
 .res__f{font-family:var(--mono);font-size:10px;color:var(--muted);opacity:.85;white-space:nowrap}
 @media (max-width:900px){.firstrow{grid-template-columns:1fr}}
 .climate svg{width:100%;height:auto;display:block}

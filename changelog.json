@@ -4914,5 +4914,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-res-footer-pinned",
+  "date": "2026-12-01",
+  "change": "The reservoir card's source note is pinned to the foot of the card, and lifted four pixels so its last line lands level with the dates line in the climate card beside it. Measured: the two last lines now end at 808.4 and 808.2, where before the source sat four pixels lower",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "margin:auto 0 0;padding:8px 0 4px",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
