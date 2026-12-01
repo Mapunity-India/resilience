@@ -4928,5 +4928,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-res-rows-even",
+  "date": "2026-12-01",
+  "change": "The space between the reservoir card's label row and its source note is now shared equally by the four dam rows, so the card reads as four even bands rather than four rows bunched at the top with white beneath them. Measured: the rows come out at 55, 56, 56 and 56 pixels, the one-pixel difference being the first row's missing top border",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "flex:1 1 auto;align-content:center",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]

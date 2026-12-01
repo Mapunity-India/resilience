@@ -204,11 +204,12 @@ td.h{font-weight:600;white-space:nowrap}
 .res__sub2{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0}
 .res__sub{font-size:14px;color:var(--muted);margin:0}
 .res__date{font-family:var(--mono);font-size:11.5px;letter-spacing:.5px;color:var(--muted);opacity:.85}
-.res__row{display:grid;grid-template-columns:1fr auto;gap:10px;padding:6px 0;border-top:1px solid #f1ece3}
+.res__row{display:grid;grid-template-columns:1fr auto;gap:10px;padding:6px 0;border-top:1px solid #f1ece3;
+ flex:1 1 auto;align-content:center}
 .res__col{display:flex;flex-direction:column;gap:1px;min-width:0}
 .res__col--r{align-items:flex-end;text-align:right}
 .res__l2{font-family:var(--mono);line-height:1.42;font-size:11.5px;letter-spacing:.3px;color:var(--muted)}
-.res__row:first-of-type{border-top:none;padding-top:2px}
+.res__row:first-of-type{border-top:none}
 .res__n{flex:1;font-weight:600;font-size:14.5px;line-height:1.4}
 .res__p{font-size:14.5px;font-weight:600;line-height:1.4;color:var(--ink)}
 .res__lv{font-family:var(--mono);line-height:1.42;font-size:11.5px;color:var(--muted);white-space:nowrap}
