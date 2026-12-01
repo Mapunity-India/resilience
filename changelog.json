@@ -3149,7 +3149,8 @@
     "cities.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "cities-hero-and-forecast-tidy"
  },
  {
   "id": "cities-map-label",
@@ -3633,7 +3634,8 @@
     "cities.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "cities-rainfall-levelled"
  },
  {
   "id": "cities-pill-centred",
@@ -4108,7 +4110,8 @@
     "cities.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "cities-forecast-line"
  },
  {
   "id": "cities-firstrow-type-bump",
@@ -4122,7 +4125,8 @@
     "cities.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "cities-dam-rows-tightened"
  },
  {
   "id": "cities-res-head-band",
@@ -4132,6 +4136,779 @@
   "check": {
    "type": "contains",
    "pattern": "res__head",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-res-source-dates",
+  "date": "2026-12-01",
+  "change": "The reservoir card's footer now names each source with its own date and says plainly that they are two publications rather than one reading: basin total from KWRIS, Water Resources Department, 30 Nov 2026, and per-dam levels and flows from the Tamil Nadu reservoir portal, 30 Nov 2026. Both dates match, so the note is about provenance rather than a discrepancy, but it was the discrepancy earlier in the build and the card should not leave a reader guessing whether the two halves were taken at the same moment",
+  "scope": "cities.html, data/city/bengaluru-south.json, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "Two publications of the same date",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-dam-rows-tightened",
+  "date": "2026-12-01",
+  "change": "The dam rows in the reservoir card are tightened: the two lines inside each row now sit on a 1.3 line-height instead of the page's 1.55, the gap between them closes to nothing, and the padding between rows comes down from seven pixels to five. Four dams now occupy about a fifth less height without any change to the type sizes",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": ".res__row{display:grid;grid-template-columns:1fr auto;gap:10px;padding:5px 0",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "cities-dam-rows-eased"
+ },
+ {
+  "id": "cities-dam-rows-eased",
+  "date": "2026-12-01",
+  "change": "About a third of the spacing taken out of the dam rows goes back. The padding between rows returns from five pixels to six, a one-pixel gap returns between the two lines in each row, and the line-height rises from 1.3 to 1.4 for the names and percentages and from 1.35 to 1.42 for the flows and heights. The rows still sit tighter than they did before the last change, but no longer pressed together",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": ".res__row{display:grid;grid-template-columns:1fr auto;gap:10px;padding:6px 0",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-water-security-trigger",
+  "date": "2026-12-01",
+  "change": "A fifth trigger joins Responding to triggers: Water security. Its threshold is live storage in the four Cauvery reservoirs below 30 per cent at the end of the northeast monsoon with no rain forecast, which the current 26.7 per cent has already crossed. What starts is deliberately limited to what the corporation controls: street washing, park irrigation and construction switched off potable water, tankers to the wards at the end of the line, a leak-repair drive, and a conservation advisory with the ward offices. Who acts names BWSSB first, because the supply is not the corporation's to ration. Two assets join the vocabulary to carry it, water tankers and borewells, and the pill takes the blue the page uses for water rather than the accent, so the fifth tab reads as a different kind of trigger from the four weather ones",
+  "scope": "cities.html, data/city/bengaluru-south.json, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "Water security",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-trigger-voice",
+  "date": "2026-12-01",
+  "change": "The trigger cards are rewritten in the voice of instruction rather than description. Who acts now names the party plainly, BWSSB and the city corporation, without the qualifier that said which part was the corporation's; and what starts reads as steps to take, Move desilting crews and pumps to the listed spots. Open the lake gate watch, rather than a report of what happens. All five cards are converted, so the section reads the same way throughout",
+  "scope": "cities.html, data/city/bengaluru-south.json, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "Open the lake gate watch",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-trigger-bullets",
+  "date": "2026-12-01",
+  "change": "The steps under What starts are now a bulleted list rather than a run of sentences. The actions are held as a list in the city file, one step per entry, and the card renders them as bullets, so the card reads as a checklist for whoever is on duty. All five triggers converted",
+  "scope": "cities.html, data/city/bengaluru-south.json, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "steps",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-steps-tagged",
+  "date": "2026-12-01",
+  "change": "Each step under What starts now carries the assets it uses, as small green chips beside the text: the desilting step is tagged to the stormwater drain network, pumps and flood-prone spots, the lake gate watch to the tanks. The assets had been listed once for the whole trigger in a separate On row; tagging the step puts the asset where the instruction is, which is what a reader needs when they are doing one line of it. That row is gone, since the steps now carry the same information with more precision. Every asset is still referenced by at least one step except street lighting, which no trigger touches",
+  "scope": "cities.html, data/city/bengaluru-south.json, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "stepchips",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-no-zonal-commissioner",
+  "date": "2026-12-01",
+  "change": "The two triggers that named a Zonal Commissioner are rewritten: the very heavy rain rule is now owned by the corporation and the district authority, and the heat rule by the Health Officer and the corporation. The post no longer exists in the city, and naming a role that has gone would send a reader looking for someone to call. Neither replacement invents a new title; if there is a post that now carries this duty, naming it is a one-line change in the city file",
+  "scope": "cities.html, data/city/bengaluru-south.json, changelog.json",
+  "check": {
+   "type": "absent",
+   "pattern": "Zonal Commissioner",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-merge-lake-into-rain",
+  "date": "2026-12-01",
+  "change": "The lake rule is merged into very heavy rain, since the lake responses only happen when that rain arrives. The card now runs six steps: relief centres, pumps, underpasses, then the tank drawn down, the ground below it alerted and the lake path closed. Its threshold reads above 115.5 mm in 24 hours, or a nowcast of the same, with the tanks near full; the owner adds the lakes division; the where line covers the wards with a flood record and the tanks with the ground below them. Four triggers remain where there were five",
+  "scope": "cities.html, data/city/bengaluru-south.json, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "with the tanks near full",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "cities-rainfall-levelled"
+ },
+ {
+  "id": "cities-what-starts-aligned",
+  "date": "2026-12-01",
+  "change": "The What starts label now sits on the first line of its list instead of being centred against the whole column. Where the value is a list the label aligns to the top of the cell, so it reads level with the first step; single-line rows keep their centred alignment",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "rule__k--top",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "cities-what-starts-level"
+ },
+ {
+  "id": "cities-what-starts-aligned-fixed",
+  "date": "2026-12-01",
+  "change": "The alignment of What starts is actually in place now. The rule that was supposed to do it had been written into the stylesheet above the rule it overrides, so the later centred alignment won and the label stayed in the middle of the column, exactly as it looked. The override now follows the rule it changes and the label sits on the first line of its list. Worth noting for the record: the earlier entry's fingerprint tested only that the class existed in the file, which it did, so the check passed while the change had no effect",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": ".rule__k--top{align-items:flex-start;padding-top:4px}",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "cities-what-starts-level"
+ },
+ {
+  "id": "cities-what-starts-level",
+  "date": "2026-12-01",
+  "change": "The What starts label is now level with the first bullet. Measured in the browser: the label's text box and the first step's text box now share a centre, and the cap heights line up on the same visual line. It took three passes to get there, because the label is a small uppercase mono line beside a 15px sentence and matching their boxes is not the same as matching their letters",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": ".rule__k--top{align-items:flex-start;padding-top:13px}",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-trigger-status-row",
+  "date": "2026-12-01",
+  "change": "A thin row sits above the map and events cards showing which triggers are on today: four states, a filled dot for on, a hollow one for off, a dashed amber one for not checked, and the count and timestamp at the right. Today it reads one of four on, water security, with the Cauvery at 26.7 per cent against a 30 per cent threshold. The rain triggers are off on 0.0 mm in the 24 hours to 1 December, from the IMD district summary for that date, and their evidence says plainly that the forecast half was not read. Heat is off because the window closed on 31 May. Each state carries its evidence as a tooltip, and the row states the time it was taken, so a stale reading shows as a date rather than as a live claim",
+  "scope": "cities.html, data/city/bengaluru-south.json, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "statusbar",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-status-row-first",
+  "date": "2026-12-01",
+  "change": "The trigger row moves to the top of the page, above the climate and reservoir cards, and is ordered with what is on first. The words on and off come out: a filled circle in the trigger's own colour means on, a hollow one means off, and only the third state keeps words, since a dashed amber circle alone would not say not checked. The count and timestamp stay at the right. One bug fixed on the way: the sort ranked on as zero and then treated zero as missing, so the ordering did nothing until the lookup was written properly",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "a.state in rank",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-status-row-larger",
+  "date": "2026-12-01",
+  "change": "The trigger row is set larger, since it is the part of the page that says what is happening now: the trigger names from 13px to 15, the label and the count line up to 11.5 and 11, the not checked note to 10.5, and the dots from 9 to 11 pixels so the filled and hollow states stay legible at the new size. Padding grows to match",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": ".st{display:flex;align-items:center;gap:7px;font-size:15px",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-status-label-count",
+  "date": "2026-12-01",
+  "change": "The trigger row's label now carries the count and the date takes the label's own face. It reads 1 trigger today on the left, with the plural following the number, and the date and time on the right in the same mono capitals in the accent colour. The x of 4 count is gone, since the row already shows which ones are on and the total was only useful when the four states were hard to scan",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "trigger' + (on === 1 ? '' : 's')",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-forecast-line",
+  "date": "2026-12-01",
+  "change": "The page carries a three-day forecast: rain 0.0, 2.1 and 0.0 mm and maxima of 28, 29 and 28 degrees for 1 to 3 December, in a line under the chart inside the climate card, between the month-by-month drawing and the season block. It was first put in the trigger row, which then wrapped onto two lines, so it moved to the card it belongs to. The source is Open-Meteo, a model forecast, and the line's tooltip says so with the day-by-day figures; it is not an IMD product and should not be read as one. IMD's own city forecast page returned an empty stub when fetched, so the choice was a labelled model forecast or nothing",
+  "scope": "cities.html, data/city/bengaluru-south.json, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "fcline",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "cities-forecast-card"
+ },
+ {
+  "id": "cities-hero-forecast",
+  "date": "2026-12-01",
+  "change": "The hero is rearranged on this page: the mark moves to the left of the title, and the right-hand side carries a three-day forecast drawn with a droplet and a thermometer, 0.0, 2.1 and 0.0 mm and maxima of 28, 29 and 28 degrees for 1 to 3 December. This breaks the hero standard the six pages share, where the mark sits at the right and the space beside the title is empty; it is done here first so the idea can be judged, and the other five pages are untouched. The forecast also stays in the climate card, since the header version has no room for the source and the card version carries the tooltip that names Open-Meteo",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "hfc__cap",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "cities-forecast-card"
+ },
+ {
+  "id": "cities-forecast-card",
+  "date": "2026-12-01",
+  "change": "The hero goes back to the standard, mark at the right, and the forecast moves out of it into a card of its own. The first row is now two columns of unequal depth: the climate card on the left spans both rows, and the right holds the forecast card above the reservoir card. The forecast keeps the droplet and thermometer per day, now with room for the source line that the header version had to drop, and the duplicate forecast line inside the climate card is gone. The chart in the taller card is set to fill, so it draws larger rather than sitting in a pool of white",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "fc-card__b",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-hero-and-forecast-tidy",
+  "date": "2026-12-01",
+  "change": "Four small changes at the top of the Cities page. The crumb reads Mapunity rather than Resilience, and the standfirst South Bengaluru rather than the line about responses, which now sits better with the page being one city. The date leaves the trigger row, since the row is about what is on and the date belongs with the reading it came from. In the forecast card the three columns are left-aligned so the droplet and the thermometer line up down each column instead of floating in the middle, and Open-Meteo model moves into the card's label row on the right, where it names the source without taking a line of its own",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": ">Mapunity<",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-rainfall-levelled",
+  "date": "2026-12-01",
+  "change": "Heavy rain and very heavy rain become one trigger, Rainfall, with three levels that follow the warning colours: yellow at 64.5 to 115.5 mm in 24 hours, orange at 115.5 to 204.4, red above 204.4. The card shows the current level only, with the three colours beside the threshold so the reader can see the ladder and where today sits; today reads 0.0 mm and no level reached, and the yellow steps are shown as what would start. The merge also fixes an error: the old very heavy rule said above 115.5 mm, which swallowed the red band entirely. The trigger row drops to three, Rainfall, Heat and Water security, and the Rainfall tab takes the colour of the level in force rather than a fixed one",
+  "scope": "cities.html, data/city/bengaluru-south.json, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "ladder__i",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-forecast-left-aligned",
+  "date": "2026-12-01",
+  "change": "The forecast columns are left-aligned so each day's figures sit under the start of its date rather than centred, and the temperature reads 28 degrees slash 16 degrees with the symbol on both values. The slash is set smaller than the two figures so the maximum still leads",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "/ ' + x.tmin.toFixed(0)",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "cities-forecast-temp-tight"
+ },
+ {
+  "id": "cities-forecast-four-columns",
+  "date": "2026-12-01",
+  "change": "The forecast card is set on four equal columns, the unit column and the three days, so the first day's figures no longer crowd the icons. The values lose their units, since mm and degrees are already named beside the icons, and the temperature reads 28 slash 16 with the slash lighter than the two figures",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "repeat(4,1fr)",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "cities-forecast-units-column"
+ },
+ {
+  "id": "cities-forecast-temp-tight",
+  "date": "2026-12-01",
+  "change": "The high and low in the forecast are brought together, 28/16 rather than 28 slash 16 with spaces around the slash. The slash stays lighter than the figures so the maximum still reads first",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "'<small>/'",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-forecast-rows-swapped",
+  "date": "2026-12-01",
+  "change": "The temperature row now sits above the rainfall row in the forecast card, the thermometer first and the droplet beneath it",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "'<span class=\"fc-lab\">' + therm",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-forecast-type-larger",
+  "date": "2026-12-01",
+  "change": "The forecast card is set larger throughout: the label to 14, the source line to 10.5, the day headers to 12, the unit labels to 12 with 17-pixel icons, and the figures to 16 with the low at 12.5. Padding and row gaps grow to match, so the card keeps its proportions rather than becoming cramped",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": ".fc-v{font-family:var(--mono);font-size:16px",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-forecast-rule",
+  "date": "2026-12-01",
+  "change": "A single rule now runs under the three dates in the forecast card, drawn as one element spanning the three columns rather than a border on each, so it reads as a line across the table instead of three underlines with gaps between them",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "fc-rule",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-forecast-rule-full",
+  "date": "2026-12-01",
+  "change": "The rule under the dates now starts at the left edge of the table rather than after the unit column, so it runs the full width of the card's body and reads as one line under the header row",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "grid-column:1 / span 4",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "cities-forecast-units-column"
+ },
+ {
+  "id": "cities-forecast-units-column",
+  "date": "2026-12-01",
+  "change": "The forecast table takes a fifth column for the units, so the rows read icon, three days, unit: the thermometer with 28/16, 29/18 and 28/19 then degrees C, the droplet with 0.0, 2.1 and 0.0 then mm. The icons stand alone in the first column now that the unit sits at the far end, and the rule under the dates spans all five",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "fc-unit",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-forecast-units-label",
+  "date": "2026-12-01",
+  "change": "The fifth column of the forecast table carries a Units label, in the same small mono capitals as the three dates above it, so the column is named rather than left to be inferred from its contents",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "<span class=\"fcd__n\">Units</span>",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-forecast-spread",
+  "date": "2026-12-01",
+  "change": "The forecast table is spread across the card instead of sitting in five equal columns with the right-hand end empty. The icon and unit columns now take only what they need, the three days share the space between them, and the units sit against the right edge, so the table reaches both sides of the card",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "grid-template-columns:auto repeat(3,1fr) auto",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "cities-forecast-first-column"
+ },
+ {
+  "id": "cities-forecast-first-column",
+  "date": "2026-12-01",
+  "change": "The first column of the forecast table is widened to three quarters of a day column, and the three days give up the space between them. The icons had been pinned against the left edge with no room after them",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "0.75fr repeat(3,1fr) auto",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-forecast-centred",
+  "date": "2026-12-01",
+  "change": "The first and fifth columns of the forecast table are centred, so the droplet and the thermometer sit in the middle of their column and the units sit in the middle of theirs. The three date columns and their values are centred to match, which the wider first column made necessary: left-aligned content in unequal columns had stopped lining up",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": ".fc-lab{display:flex;align-items:center;justify-content:center",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-chart-taller",
+  "date": "2026-12-01",
+  "change": "The month-by-month chart is redrawn on a taller canvas, 300 units instead of 170, so it fills the left card down to the season block rather than sitting in the top half of it with white below. The bars and the temperature band scale with the new height, so the chart is the same shape, larger; the left column now ends level with the two cards on the right",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "W = 660, H = 300",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "cities-chart-taller-axis"
+ },
+ {
+  "id": "cities-chart-taller-axis",
+  "date": "2026-12-01",
+  "change": "The chart grows another fifteen per cent, to 345 units, and its axis labels go from 10.5 to 12. The temperature scale also gets a margin of its own: the plot now ends 34 units short of the canvas, so the December bar no longer runs under the degree labels, which the larger type had made obvious. The grid lines stop at the plot edge with the scale beyond them",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "var PW = W - 34;",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "cities-chart-left-axis"
+ },
+ {
+  "id": "cities-season-rule-tightened",
+  "date": "2026-12-01",
+  "change": "The rule between the chart and the season block moves up to sit ten pixels under the graph, and darkens from efe9df to cfc6b6. It had been pushed to the foot of the card by an auto margin, which with the taller chart left it far from the drawing it divides",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "border-top:1px solid #cfc6b6",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-season-rule-up-again",
+  "date": "2026-12-01",
+  "change": "The rule rises another ten pixels toward the graph, and the padding below it grows by the same ten so the season block keeps its place. Only the line moved",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": ".season{margin:0;padding-top:21px",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-chart-left-axis",
+  "date": "2026-12-01",
+  "change": "The rainfall scale moves outside the plot area, the way the temperature scale already sits: the plot starts 42 units in and the millimetre labels are right-aligned against that edge, so neither scale is drawn over the bars. The grid lines now run between the two margins rather than the full width",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "var LM = 42, RM = 34",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-season-values-under-bar",
+  "date": "2026-12-01",
+  "change": "The season figures move from the right-hand end of each row to directly beneath its bar: 259 of 452 mm and 43 per cent short under the SW monsoon, 123 of 195 and 37 per cent short under the NE. The value now sits under the thing it describes, and the row ends at the bar rather than trailing a number in a column of its own",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "srow__body",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "cities-season-bar-baseline"
+ },
+ {
+  "id": "cities-season-values-right",
+  "date": "2026-12-01",
+  "change": "The season figures under each bar are right-aligned, so 259 of 452 mm and its departure sit at the far end of the track rather than under its left edge, level with the normal mark they are being compared against",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": ".srow__v{font-family:var(--mono);font-size:12px;text-align:right",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-season-deficit-wording",
+  "date": "2026-12-01",
+  "change": "The season departures are written as words rather than signed percentages: 43% deficit and 37% deficit. The sign is carried by the word, so the figure reads the same way it would be spoken, and a season above normal would read as a surplus without further change",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "'% ' + (dep < 0 ? 'deficit' : 'surplus')",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-season-bar-baseline",
+  "date": "2026-12-01",
+  "change": "Each bar now sits on the baseline of its season name rather than centred against the block of bar and figures, so SW monsoon and the bottom of its blue and grey track share a line. The figures move to a second row beneath the bar, which keeps them under the track they belong to",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "align-items:end;padding:4px 0}",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-season-bar-baseline-fixed",
+  "date": "2026-12-01",
+  "change": "The bar now actually meets the baseline of its season name. The last attempt aligned the boxes rather than the letters: the label's line box extends about six pixels below its glyphs, so bottom-aligning the two cells left the bar sitting six pixels low. The bar is lifted by that six and measured against the render, its bottom now falls on the same row as the bottom of SW monsoon",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "overflow:hidden;\n margin-bottom:6px}",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "cities-season-nudges"
+ },
+ {
+  "id": "cities-season-nudges",
+  "date": "2026-12-01",
+  "change": "Each bar drops one pixel, so its bottom now sits a pixel below the baseline of its season name rather than exactly on it, and the line carrying the two monsoon date ranges moves down four pixels. Measured after: bar bottom 693 against a text bottom of 692",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "margin-bottom:5px}",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-season-dates-bracketed",
+  "date": "2026-12-01",
+  "change": "The two monsoon date ranges now bracket the line rather than running together on the left: SW monsoon, 1 Jun to 30 Sep 2026 at the left edge, NE monsoon, 1 Oct to 26 Nov 2026 at the right, with the separator between them dropped",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "justify-content:space-between;gap:14px",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-climate-head-split",
+  "date": "2026-12-01",
+  "change": "The card head is split: The year, month by month stays at the left and the legend and the source line move to the right, stacked and right-aligned. The season figures also sit two pixels closer to the bars above them, tightening each row into one block",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "climate__right",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-climate-legend-stacked",
+  "date": "2026-12-01",
+  "change": "The legend and the source are broken into three lines, each flush right against the card edge: Rain, mm, then Temperature in degrees C minimum to maximum, then the IMD source line. They had been two lines with the two keys sharing one, which left the shorter key floating rather than aligned with the others",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "align-items:flex-end;gap:3px;text-align:right",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "cities-head-grid"
+ },
+ {
+  "id": "cities-legend-flush-right",
+  "date": "2026-12-01",
+  "change": "The legend and source lines are pulled out to the card's right edge, so each of the three ends on the border rather than at the padding. Measured: all three now end at 787.3 against a card edge of 788.3, where they previously stopped 19 pixels short inside the padding",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "margin-right:-18px}",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "cities-legend-padded"
+ },
+ {
+  "id": "cities-legend-padded",
+  "date": "2026-12-01",
+  "change": "The legend and source lines come back fifteen pixels from the card edge, leaving them flush right with a margin of their own. Measured: all three end at 772.3 against a card edge of 788.3",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "margin-right:-3px}",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "cities-head-grid"
+ },
+ {
+  "id": "cities-head-grid",
+  "date": "2026-12-01",
+  "change": "The card head is rebuilt as a two-column, three-row table that spans the card the way the chart does. The title sits in the top left cell; Rain, mm, Temperature in degrees C, and the IMD source fill the right-hand cells down the three rows, each right-aligned. Measured: the three right-hand cells end at 769.3, exactly where the chart ends, so the legend is anchored to the graph's extent rather than to the card's padding",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "grid-template-columns:1fr auto;grid-auto-rows:auto",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-head-title-split",
+  "date": "2026-12-01",
+  "change": "The title is split across the two left cells: This year in the top left, Month by month beneath it, each level with Rain, mm and Temperature on the right. The third left cell stays empty and carries the source line on its own on the right",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "grid-column:1;grid-row:2\">Month by month",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-head-city-row",
+  "date": "2026-12-01",
+  "change": "THE YEAR replaces THIS YEAR, and the third row splits: Bengaluru City in the left cell, IMD climatological normals, 1981-2010 in the right. The city name had been inside the source string; it now has a cell of its own and is dropped from the line beside it",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": ">Bengaluru City<",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-city-key-style",
+  "date": "2026-12-01",
+  "change": "Bengaluru City is set in the same face as the line beside it, small mono in the muted colour, rather than the accent capitals used for the title. It reads as part of the same block as IMD climatological normals, 1981-2010, which is what it is: the station those normals come from",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "grid-row:3\">Bengaluru City",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-res-date-under-pct",
+  "date": "2026-12-01",
+  "change": "In the reservoir card's head the date moves out of the TMC line and sits under the percentage on the right, while 27.954 of 104.551 TMC stays under the title on the left. Each figure now has its own side of the card rather than sharing a single line",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "res__sub2",
    "paths": [
     "cities.html"
    ],

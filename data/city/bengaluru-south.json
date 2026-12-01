@@ -13,68 +13,152 @@
   "note": "Instance 01. Thresholds are national scales; owners are municipal roles; the geography is measured for this corporation.",
   "hazards": [
     {
-      "id": "rain-heavy",
+      "id": "rainfall",
       "hazard": "Rain",
-      "trigger": "Forecast or observation of 64.5 to 115.5 mm in 24 hours",
-      "scale": "Heavy-rain band, orange",
-      "starts": "Desilting crews and pumps moved to the listed flood-prone spots; lake gate watch opened",
-      "owner": "Chief Engineer, Stormwater",
-      "window": "On forecast, and through the monsoon from 15 May",
-      "where": "Flood-prone spots listed by the corporation",
-      "source": "IMD rainfall classification",
-      "assets": [
-        "drains",
-        "pumps",
-        "spots",
-        "tanks"
-      ],
-      "armed": "15 May to 30 Nov",
-      "pill": "Heavy rain",
-      "pillColour": "#c25a12"
-    },
-    {
-      "id": "rain-very-heavy",
-      "hazard": "Rain",
-      "trigger": "Above 115.5 mm in 24 hours, or a nowcast of the same",
-      "scale": "Very heavy rain, red",
-      "starts": "Relief centres opened in wards with a flood record; pumps pre-positioned; underpass diversions",
-      "owner": "Zonal Commissioner with the district authority",
-      "window": "Within six hours of the forecast",
-      "where": "Wards with a recorded flood history",
-      "source": "IMD rainfall classification",
-      "assets": [
-        "relief",
-        "pumps",
-        "underpasses",
-        "spots"
-      ],
-      "armed": "15 May to 30 Nov",
-      "pill": "Very heavy rain"
-    },
-    {
-      "id": "lake-spill",
-      "hazard": "Lake",
-      "trigger": "A tank at or above 90 per cent of full tank level with rain forecast",
-      "scale": "Local operating rule",
-      "starts": "Pre-emptive drawdown; alert to the ground below the tank; lake path closed",
-      "owner": "Lakes division",
-      "window": "Same day",
-      "where": "Tanks and the ground below them",
-      "source": "Municipal lake operating practice",
-      "assets": [
-        "tanks",
-        "grounds",
-        "parks"
-      ],
-      "armed": "Through the monsoon"
+      "pill": "Rainfall",
+      "pillColour": "#e0b422",
+      "level": "",
+      "level_note": "0.0 mm in the 24 hours to 1 Dec. No level reached.",
+      "levels": [
+        {
+          "name": "Yellow",
+          "colour": "#e0b422",
+          "threshold": "64.5 to 115.5 mm in 24 hours",
+          "owner": "Chief Engineer, Stormwater",
+          "window": "On forecast, and through the monsoon from 15 May",
+          "armed": "15 May to 30 Nov",
+          "where": "Flood-prone spots listed by the corporation",
+          "starts": [
+            {
+              "t": "Move desilting crews and pumps to the listed flood-prone spots",
+              "a": [
+                "drains",
+                "pumps",
+                "spots"
+              ]
+            },
+            {
+              "t": "Open the lake gate watch",
+              "a": [
+                "tanks"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Orange",
+          "colour": "#d2691e",
+          "threshold": "115.5 to 204.4 mm in 24 hours",
+          "owner": "The corporation and the district authority, with the lakes division",
+          "window": "Within six hours of the forecast",
+          "armed": "15 May to 30 Nov",
+          "where": "Wards with a flood record, and the tanks with the ground below them",
+          "starts": [
+            {
+              "t": "Open relief centres in the wards with a flood record",
+              "a": [
+                "relief"
+              ]
+            },
+            {
+              "t": "Pre-position pumps",
+              "a": [
+                "pumps",
+                "spots"
+              ]
+            },
+            {
+              "t": "Divert traffic from the underpasses",
+              "a": [
+                "underpasses"
+              ]
+            },
+            {
+              "t": "Draw the tank down ahead of the rain",
+              "a": [
+                "tanks"
+              ]
+            },
+            {
+              "t": "Alert the ground below the tank",
+              "a": [
+                "grounds"
+              ]
+            },
+            {
+              "t": "Close the lake path",
+              "a": [
+                "parks"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Red",
+          "colour": "#b3261e",
+          "threshold": "Above 204.4 mm in 24 hours",
+          "owner": "The corporation, the district authority and the lakes division",
+          "window": "On the warning, held until the water falls",
+          "armed": "15 May to 31 Dec",
+          "where": "The whole corporation, with the tanks and the ground below them first",
+          "starts": [
+            {
+              "t": "Close the underpasses and stop traffic through them",
+              "a": [
+                "underpasses"
+              ]
+            },
+            {
+              "t": "Open every relief centre in the wards with a flood record",
+              "a": [
+                "relief"
+              ]
+            },
+            {
+              "t": "Draw the tanks down and close the lake paths",
+              "a": [
+                "tanks",
+                "parks"
+              ]
+            },
+            {
+              "t": "Move people off the ground below the tanks",
+              "a": [
+                "grounds"
+              ]
+            },
+            {
+              "t": "Stop outdoor work and street-level operations",
+              "a": []
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "heat-wave",
       "hazard": "Heat",
       "trigger": "Maximum at or above 40 C, or 4.5 C above normal",
       "scale": "Heat-wave criterion for the plains",
-      "starts": "Water kiosks opened; park and lake hours extended; outdoor work rescheduled",
-      "owner": "Health Officer with the Zonal Commissioner",
+      "starts": [
+        {
+          "t": "Open water kiosks",
+          "a": [
+            "kiosks"
+          ]
+        },
+        {
+          "t": "Extend park and lake hours",
+          "a": [
+            "parks"
+          ]
+        },
+        {
+          "t": "Reschedule outdoor work",
+          "a": []
+        }
+      ],
+      "owner": "The Health Officer and the corporation",
       "window": "On declaration, and for the spell",
       "where": "Wards with the least canopy and the most outdoor work",
       "source": "IMD heat-wave criteria",
@@ -84,6 +168,49 @@
         "lighting"
       ],
       "armed": "1 March to 31 May"
+    },
+    {
+      "id": "water-security",
+      "hazard": "Water",
+      "pill": "Water security",
+      "pillColour": "#1f4e79",
+      "trigger": "Live storage in the four Cauvery reservoirs below 30 per cent at the end of the northeast monsoon, with no rain forecast",
+      "scale": "Local operating rule",
+      "starts": [
+        {
+          "t": "Take street washing, park irrigation and construction off potable water",
+          "a": [
+            "parks"
+          ]
+        },
+        {
+          "t": "Send tankers to the wards at the end of the line",
+          "a": [
+            "tankers"
+          ]
+        },
+        {
+          "t": "Start the leak-repair drive",
+          "a": [
+            "borewells"
+          ]
+        },
+        {
+          "t": "Issue the conservation advisory",
+          "a": []
+        }
+      ],
+      "owner": "BWSSB and the city corporation",
+      "window": "On the December storage reading, held until the monsoon returns",
+      "armed": "December to May",
+      "where": "Wards at the end of the supply line, and the corporation's parks, roads and building sites",
+      "assets": [
+        "tankers",
+        "borewells",
+        "parks",
+        "kiosks"
+      ],
+      "source": "Cauvery storage as published by KWRIS"
     }
   ],
   "assets": [
@@ -152,6 +279,18 @@
       "item": "Waste transfer and processing",
       "role": "Mitigation",
       "status": "Ward-level centres proposed"
+    },
+    {
+      "id": "tankers",
+      "item": "Water tankers",
+      "role": "Adaptation",
+      "status": "Hired by the ward when pressure fails"
+    },
+    {
+      "id": "borewells",
+      "item": "Borewells",
+      "role": "Adaptation",
+      "status": "Registered and unregistered, both in use"
     }
   ],
   "measured": [
@@ -317,23 +456,23 @@
     "caption": "The corporation outline, and the 28 places that held water in February 2017 and no longer do."
   },
   "status": {
-    "as_of": "2026-11-27",
-    "season": "North-east monsoon",
-    "lines": [
+    "as_of": "1 Dec 2026, 08:50 IST",
+    "source": "IMD Bengaluru district rainfall summary, 1 Dec 2026; KWRIS storage, 30 Nov 2026",
+    "triggers": [
       {
-        "k": "Rain",
-        "v": "Armed from 15 May",
-        "n": "Crews and pumps go to the listed spots on an orange forecast"
+        "id": "rainfall",
+        "state": "off",
+        "evidence": "0.0 mm in the 24 hours to 1 Dec. No level reached."
       },
       {
-        "k": "Tanks",
-        "v": "No drawdown on record",
-        "n": "A tank at 90 per cent of full level with rain forecast starts one"
+        "id": "heat-wave",
+        "state": "off",
+        "evidence": "Out of season: the heat window closed on 31 May."
       },
       {
-        "k": "Heat",
-        "v": "Not in season",
-        "n": "The 40 C trigger is a March to May condition"
+        "id": "water-security",
+        "state": "on",
+        "evidence": "Cauvery live storage 26.7 per cent on 30 Nov, below the 30 per cent threshold."
       }
     ]
   },
@@ -758,7 +897,6 @@
     "live_tmc": 27.954,
     "capacity_tmc": 104.551,
     "percent": 26.7,
-    "source": "KWRIS for the basin total; Tamil Nadu reservoir portal for the four dams",
     "dams": [
       {
         "name": "KRS",
@@ -797,6 +935,32 @@
         "as_of": "30 Nov 2026"
       }
     ],
-    "note": "Bengaluru drinks from this basin. The dams are not the corporation's to operate."
+    "note": "Bengaluru drinks from this basin. The dams are not the corporation's to operate.",
+    "source_basin": "KWRIS, Water Resources Department",
+    "source_dams": "Tamil Nadu reservoir portal"
+  },
+  "forecast": {
+    "source": "Open-Meteo model",
+    "as_of": "1 Dec 2026",
+    "days": [
+      {
+        "d": "1 Dec",
+        "rain": 0.0,
+        "tmax": 27.7,
+        "tmin": 16.4
+      },
+      {
+        "d": "2 Dec",
+        "rain": 2.1,
+        "tmax": 28.6,
+        "tmin": 18.2
+      },
+      {
+        "d": "3 Dec",
+        "rain": 0.0,
+        "tmax": 28.0,
+        "tmin": 18.9
+      }
+    ]
   }
 }

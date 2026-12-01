@@ -50,6 +50,7 @@ body{margin:0;background:var(--warm);color:var(--ink);font-family:var(--body);li
 
 
 
+
 .facts{display:flex;gap:30px;flex-wrap:wrap;margin:0 0 4px}
 .fact{font-size:13px;color:var(--muted)}
 .fact b{display:block;font-family:var(--display);font-size:24px;color:var(--ink);font-weight:400;line-height:1.2}
@@ -123,12 +124,23 @@ td.h{font-weight:600;white-space:nowrap}
 .rule{border:1px solid var(--line);border-radius:10px;background:#fff;margin:0 0 12px;overflow:hidden}
 .rule__when{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 16px;
  background:#f2eee6;border-bottom:1px solid var(--line)}
+.ladder{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px}
+.ladder__i{font-family:var(--mono);font-size:9.5px;letter-spacing:1.1px;text-transform:uppercase;
+ border:1px solid var(--lc);border-radius:4px;padding:2px 7px;color:var(--lc);opacity:.55}
+.ladder__i--on{background:var(--lc);border-color:var(--lc);color:#fff;opacity:1;font-weight:700}
+.ladder__n{font-family:var(--mono);font-size:10px;color:var(--muted);opacity:.8;margin-left:4px}
 .rule__th{font-family:var(--display);font-size:20px;line-height:1.25;flex:1;min-width:220px}
 .rule__body{display:grid;grid-template-columns:118px 1fr;gap:0 16px;padding:12px 16px}
 .rule__k{display:flex;align-items:center;font-family:var(--mono);font-size:10.5px;letter-spacing:1.1px;
  text-transform:uppercase;color:var(--muted);padding:5px 0;border-top:1px solid #f1ece3}
+.rule__k--top{align-items:flex-start;padding-top:13px}
 .rule__v{display:flex;align-items:center;font-size:15px;padding:5px 0;border-top:1px solid #f1ece3}
 .rule__v b{font-weight:600}
+.steps{margin:0;padding-left:17px}
+.steps li{margin:2px 0;padding-left:1px}
+.stepchips{display:inline-flex;flex-wrap:wrap;gap:5px;margin-left:7px;vertical-align:1px}
+.stepchips span{font-family:var(--mono);font-size:9.5px;letter-spacing:.4px;background:#eef3e6;
+ border:1px solid #cddcb8;border-radius:4px;padding:1px 5px;color:#3f5a24}
 .rule__on{display:flex;flex-wrap:wrap;gap:6px}
 .rule__on span{font-family:var(--mono);font-size:10.5px;letter-spacing:.4px;background:#f2eee6;
  border:1px solid #e6e0d4;border-radius:4px;padding:2px 6px;color:var(--muted)}
@@ -145,8 +157,43 @@ td.h{font-weight:600;white-space:nowrap}
 .wk em{font-style:normal;font-family:var(--mono);font-size:10.5px;letter-spacing:.5px;color:var(--muted);opacity:.8;margin-left:auto;flex:none;padding-top:2px}
 @media (max-width:1000px){.plan{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:700px){.plan{grid-template-columns:1fr}}
-.firstrow{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin:0 0 16px;align-items:stretch}
-.climate{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px 10px}
+.statusbar{display:flex;align-items:center;gap:15px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);
+ border-radius:12px;padding:11px 18px;margin:0 0 16px}
+.statusbar__t{font-family:var(--mono);font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;
+ color:var(--accent);font-weight:700;flex:none}
+.fc{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;letter-spacing:.5px;
+ color:var(--muted);border-left:1px solid #e6e0d4;padding-left:13px;margin-left:auto}
+.fc__t{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;opacity:.75}
+.fc b{font-weight:700;color:var(--ink)}
+.st{display:flex;align-items:center;gap:7px;font-size:15px;color:var(--muted)}
+.st__dot{width:11px;height:11px;border-radius:50%;border:1.5px solid #b9b1a6;background:transparent;flex:none}
+.st--on{color:var(--ink);font-weight:600}
+.st--on .st__dot{border-color:transparent;background:var(--c,#772a0c)}
+.st--unknown{opacity:.7}
+.st--unknown .st__dot{border-color:#c8a05a;border-style:dashed}
+.st__e{font-family:var(--mono);font-size:10.5px;color:var(--muted);opacity:.75}
+@media (max-width:900px){.statusbar{gap:10px}.statusbar__n{margin-left:0}}
+.firstrow{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+ grid-template-rows:auto 1fr;gap:16px;margin:0 0 16px;align-items:stretch}
+.firstrow .climate{grid-row:1 / span 2}
+.firstrow .fc-card{grid-column:2;grid-row:1}
+.firstrow .res{grid-column:2;grid-row:2}
+.climate{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px 12px;
+ display:flex;flex-direction:column}
+.fc-card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.fc-card__head{background:#f2eee6;border-bottom:1px solid var(--line);padding:10px 16px 9px;
+ display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.fc-card__t{font-family:var(--mono);font-size:14px;letter-spacing:1.3px;text-transform:uppercase;color:#6b655d;margin:0}
+.fc-card__b{padding:12px 16px 14px}
+.fc-grid{display:grid;grid-template-columns:0.75fr repeat(3,1fr) auto;gap:9px 14px;align-items:center}
+.fcd__n{font-family:var(--mono);font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);opacity:.85;text-align:center}
+.fc-rule{grid-column:1 / -1;height:1px;background:#e6e0d4;margin:-3px 0 1px}
+.fc-lab{display:flex;align-items:center;justify-content:center;gap:6px;font-family:var(--mono);font-size:12px;color:var(--muted);opacity:.9}
+.fc-unit{font-family:var(--mono);font-size:11.5px;color:var(--muted);opacity:.85;text-align:center}
+.fc-lab svg{width:17px;height:17px;flex:none}
+.fc-v{font-family:var(--mono);font-size:16px;color:var(--ink);font-weight:700;text-align:center}
+.fc-v small{font-weight:400;font-size:12.5px;color:var(--muted);opacity:.85}
+.fc-card__src{font-family:var(--mono);font-size:10.5px;letter-spacing:.4px;color:var(--muted);opacity:.8;flex:none}
 .res{background:#fff;border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
 .res__head{background:#f2eee6;border-bottom:1px solid var(--line);padding:12px 16px 11px}
 .res__body{padding:10px 16px 12px;display:flex;flex-direction:column;flex:1}
@@ -154,37 +201,47 @@ td.h{font-weight:600;white-space:nowrap}
 .res__top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:-7px 0 2px}
 .res__name{font-family:var(--display);font-size:24px;line-height:1.15;color:var(--ink)}
 .res__big{font-family:var(--display);font-size:35px;line-height:1;color:var(--accent);flex:none}
+.res__sub2{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0}
 .res__sub{font-size:14px;color:var(--muted);margin:0}
-.res__row{display:grid;grid-template-columns:1fr auto;gap:10px;padding:7px 0;border-top:1px solid #f1ece3}
-.res__col{display:flex;flex-direction:column;gap:2px;min-width:0}
+.res__date{font-family:var(--mono);font-size:11.5px;letter-spacing:.5px;color:var(--muted);opacity:.85}
+.res__row{display:grid;grid-template-columns:1fr auto;gap:10px;padding:6px 0;border-top:1px solid #f1ece3}
+.res__col{display:flex;flex-direction:column;gap:1px;min-width:0}
 .res__col--r{align-items:flex-end;text-align:right}
-.res__l2{font-family:var(--mono);font-size:11.5px;letter-spacing:.3px;color:var(--muted)}
+.res__l2{font-family:var(--mono);line-height:1.42;font-size:11.5px;letter-spacing:.3px;color:var(--muted)}
 .res__row:first-of-type{border-top:none;padding-top:2px}
-.res__n{flex:1;font-weight:600;font-size:14.5px}
-.res__p{font-size:14.5px;font-weight:600;color:var(--ink)}
-.res__lv{font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap}
+.res__n{flex:1;font-weight:600;font-size:14.5px;line-height:1.4}
+.res__p{font-size:14.5px;font-weight:600;line-height:1.4;color:var(--ink)}
+.res__lv{font-family:var(--mono);line-height:1.42;font-size:11.5px;color:var(--muted);white-space:nowrap}
 .res__src{font-family:var(--mono);font-size:10.5px;letter-spacing:.4px;color:var(--muted);opacity:.8;
  margin:10px 0 0;padding-top:8px;border-top:1px solid #f1ece3;line-height:1.5}
 .res__f{font-family:var(--mono);font-size:10px;color:var(--muted);opacity:.85;white-space:nowrap}
 @media (max-width:900px){.firstrow{grid-template-columns:1fr}}
 .climate svg{width:100%;height:auto;display:block}
-.climate__head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 6px}
+.climate__head{display:grid;grid-template-columns:1fr auto;grid-auto-rows:auto;gap:3px 14px;
+ width:100%;margin:0 0 8px;align-items:baseline}
+.climate__right{display:contents}
 .climate__t{font-family:var(--mono);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;
  color:var(--accent);font-weight:700}
 .climate__key{font-family:var(--mono);font-size:10.5px;letter-spacing:.6px;color:var(--muted);opacity:.85}
 .climate__key{white-space:nowrap}
-.season{margin:1px 0 2px;padding-top:12px;border-top:1px solid #efe9df}
+.fcline{display:flex;align-items:baseline;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.5px;
+ color:var(--muted);margin:8px 0 0;padding-top:8px;border-top:1px solid #efe9df}
+.fcline__t{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;opacity:.75}
+.fcline b{color:var(--ink);font-weight:700;font-size:12px}
+.fcline__d{margin-left:auto;opacity:.75}
+.season{margin:0;padding-top:21px;border-top:1px solid #cfc6b6}
 .season__h{display:flex;align-items:baseline;gap:10px;margin:0 0 6px}
 .season__t{font-family:var(--mono);font-size:10.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);flex:1}
 .season__b{font-family:var(--mono);font-size:10px;color:var(--muted);opacity:.7}
-.srow{display:grid;grid-template-columns:130px 1fr 108px;gap:10px;align-items:center;padding:3px 0}
+.srow{display:grid;grid-template-columns:130px 1fr;gap:3px 12px;align-items:end;padding:4px 0}
 .srow__n{font-size:13.5px;color:var(--ink)}
-.srow__bar{position:relative;height:14px;background:#f1ece3;border-radius:3px;overflow:hidden}
+.srow__bar{position:relative;height:14px;background:#f1ece3;border-radius:3px;overflow:hidden;
+ margin-bottom:5px}
 .srow__fill{position:absolute;left:0;top:0;bottom:0;background:#9dc4e0;border-radius:3px}
 .srow__mark{position:absolute;top:-2px;bottom:-2px;width:2px;background:#8a3f14}
 .srow__v{font-family:var(--mono);font-size:12px;text-align:right;color:var(--muted)}
 .srow__v b{color:var(--accent);font-weight:700}
-.climate__key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
+.climate__key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 5px 0 0;vertical-align:-1px}
 .footrule{margin:36px -24px 34px;height:2px;box-sizing:content-box;
  border-top:4px solid #205800;border-bottom:4px solid #60a000}
 .measured{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
@@ -205,9 +262,9 @@ footer{margin:38px 0 40px;padding-top:16px;border-top:1px solid var(--line);font
 <div class="wrap">
   <header class="header">
     <div>
-      <div class="header__eyebrow">Resilience</div>
+      <div class="header__eyebrow">Mapunity</div>
       <h1 class="header__title">City resilience</h1>
-      <p class="header__sub">What starts a response, who acts, and where.</p>
+      <p class="header__sub">South Bengaluru</p>
     </div>
     <a href="index.html" aria-label="Resilience home"><img class="header__logo" src="logos/resilience-mark.png" alt="Resilience"></a>
   </header>
@@ -232,25 +289,48 @@ function cityPage(c){
   }).join('');
   var assetById = {};
   (c.assets || []).forEach(function(a){ assetById[a.id] = a; });
+  var levelOf = function(h){
+    if (!h.levels) return null;
+    var hit = h.levels.filter(function(l){ return l.name === h.level; })[0];
+    return hit || h.levels[0];
+  };
   var ruleTabs = (c.hazards || []).map(function(h, i){
+    var lv = levelOf(h);
+    var colour = (h.level && lv) ? lv.colour : h.pillColour;
     return '<button class="ttab' + (i === 0 ? ' on' : '') + '" role="tab" aria-selected="' + (i === 0 ? 'true' : 'false') +
-      '" data-pane="rt-' + i + '"' + (h.pillColour ? ' style="--pc:' + esc(h.pillColour) + '"' : '') + '>' +
+      '" data-pane="rt-' + i + '"' + (colour ? ' style="--pc:' + esc(colour) + '"' : '') + '>' +
       esc(h.pill || h.hazard) + '</button>';
   }).join('');
   var ruleCards = (c.hazards || []).map(function(h){
-    var on = (h.assets || []).map(function(id){
-      var a = assetById[id];
-      return '<span>' + esc(a ? a.item : id) + '</span>';
-    }).join('');
+    var src = levelOf(h) || h;
+    var ladder = '';
+    if (h.levels){
+      ladder = '<div class="ladder">' + h.levels.map(function(l){
+        var cur = (l.name === (h.level || ''));
+        return '<span class="ladder__i' + (cur ? ' ladder__i--on' : '') + '" style="--lc:' + esc(l.colour) + '">' +
+               esc(l.name) + '</span>';
+      }).join('') +
+      (h.level ? '' : '<span class="ladder__n">' + esc(h.level_note || 'no level reached') + '</span>') + '</div>';
+    }
     return '<div class="rule">' +
-      '<div class="rule__when"><span class="rule__th">' + esc(h.trigger) + '</span></div>' +
+      '<div class="rule__when"><span class="rule__th">' + esc(src.threshold) + '</span>' + ladder + '</div>' +
       '<div class="rule__body">' +
-        '<div class="rule__k">Who acts</div><div class="rule__v"><b>' + esc(h.owner) + '</b></div>' +
-        '<div class="rule__k">What starts</div><div class="rule__v">' + esc(h.starts) + '</div>' +
-        '<div class="rule__k">On</div><div class="rule__v"><div class="rule__on">' + on + '</div></div>' +
-        '<div class="rule__k">Within</div><div class="rule__v">' + esc(h.window) + '</div>' +
-        '<div class="rule__k">Armed</div><div class="rule__v">' + esc(h.armed || '') + '</div>' +
-        '<div class="rule__k">Where</div><div class="rule__v">' + esc(h.where) + '</div>' +
+        '<div class="rule__k">Who acts</div><div class="rule__v"><b>' + esc(src.owner) + '</b></div>' +
+        '<div class="rule__k' + (Array.isArray(src.starts) ? ' rule__k--top' : '') + '">What starts</div><div class="rule__v">' +
+          (Array.isArray(src.starts)
+            ? '<ul class="steps">' + src.starts.map(function(x){
+                var t = (typeof x === 'string') ? x : x.t;
+                var ids = (x && x.a) ? x.a : [];
+                var chips = ids.map(function(id){
+                  var a = assetById[id];
+                  return '<span>' + esc(a ? a.item : id) + '</span>';
+                }).join('');
+                return '<li>' + esc(t) + (chips ? '<span class="stepchips">' + chips + '</span>' : '') + '</li>';
+              }).join('') + '</ul>'
+            : esc(src.starts)) + '</div>' +
+        '<div class="rule__k">Within</div><div class="rule__v">' + esc(src.window) + '</div>' +
+        '<div class="rule__k">Armed</div><div class="rule__v">' + esc(src.armed || '') + '</div>' +
+        '<div class="rule__k">Where</div><div class="rule__v">' + esc(src.where) + '</div>' +
       '</div></div>';
   });
   var rules = '<div class="tabgroup"><div class="ttabs ttabs--trig" role="tablist">' + ruleTabs + '</div>' +
@@ -319,16 +399,17 @@ function cityPage(c){
 
   var climate = '';
   if (c.climate && c.climate.rain && c.climate.rain.length === 12){
-    var cl = c.climate, W = 660, H = 170, top = 12, base = 138, bw = 26;
+    var cl = c.climate, W = 660, H = 345, top = 20, base = 288, bw = 26;
     var rainMax = Math.max.apply(null, cl.rain) * 1.15;
     var tHi = 40, tLo = 10;
     var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     function yRain(v){ return base - (v / rainMax) * (base - top); }
     function yTemp(v){ return base - ((v - tLo) / (tHi - tLo)) * (base - top); }
-    var slot = W / 12;
+    var LM = 42, RM = 34, PW = W - LM - RM;
+    var slot = PW / 12;
     var bars = '', labels = '', tmaxPts = [], tminPts = [];
     cl.rain.forEach(function(v, i){
-      var cx = slot * i + slot / 2;
+      var cx = LM + slot * i + slot / 2;
       bars += '<rect x="' + (cx - bw/2).toFixed(1) + '" y="' + yRain(v).toFixed(1) + '" width="' + bw +
               '" height="' + (base - yRain(v)).toFixed(1) + '" rx="2" fill="#9dc4e0"/>';
       labels += '<text x="' + cx.toFixed(1) + '" y="' + (base + 16) + '" text-anchor="middle" ' +
@@ -342,15 +423,15 @@ function cityPage(c){
     var tAxis = '';
     [10, 20, 30, 40].forEach(function(v){
       tAxis += '<text x="' + (W - 2) + '" y="' + (yTemp(v) + 3).toFixed(1) + '" text-anchor="end" ' +
-               'font-family="JetBrains Mono, monospace" font-size="10.5" fill="#8a3f14">' + v + '&#176;</text>';
+               'font-family="JetBrains Mono, monospace" font-size="12" fill="#8a3f14">' + v + '&#176;</text>';
     });
     var grid = '';
     [0, 50, 100, 150, 200].forEach(function(v){
       if (v <= rainMax){
-        grid += '<line x1="0" y1="' + yRain(v).toFixed(1) + '" x2="' + W + '" y2="' + yRain(v).toFixed(1) +
+        grid += '<line x1="' + LM + '" y1="' + yRain(v).toFixed(1) + '" x2="' + (LM + PW) + '" y2="' + yRain(v).toFixed(1) +
                 '" stroke="#efe9df" stroke-width="1"/>' +
-                '<text x="2" y="' + (yRain(v) - 3).toFixed(1) + '" font-family="JetBrains Mono, monospace" ' +
-                'font-size="10.5" fill="#57514a">' + v + '</text>';
+                '<text x="' + (LM - 7) + '" y="' + (yRain(v) + 4).toFixed(1) + '" text-anchor="end" font-family="JetBrains Mono, monospace" ' +
+                'font-size="12" fill="#57514a">' + v + '</text>';
       }
     });
     var seasonBlock = '';
@@ -366,18 +447,25 @@ function cityPage(c){
           return '<div class="srow"><span class="srow__n">' + esc(sn.name) + '</span>' +
             '<span class="srow__bar"><span class="srow__fill" style="width:' + w.toFixed(1) + '%"></span>' +
             '<span class="srow__mark" style="left:' + mark.toFixed(1) + '%"></span></span>' +
+            '<span></span>' +
             '<span class="srow__v">' + sn.actual.toFixed(0) + ' of ' + sn.normal.toFixed(0) + ' mm &nbsp;' +
-            '<b>' + (dep > 0 ? '+' : '') + dep.toFixed(0) + '%</b></span></div>';
+            '<b>' + Math.abs(dep).toFixed(0) + '% ' + (dep < 0 ? 'deficit' : 'surplus') + '</b></span></div>';
         }).join('') +
-        '<div class="srow" style="grid-template-columns:1fr"><span class="srow__v" style="text-align:left">' +
-          esc(cl.seasons.map(function(sn){ return sn.name + ', ' + sn.period; }).join(' \u00b7 ')) + '</span></div>' +
+        '<div class="srow" style="grid-template-columns:1fr;margin-top:4px">' +
+          '<span class="srow__v" style="display:flex;justify-content:space-between;gap:14px">' +
+          cl.seasons.map(function(sn){ return '<span>' + esc(sn.name + ', ' + sn.period) + '</span>'; }).join('') +
+          '</span></div>' +
         '</div>';
     }
     climate = '<div class="climate"><div class="climate__head">' +
-        '<span class="climate__t">The year, month by month</span>' +
-        '<span class="climate__key"><i style="background:#9dc4e0"></i>Rain, mm' +
-          '<i style="background:#c25a12;opacity:.35"></i>Temperature, ' + '&#176;C' + ' (min to max)</span>' +
-        '<span class="climate__key" style="flex-basis:100%;margin-top:2px;opacity:.75">' + esc(c.climate.source) + '</span></div>' +
+        '<span class="climate__t" style="grid-column:1;grid-row:1">The year</span>' +
+        '<span class="climate__t" style="grid-column:1;grid-row:2">Month by month</span>' +
+        '<span class="climate__key" style="grid-column:2;grid-row:1;text-align:right"><i style="background:#9dc4e0"></i>Rain, mm</span>' +
+        '<span class="climate__key" style="grid-column:2;grid-row:2;text-align:right"><i style="background:#c25a12;opacity:.35"></i>Temperature, ' + '&#176;C' + '</span>' +
+        '<span class="climate__key" style="grid-column:1;grid-row:3">Bengaluru City</span>' +
+        '<span class="climate__key" style="grid-column:2;grid-row:3;text-align:right;opacity:.75">' +
+          esc(c.climate.source.replace(/Bengaluru city,\s*/i, '')) + '</span>' +
+      '</div>' +
       '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Monthly rainfall and temperature normals">' +
         grid + tAxis +
         '<path d="' + band + '" fill="#c25a12" fill-opacity=".10" stroke="none"/>' +
@@ -404,12 +492,55 @@ function cityPage(c){
     res = '<div class="res"><div class="res__head"><div class="card__t">Storage levels</div>' +
       '<div class="res__top"><span class="res__name">' + esc(rv.basin) + ' Reservoirs</span>' +
       '<span class="res__big">' + rv.percent + '%</span></div>' +
-      '<p class="res__sub">' + rv.live_tmc + ' of ' + rv.capacity_tmc + ' TMC &middot; ' + esc(rv.as_of) + '</p></div>' +
+      '<div class="res__sub2"><span class="res__sub">' + rv.live_tmc + ' of ' + rv.capacity_tmc + ' TMC</span>' +
+        '<span class="res__date">' + esc(rv.as_of) + '</span></div></div>' +
       '<div class="res__body">' + damRows +
-      '<p class="res__src">' + esc(rv.source) + ', both ' + esc(rv.as_of) + '.</p></div></div>';
+      '<p class="res__src">Basin total: ' + esc(rv.source_basin) + ', ' + esc(rv.as_of) +
+        '. Per-dam levels and flows: ' + esc(rv.source_dams) + ', ' + esc(rv.as_of) +
+        '. Two publications of the same date, not one reading.</p></div></div>';
   }
 
-  return '<div class="firstrow">' + climate + res + '</div>' + '<div class="top">' + map +
+
+  var forecastCard = '';
+  if (c.forecast && c.forecast.days){
+    var drop = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.4c0 0-4.6 5.4-4.6 8.3a4.6 4.6 0 0 0 9.2 0C12.6 6.8 8 1.4 8 1.4z" fill="#7fa8c9"/></svg>';
+    var therm = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6a2.1 2.1 0 0 1 2.1 2.1v5.6a3.4 3.4 0 1 1-4.2 0V3.7A2.1 2.1 0 0 1 8 1.6z" fill="none" stroke="#c25a12" stroke-width="1.3"/><circle cx="8" cy="11.6" r="1.5" fill="#c25a12"/></svg>';
+    forecastCard = '<div class="fc-card"><div class="fc-card__head"><p class="fc-card__t">Next 3 days</p>' +
+        '<span class="fc-card__src">' + esc(c.forecast.source) + '</span></div>' +
+      '<div class="fc-card__b"><div class="fc-grid">' +
+        '<span></span>' + c.forecast.days.map(function(x){ return '<span class="fcd__n">' + esc(x.d) + '</span>'; }).join('') +
+        '<span class="fcd__n">Units</span>' +
+        '<span class="fc-rule"></span>' +
+        '<span class="fc-lab">' + therm + '</span>' +
+          c.forecast.days.map(function(x){ return '<span class="fc-v">' + x.tmax.toFixed(0) + '<small>/' + x.tmin.toFixed(0) + '</small></span>'; }).join('') +
+          '<span class="fc-unit">&deg;C</span>' +
+        '<span class="fc-lab">' + drop + '</span>' +
+          c.forecast.days.map(function(x){ return '<span class="fc-v">' + x.rain.toFixed(1) + '</span>'; }).join('') +
+          '<span class="fc-unit">mm</span>' +
+      '</div></div></div>';
+  }
+
+  var statusBar = '';
+  if (c.status && c.status.triggers){
+    var rank = {on:0, unknown:1, off:2};
+    var ordered = c.status.triggers.slice().sort(function(a,b){ return (a.state in rank ? rank[a.state] : 2) - (b.state in rank ? rank[b.state] : 2); });
+    var on = c.status.triggers.filter(function(t){ return t.state === 'on'; }).length;
+    var label = on + ' trigger' + (on === 1 ? '' : 's') + ' today';
+    statusBar = '<div class="statusbar"><span class="statusbar__t">' + label + '</span>' +
+      ordered.map(function(t){
+        var h = (c.hazards || []).filter(function(x){ return x.id === t.id; })[0] || {};
+        var cls = t.state === 'on' ? ' st--on' : (t.state === 'unknown' ? ' st--unknown' : '');
+        return '<span class="st' + cls + '" title="' + esc(t.evidence || '') + '"' +
+               (h.pillColour ? ' style="--c:' + esc(h.pillColour) + '"' : '') + '>' +
+               '<span class="st__dot"></span>' + esc(h.pill || h.hazard || t.id) +
+               (t.state === 'unknown' ? ' <span class="st__e">not checked</span>' : '') + '</span>';
+      }).join('') +
+
+
+      '</div>';
+  }
+
+  return statusBar + '<div class="firstrow">' + climate + forecastCard + res + '</div>' + '<div class="top">' + map +
       '<div class="stack">' + eventsCard + '</div></div>' +
     '<h2>Responding to triggers</h2>' +
     rules +
