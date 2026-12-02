@@ -568,28 +568,28 @@
     "caption": "The corporation outline, and the 28 places that held water in February 2017 and no longer do."
   },
   "status": {
-    "as_of": "1 Dec 2026, 17:00 IST",
-    "source": "IMD Bengaluru district rainfall summary, 1 Dec 2026; KWRIS storage, 30 Nov 2026; air quality from Mugilu, 1 Dec 2026, 15:45 IST",
+    "as_of": "2 Dec 2026, 07:32 IST",
+    "source": "IMD Bengaluru district rainfall summary for 1 Dec 2026 (the 2 Dec issue was not out at the time of this check); KWRIS basin storage, 2 Dec 2026; Tamil Nadu reservoir portal per-dam figures, 2 Dec 2026; air quality from Mugilu, 2 Dec 2026, 05:45 IST; forecast from Open-Meteo, 2 Dec 2026",
     "triggers": [
       {
         "id": "rainfall",
         "state": "off",
-        "evidence": "0.0 mm in the 24 hours to 1 Dec. No level reached."
+        "evidence": "0.0 mm in the 24 hours to 1 Dec, against a normal of 0.6 mm. The season from 1 Oct to 1 Dec stands at 123.2 mm against 197.2, a departure of -38 per cent. No level reached. IMD had not posted the 2 Dec bulletin by this check."
       },
       {
         "id": "heat-wave",
         "state": "off",
-        "evidence": "Out of season: the heat window closed on 31 May."
+        "evidence": "Out of season: the heat window closed on 31 May. The forecast maximum today is 28.4 C."
       },
       {
         "id": "water-security",
         "state": "on",
-        "evidence": "Cauvery live storage 26.7 per cent on 30 Nov, below the 30 per cent threshold."
+        "evidence": "Cauvery live storage 27.34 of 104.55 TMC, 26.1 per cent on 2 Dec, below the 30 per cent threshold."
       },
       {
         "id": "air-quality",
         "state": "off",
-        "evidence": "Worst of the seven stations inside the corporation: BTM Layout, AQI 85, satisfactory, 15:45 IST on 1 Dec. The moderate level starts at 101."
+        "evidence": "Worst of the five reporting stations inside the corporation: RVCE-Mailasandra, AQI 100, satisfactory, at 05:45 IST on 2 Dec. The moderate level starts at 101."
       }
     ]
   },
@@ -1001,55 +1001,55 @@
       },
       {
         "name": "NE monsoon",
-        "period": "1 Oct to 26 Nov 2026",
-        "actual": 123.1,
-        "normal": 194.7,
-        "basis": "Bengaluru Urban district, IMD, to 26 Nov"
+        "period": "1 Oct to 1 Dec 2026",
+        "actual": 123.2,
+        "normal": 197.2,
+        "basis": "Bengaluru Urban district, IMD, to 1 Dec"
       }
     ]
   },
   "reservoirs": {
     "basin": "Cauvery",
-    "as_of": "30 Nov 2026",
-    "live_tmc": 27.954,
+    "as_of": "2 Dec 2026",
+    "live_tmc": 27.339,
     "capacity_tmc": 104.551,
-    "percent": 26.7,
+    "percent": 26.1,
     "dams": [
       {
         "name": "KRS",
-        "percent": 37.5,
-        "inflow": 769,
-        "outflow": 4739,
-        "level_ft": 94.1,
+        "percent": 36.0,
+        "inflow": 1291,
+        "outflow": 5384,
+        "level_ft": 93.0,
         "full_ft": 124.8,
-        "as_of": "30 Nov 2026"
+        "as_of": "2 Dec 2026"
       },
       {
         "name": "Kabini",
-        "percent": 59.0,
-        "inflow": 279,
-        "outflow": 1500,
-        "level_ft": 50.65,
+        "percent": 57.9,
+        "inflow": 220,
+        "outflow": 1275,
+        "level_ft": 50.21,
         "full_ft": 65.0,
-        "as_of": "30 Nov 2026"
+        "as_of": "2 Dec 2026"
       },
       {
         "name": "Harangi",
-        "percent": 50.9,
-        "inflow": 258,
-        "outflow": 1100,
-        "level_ft": 111.57,
+        "percent": 48.6,
+        "inflow": 93,
+        "outflow": 1200,
+        "level_ft": 109.64,
         "full_ft": 129.0,
-        "as_of": "30 Nov 2026"
+        "as_of": "2 Dec 2026"
       },
       {
         "name": "Hemavathi",
-        "percent": 47.4,
-        "inflow": 96,
-        "outflow": 2000,
-        "level_ft": 91.25,
+        "percent": 47.2,
+        "inflow": 91,
+        "outflow": 300,
+        "level_ft": 91.18,
         "full_ft": 117.0,
-        "as_of": "30 Nov 2026"
+        "as_of": "2 Dec 2026"
       }
     ],
     "note": "Bengaluru drinks from this basin. The dams are not the corporation's to operate.",
@@ -1058,30 +1058,30 @@
   },
   "forecast": {
     "source": "Open-Meteo model",
-    "as_of": "1 Dec 2026",
+    "as_of": "2 Dec 2026",
     "days": [
       {
-        "d": "1 Dec",
-        "rain": 0.0,
-        "tmax": 27.7,
-        "tmin": 16.4
-      },
-      {
         "d": "2 Dec",
-        "rain": 2.1,
-        "tmax": 28.6,
-        "tmin": 18.2
+        "rain": 3.0,
+        "tmax": 28.4,
+        "tmin": 18.5
       },
       {
         "d": "3 Dec",
         "rain": 0.0,
-        "tmax": 28.0,
-        "tmin": 18.9
+        "tmax": 27.7,
+        "tmin": 18.0
+      },
+      {
+        "d": "4 Dec",
+        "rain": 0.0,
+        "tmax": 28.4,
+        "tmin": 18.6
       }
     ]
   },
   "air": {
-    "as_of": "1 Dec 2026, 15:45 IST",
+    "as_of": "2 Dec 2026, 05:45 IST",
     "source": "Mugilu (mugilu.live), mirroring CPCB and Airnet (CSTEP) via the OAQ broker",
     "point": "12.912, 77.62",
     "stations": [
@@ -1089,70 +1089,53 @@
         "name": "Silk Board",
         "net": "CPCB",
         "km": 0.7,
-        "aqi": 63,
-        "band": "satisfactory",
-        "pm25": 28.0,
-        "pm10": 63.0
+        "aqi": 47,
+        "band": "good",
+        "pm25": 21.0,
+        "pm10": 47.0
       },
       {
         "name": "BTM Layout",
         "net": "CPCB",
         "km": 2.7,
-        "aqi": 85,
+        "aqi": 86,
         "band": "satisfactory",
-        "pm25": 34.0,
-        "pm10": 85.2
-      },
-      {
-        "name": "JP Nagar 2nd phase",
-        "net": "Airnet",
-        "km": 3.6,
-        "aqi": null,
-        "band": "not reporting",
-        "pm25": null,
-        "pm10": null
+        "pm25": 36.52,
+        "pm10": 86.26
       },
       {
         "name": "Jayanagar 5th Block",
         "net": "CPCB",
         "km": 3.9,
-        "aqi": 57,
+        "aqi": 53,
         "band": "satisfactory",
         "pm25": 32.0,
-        "pm10": 57.0
+        "pm10": 42.0
       },
       {
-        "name": "AECS C Block, Begur",
-        "net": "Airnet",
-        "km": 4.6,
-        "aqi": 38,
+        "name": "Bapuji Nagar",
+        "net": "CPCB",
+        "km": 9.8,
+        "aqi": 32,
         "band": "good",
-        "pm25": 23.1,
-        "pm10": 28.1
-      },
-      {
-        "name": "JP Nagar 7th phase",
-        "net": "Airnet",
-        "km": 5.5,
-        "aqi": 24,
-        "band": "good",
-        "pm25": 14.3,
+        "pm25": null,
         "pm10": null
       },
       {
-        "name": "Kaikondrahalli",
-        "net": "Airnet",
-        "km": 6.9,
-        "aqi": 34,
-        "band": "good",
-        "pm25": 20.3,
-        "pm10": 24.6
+        "name": "RVCE-Mailasandra",
+        "net": "CPCB",
+        "km": 12.8,
+        "aqi": 100,
+        "band": "satisfactory",
+        "pm25": 34.05,
+        "pm10": 60.98
       }
     ],
     "worst": {
-      "name": "BTM Layout",
-      "aqi": 85,
+      "name": "RVCE-Mailasandra",
+      "aqi": 100,
       "band": "satisfactory"
-    }
+    },
+    "note": "Five stations inside the corporation reported at 05:45 IST. The Airnet sites read on 1 Dec (JP Nagar 2nd phase, AECS C Block Begur, JP Nagar 7th phase, Kaikondrahalli) were absent from the feed."
   }
 }
