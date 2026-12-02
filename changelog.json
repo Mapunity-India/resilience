@@ -5564,5 +5564,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "advisories-drop-conservation-line",
+  "date": "2026-12-02",
+  "change": "Issue the conservation advisory comes out of the water security block. It was circular: the advisory is what the reader is already holding, so telling officials to issue one is telling them to do what the page has just done. Three lines remain on the officials side",
+  "scope": "data/advisories.json, cities.html, changelog.json",
+  "check": {
+   "type": "absent",
+   "pattern": "Issue the conservation advisory",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
