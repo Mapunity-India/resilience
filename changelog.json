@@ -5333,6 +5333,21 @@
     "cities.html"
    ],
    "min": 1
+  },
+  "superseded_by": "cities-res-no-percent"
+ },
+ {
+  "id": "cities-res-no-percent",
+  "date": "2026-12-02",
+  "change": "The percentage comes off the reservoir card altogether. The figure is 27.3 TMC and the line beneath says of 104.6 TMC that can be drawn, so the card states a quantity and its ceiling and nothing else. The percentage survives only where the rule is written in it: the water security trigger reads live storage against a 30 per cent threshold",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "of 104.6 TMC that can be drawn",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
   }
  }
 ]
