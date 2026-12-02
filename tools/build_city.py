@@ -299,7 +299,7 @@ function cityPage(c){
     var colour = (h.level && lv) ? lv.colour : h.pillColour;
     return '<button class="ttab' + (i === 0 ? ' on' : '') + '" role="tab" aria-selected="' + (i === 0 ? 'true' : 'false') +
       '" data-pane="rt-' + i + '"' + (colour ? ' style="--pc:' + esc(colour) + '"' : '') + '>' +
-      esc(h.pill || h.hazard) + '</button>';
+      esc(h.tab || h.pill || h.hazard) + '</button>';
   }).join('');
   var ruleCards = (c.hazards || []).map(function(h){
     var src = levelOf(h) || h;

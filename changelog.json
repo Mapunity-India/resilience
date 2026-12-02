@@ -5257,6 +5257,21 @@
     "cities.html"
    ],
    "min": 1
+  },
+  "superseded_by": "cities-rainfall-tab-only"
+ },
+ {
+  "id": "cities-rainfall-tab-only",
+  "date": "2026-12-02",
+  "change": "The fuller name belongs to the tab only: Rainfall and flooding in Triggers and responses, Rainfall in the status row, which is a list of states and wants the short word. The two labels were one field, so a tab field is added and the tabs read it first while the row keeps the pill. The chart's lower bound line stands",
+  "scope": "cities.html, data/city/bengaluru-south.json, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "Rainfall and flooding",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
   }
  }
 ]

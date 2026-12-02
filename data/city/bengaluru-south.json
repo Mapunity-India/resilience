@@ -15,7 +15,7 @@
     {
       "id": "rainfall",
       "hazard": "Rain",
-      "pill": "Rainfall and flooding",
+      "pill": "Rainfall",
       "pillColour": "#e0b422",
       "level": "",
       "level_note": "Threshold levels at 64.5, 115.5 and 204.4 mm in 24 hours",
@@ -134,7 +134,8 @@
           ]
         }
       ],
-      "threshold": "Rain above 64.5 mm in 24 hours"
+      "threshold": "Rain above 64.5 mm in 24 hours",
+      "tab": "Rainfall and flooding"
     },
     {
       "id": "heat-wave",
