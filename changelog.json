@@ -5216,5 +5216,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "akvan-postevent-sections",
+  "date": "2026-12-02",
+  "change": "Akvan gets the four sections the other two retired pages carry, written from the post-event record: How the warnings helped (4,40,461 moved, no deaths, 2,316 babies delivered in the shelters, and the evacuation running two days before landfall), The damage (209 mm at Patrapur, 118.74 mm the Ganjam average, crop loss in five districts, the Baghua reservoir breaching its canals, relief and the raised compensation, and the flooding in West Bengal), What worked (the coast emptied on a forecast, and nobody died) and What it left behind (water rather than wind, and the same district assessed for a second storm in three weeks). The sources card names the briefings and reports behind the figures, and the links-checked date moves to 2 December",
+  "scope": "events/akvan.html, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "Baghua crossed its capacity",
+   "paths": [
+    "events/akvan.html"
+   ],
+   "min": 1
+  }
  }
 ]
