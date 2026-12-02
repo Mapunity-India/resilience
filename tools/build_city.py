@@ -345,7 +345,7 @@ function cityPage(c){
       var steps = (src.starts || []).map(function(x){
         return '<li>' + esc(typeof x === 'string' ? x : x.t) + '</li>';
       }).join('');
-      return '<ol class="adv__acts">' + steps + '</ol>';
+      return '<ul class="adv__acts">' + steps + '</ul>';
     }).join('');
 
     var right = inForce.map(function(t){
