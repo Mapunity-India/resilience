@@ -129,12 +129,9 @@ td.h{font-weight:600;white-space:nowrap}
 .adv__col + .adv__col{padding:0 0 0 26px;border-left:1px solid #e6e0d4}
 .adv__h{font-family:var(--mono);font-size:11px;letter-spacing:1.3px;text-transform:uppercase;
  color:var(--accent);margin:0 0 12px}
-.adv__trig{font-family:var(--mono);font-size:11px;letter-spacing:1.1px;text-transform:uppercase;
- color:var(--muted);margin:0 0 8px}
 .adv__acts{margin:0 0 10px;padding-left:20px}
 .adv__acts li{font-size:16px;line-height:1.55;margin:0 0 9px;color:var(--ink)}
 .adv__acts--pub{padding-left:18px}
-.adv__who{font-family:var(--mono);font-size:11px;letter-spacing:.6px;color:var(--muted);margin:6px 0 0}
 .adv__calm{font-size:16px;line-height:1.55;color:var(--ink);margin:0}
 @media (max-width:820px){
  .adv__cols{grid-template-columns:1fr}
