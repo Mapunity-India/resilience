@@ -5230,5 +5230,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-triggers-20261202-0732",
+  "date": "2026-12-02",
+  "change": "The four Bengaluru South trigger readings are refreshed for the morning of 2 December. Rain stays off at 0.0 mm in the 24 hours to 1 December, with the season at 123.2 mm against 197.2, a departure of -38 per cent, and the card now carries that departure from the same bulletin. Water security stays on, Cauvery live storage down from 26.7 to 26.1 per cent on 2 December, 27.339 of 104.551 TMC, with the per-dam levels and flows re-read from the Tamil Nadu portal. Air stays off but the worst station inside the corporation moves from BTM Layout at 85 to RVCE-Mailasandra at 100, still under the 101 rung, on five reporting stations because the four Airnet sites read yesterday were absent from the feed. The forecast moves to 2 to 4 December, 3.0 mm of rain today then nothing. IMD had not posted the 2 December district summary at this check, so the rain reading stays at its own date of 1 December.",
+  "scope": "data/city/bengaluru-south.json, cities.html, changelog.json, tools/run-log.jsonl",
+  "check": {
+   "type": "contains",
+   "pattern": "2 Dec 2026, 07:32 IST",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
