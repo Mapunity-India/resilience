@@ -3207,7 +3207,8 @@
     "cities.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "cities-contrast-lift"
  },
  {
   "id": "cities-nav-removed",
@@ -3792,7 +3793,8 @@
     "cities.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "cities-contrast-lift"
  },
  {
   "id": "cities-plan-tabs-green",
@@ -3806,7 +3808,8 @@
     "cities.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "cities-contrast-lift"
  },
  {
   "id": "cities-footrule-and-mark-up",
