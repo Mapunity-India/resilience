@@ -5606,5 +5606,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "advisories-car-wash-line",
+  "date": "2026-12-02",
+  "change": "A fifth line joins the public side of the water security block: Reduce frequency of car and bike washing. It is the one call on household water that the officials' side does not cover, since Enable treated water speaks to the corporation's own use",
+  "scope": "data/advisories.json, cities.html, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "Reduce frequency of car and bike washing",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
