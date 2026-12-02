@@ -379,9 +379,7 @@ function cityPage(c){
       var steps = (src.starts || []).map(function(x){
         return '<li>' + esc(typeof x === 'string' ? x : x.t) + '</li>';
       }).join('');
-      return '<p class="adv__trig">' + esc(h.tab || h.pill || h.hazard || t.id) + '</p>' +
-        '<ol class="adv__acts">' + steps + '</ol>' +
-        '<p class="adv__who">' + esc(src.owner || '') + '</p>';
+      return '<ol class="adv__acts">' + steps + '</ol>';
     }).join('');
 
     var right = inForce.map(function(t){

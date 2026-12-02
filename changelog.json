@@ -5508,5 +5508,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-advisory-bare-officials",
+  "date": "2026-12-02",
+  "change": "The officials column carries the instructions and nothing else: the trigger name and the line naming who acts come off. Four numbered actions, and the reader knows who they are for from the column head",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "absent",
+   "pattern": "adv__who",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
