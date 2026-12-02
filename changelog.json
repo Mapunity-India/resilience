@@ -5522,5 +5522,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-advisory-default",
+  "date": "2026-12-02",
+  "change": "The Advisory opens by default when the page loads, so the first thing a reader meets in Triggers and responses is what to do rather than the rule behind it. The four rules stay one click away, and the advisory tab carries the filled state so it is clear which is open. Checked in the render: the pane open on load is the advisory, and clicking Heat moves to the heat rule",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "ttab ttab--adv on",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]

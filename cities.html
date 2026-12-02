@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- cities | built 2026-12-02 09:33 IST -->
+<!-- cities | built 2026-12-02 09:35 IST -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -315,37 +315,6 @@ function cityPage(c){
     var hit = h.levels.filter(function(l){ return l.name === h.level; })[0];
     return hit || h.levels[0];
   };
-  var ruleTabs = (c.hazards || []).map(function(h, i){
-    var lv = levelOf(h);
-    var colour = (h.level && lv) ? lv.colour : h.pillColour;
-    return '<button class="ttab' + (i === 0 ? ' on' : '') + '" role="tab" aria-selected="' + (i === 0 ? 'true' : 'false') +
-      '" data-pane="rt-' + i + '"' + (colour ? ' style="--pc:' + esc(colour) + '"' : '') + '>' +
-      esc(h.tab || h.pill || h.hazard) + '</button>';
-  }).join('');
-  var ruleCards = (c.hazards || []).map(function(h){
-    var src = levelOf(h) || h;
-    return '<div class="rule">' +
-      '<div class="rule__when"><span class="rule__th">' +
-        esc(h.levels ? (h.level_note || '') : (src.threshold || src.trigger || '')) + '</span></div>' +
-      '<div class="rule__body">' +
-        '<div class="rule__k">Who acts</div><div class="rule__v"><b>' + esc(src.owner) + '</b></div>' +
-        '<div class="rule__k' + (Array.isArray(src.starts) ? ' rule__k--top' : '') + '">What starts</div><div class="rule__v">' +
-          (Array.isArray(src.starts)
-            ? '<ul class="steps">' + src.starts.map(function(x){
-                var t = (typeof x === 'string') ? x : x.t;
-                var ids = (x && x.a) ? x.a : [];
-                var chips = ids.map(function(id){
-                  var a = assetById[id];
-                  return '<span>' + esc(a ? a.item : id) + '</span>';
-                }).join('');
-                return '<li>' + esc(t) + (chips ? '<span class="stepchips">' + chips + '</span>' : '') + '</li>';
-              }).join('') + '</ul>'
-            : esc(src.starts)) + '</div>' +
-        '<div class="rule__k">Within</div><div class="rule__v">' + esc(src.window) + '</div>' +
-        '<div class="rule__k">Armed</div><div class="rule__v">' + esc(src.armed || '') + '</div>' +
-        '<div class="rule__k">Where</div><div class="rule__v">' + esc(src.where) + '</div>' +
-      '</div></div>';
-  });
   var advisory = '';
   if (c.status && c.status.triggers){
     var hz = {};
@@ -388,14 +357,46 @@ function cityPage(c){
         '</div>' +
       '</div></div>';
   }
+  var ruleTabs = (c.hazards || []).map(function(h, i){
+    var lv = levelOf(h);
+    var colour = (h.level && lv) ? lv.colour : h.pillColour;
+    var first = (i === 0 && !advisory);
+    return '<button class="ttab' + (first ? ' on' : '') + '" role="tab" aria-selected="' + (first ? 'true' : 'false') +
+      '" data-pane="rt-' + i + '"' + (colour ? ' style="--pc:' + esc(colour) + '"' : '') + '>' +
+      esc(h.tab || h.pill || h.hazard) + '</button>';
+  }).join('');
+  var ruleCards = (c.hazards || []).map(function(h){
+    var src = levelOf(h) || h;
+    return '<div class="rule">' +
+      '<div class="rule__when"><span class="rule__th">' +
+        esc(h.levels ? (h.level_note || '') : (src.threshold || src.trigger || '')) + '</span></div>' +
+      '<div class="rule__body">' +
+        '<div class="rule__k">Who acts</div><div class="rule__v"><b>' + esc(src.owner) + '</b></div>' +
+        '<div class="rule__k' + (Array.isArray(src.starts) ? ' rule__k--top' : '') + '">What starts</div><div class="rule__v">' +
+          (Array.isArray(src.starts)
+            ? '<ul class="steps">' + src.starts.map(function(x){
+                var t = (typeof x === 'string') ? x : x.t;
+                var ids = (x && x.a) ? x.a : [];
+                var chips = ids.map(function(id){
+                  var a = assetById[id];
+                  return '<span>' + esc(a ? a.item : id) + '</span>';
+                }).join('');
+                return '<li>' + esc(t) + (chips ? '<span class="stepchips">' + chips + '</span>' : '') + '</li>';
+              }).join('') + '</ul>'
+            : esc(src.starts)) + '</div>' +
+        '<div class="rule__k">Within</div><div class="rule__v">' + esc(src.window) + '</div>' +
+        '<div class="rule__k">Armed</div><div class="rule__v">' + esc(src.armed || '') + '</div>' +
+        '<div class="rule__k">Where</div><div class="rule__v">' + esc(src.where) + '</div>' +
+      '</div></div>';
+  });
   var advTab = advisory
-    ? '<button class="ttab ttab--adv" role="tab" aria-selected="false" data-pane="rt-adv">Advisory</button>'
+    ? '<button class="ttab ttab--adv on" role="tab" aria-selected="true" data-pane="rt-adv">Advisory</button>'
     : '';
-  var advPane = advisory ? '<div class="pane" id="rt-adv" role="tabpanel">' + advisory + '</div>' : '';
+  var advPane = advisory ? '<div class="pane on" id="rt-adv" role="tabpanel">' + advisory + '</div>' : '';
 
   var rules = '<div class="tabgroup"><div class="ttabs ttabs--trig" role="tablist">' + ruleTabs + advTab + '</div>' +
     (c.hazards || []).map(function(h, i){
-      return '<div class="pane' + (i === 0 ? ' on' : '') + '" id="rt-' + i + '" role="tabpanel">' + ruleCards[i] + '</div>';
+      return '<div class="pane' + (i === 0 && !advisory ? ' on' : '') + '" id="rt-' + i + '" role="tabpanel">' + ruleCards[i] + '</div>';
     }).join('') + advPane + '</div>';
 
   var map = '';
