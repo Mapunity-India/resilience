@@ -206,7 +206,8 @@ td.h{font-weight:600;white-space:nowrap}
 .res__basis{font-family:var(--mono);font-size:9.5px;letter-spacing:.9px;text-transform:uppercase;
  color:var(--muted);opacity:.8;margin-left:8px;font-weight:400}
 .res__p.res__p--state{font-size:13px;letter-spacing:.3px;color:var(--muted);font-weight:400}
-.res__arw{font-size:15px;line-height:1;margin-left:3px;color:var(--accent);vertical-align:-1px}
+.res__arw{width:10px;height:12px;margin-left:4px;color:var(--accent);
+ display:inline-block;vertical-align:-1px}
 .res__pb{font-family:var(--mono);font-size:9px;letter-spacing:.8px;text-transform:uppercase;
  color:var(--muted);opacity:.7;margin-left:5px;font-weight:400}
 .res__name{font-family:var(--display);font-size:25px;line-height:1.15;color:var(--ink)}
@@ -489,7 +490,13 @@ function cityPage(c){
       var state = (x.inflow != null && x.outflow != null)
         ? (x.outflow > x.inflow * 1.1 ? 'drawing down' : (x.inflow > x.outflow * 1.1 ? 'filling' : 'steady'))
         : '';
-      var arrow = state === 'drawing down' ? '\u2193' : (state === 'filling' ? '\u2191' : '');
+      var arrowPath = '<path d="M5 1.2v8.6M1.7 6.6L5 9.9l3.3-3.3" fill="none" stroke="currentColor" ' +
+        'stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>';
+      var arrow = state === 'drawing down'
+        ? '<svg class="res__arw" viewBox="0 0 10 12" aria-hidden="true">' + arrowPath + '</svg>'
+        : (state === 'filling'
+            ? '<svg class="res__arw" viewBox="0 0 10 12" aria-hidden="true" style="transform:rotate(180deg)">' + arrowPath + '</svg>'
+            : '');
       var lvl = (x.level_ft != null) ? x.level_ft.toFixed(2) + ' of ' + x.full_ft.toFixed(2) + ' ft' : '';
       var flow = (x.inflow != null)
         ? x.inflow.toLocaleString() + ' cusecs in, ' + x.outflow.toLocaleString() + ' out'

@@ -5451,5 +5451,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-res-arrow-shape",
+  "date": "2026-12-02",
+  "change": "The drawdown arrow is drawn as a shape rather than set as a character. The mono face has one weight, so making the glyph larger only made it longer, not heavier; a stroked path takes the weight from its stroke, and the same path rotated serves a dam that is filling",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "res__arw",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
