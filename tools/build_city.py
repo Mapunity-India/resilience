@@ -118,28 +118,29 @@ td.h{font-weight:600;white-space:nowrap}
  border:1px solid #a8c781;color:#1d4d00;opacity:1;font-weight:700}
 .ttabs--trig .ttab:hover{background:#dbeac5;color:#123300}
 .ttab--adv{margin-left:auto;--pc:#8a3f14}
-.adv{padding:16px 20px 18px;background:#fff;border:1px solid var(--line);border-top:none;border-radius:0 0 12px 12px}
+.adv{padding:18px 22px 20px;background:#fff;border:1px solid var(--line);border-top:none;border-radius:0 0 12px 12px}
 .adv__head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;
- border-bottom:1px solid #e6e0d4;padding-bottom:8px;margin-bottom:12px}
+ border-bottom:1px solid #e6e0d4;padding-bottom:9px;margin-bottom:16px}
 .adv__t{font-family:var(--mono);font-size:12px;letter-spacing:1.6px;text-transform:uppercase;
  color:var(--accent);font-weight:700}
 .adv__when{font-family:var(--mono);font-size:11px;letter-spacing:.6px;color:var(--muted)}
-.adv__lead{font-size:16px;color:var(--ink);margin:0 0 14px;line-height:1.5}
-.adv__h{font-family:var(--mono);font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase;
- color:var(--accent);margin:16px 0 6px}
-.adv__why{font-size:14.5px;color:var(--ink);margin:0 0 8px;line-height:1.55}
-.adv__acts{margin:0 0 8px;padding-left:22px}
-.adv__acts li{font-size:15px;line-height:1.6;margin:3px 0;color:var(--ink)}
-.adv__who{font-size:13px;color:var(--muted);margin:2px 0 0}
-.adv__who b{color:var(--ink);font-weight:600}
-.adv__rest{margin:0 0 6px;padding-left:20px}
-.adv__rest li{font-size:14px;line-height:1.6;color:var(--ink);margin:4px 0}
-.adv__rest b{font-weight:600}
-.adv__watch{font-size:14.5px;line-height:1.55;color:var(--ink);background:#faf6ee;
- border-left:2px solid var(--accent);padding:9px 12px;margin:14px 0 0}
-.adv__watch b{font-family:var(--mono);font-size:10.5px;letter-spacing:1.1px;text-transform:uppercase;
- color:var(--accent);margin-right:6px}
-.adv__src{font-family:var(--mono);font-size:10px;line-height:1.6;color:var(--muted);opacity:.85;margin:14px 0 0}
+.adv__cols{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.adv__col{padding:0 26px 0 0}
+.adv__col + .adv__col{padding:0 0 0 26px;border-left:1px solid #e6e0d4}
+.adv__h{font-family:var(--mono);font-size:11px;letter-spacing:1.3px;text-transform:uppercase;
+ color:var(--accent);margin:0 0 12px}
+.adv__trig{font-family:var(--mono);font-size:11px;letter-spacing:1.1px;text-transform:uppercase;
+ color:var(--muted);margin:0 0 8px}
+.adv__acts{margin:0 0 10px;padding-left:20px}
+.adv__acts li{font-size:16px;line-height:1.55;margin:0 0 9px;color:var(--ink)}
+.adv__acts--pub{padding-left:18px}
+.adv__who{font-family:var(--mono);font-size:11px;letter-spacing:.6px;color:var(--muted);margin:6px 0 0}
+.adv__calm{font-size:16px;line-height:1.55;color:var(--ink);margin:0}
+@media (max-width:820px){
+ .adv__cols{grid-template-columns:1fr}
+ .adv__col{padding:0 0 16px}
+ .adv__col + .adv__col{padding:16px 0 0;border-left:none;border-top:1px solid #e6e0d4}
+}
 
 .ttabs--trig .ttab.on{background:var(--pc,var(--accent));border-color:var(--pc,var(--accent));
  color:#fff;opacity:1;font-weight:700;padding-bottom:5px}
@@ -369,9 +370,8 @@ function cityPage(c){
     var hz = {};
     (c.hazards || []).forEach(function(h){ hz[h.id] = h; });
     var inForce = c.status.triggers.filter(function(t){ return t.state === 'on'; });
-    var rest = c.status.triggers.filter(function(t){ return t.state !== 'on'; });
 
-    var blocks = inForce.map(function(t){
+    var left = inForce.map(function(t){
       var h = hz[t.id] || {};
       var src = (h.levels && h.level)
         ? (h.levels.filter(function(l){ return l.name === h.level; })[0] || h.levels[0])
@@ -379,43 +379,35 @@ function cityPage(c){
       var steps = (src.starts || []).map(function(x){
         return '<li>' + esc(typeof x === 'string' ? x : x.t) + '</li>';
       }).join('');
-      return '<h3 class="adv__h">' + esc(h.tab || h.pill || h.hazard || t.id) + ' &middot; in force</h3>' +
-        '<p class="adv__why">' + esc(t.evidence || '') + '</p>' +
-        (steps ? '<ol class="adv__acts">' + steps + '</ol>' : '') +
-        '<p class="adv__who"><b>Who acts</b> ' + esc(src.owner || '') + '</p>' +
-        '<p class="adv__who"><b>Held</b> ' + esc(src.window || '') + '</p>';
+      return '<p class="adv__trig">' + esc(h.tab || h.pill || h.hazard || t.id) + '</p>' +
+        '<ol class="adv__acts">' + steps + '</ol>' +
+        '<p class="adv__who">' + esc(src.owner || '') + '</p>';
     }).join('');
 
-    var restList = rest.map(function(t){
+    var right = inForce.map(function(t){
       var h = hz[t.id] || {};
-      return '<li><b>' + esc(h.tab || h.pill || h.hazard || t.id) + '</b> ' + esc(t.evidence || '') + '</li>';
+      var steps = (h.public_steps || []).map(function(x){
+        return '<li>' + esc(x) + '</li>';
+      }).join('');
+      return steps ? '<ul class="adv__acts adv__acts--pub">' + steps + '</ul>' : '';
     }).join('');
 
-    var ne = null;
-    ((c.climate && c.climate.seasons) || []).forEach(function(sn){
-      if (/NE/i.test(sn.name)) ne = sn;
-    });
-    var watch = '';
-    if (ne && ne.normal){
-      var dep = Math.round((ne.actual / ne.normal - 1) * 100);
-      watch = '<p class="adv__watch"><b>Watch</b> the north-east monsoon stands at ' +
-        ne.actual.toFixed(0) + ' of ' + ne.normal.toFixed(0) + ' mm, ' + Math.abs(dep) +
-        ' per cent ' + (dep < 0 ? 'short' : 'above normal') + ', ' + esc(ne.period) +
-        '. If the season closes short, this rule carries into the summer.</p>';
-    }
-
+    var noneInForce = !inForce.length;
     advisory = '<div class="adv">' +
       '<div class="adv__head"><span class="adv__t">Advisory</span>' +
         '<span class="adv__when">' + esc(c.status.as_of) + '</span></div>' +
-      '<p class="adv__lead">' + inForce.length + ' of ' + c.status.triggers.length + ' triggers ' +
-        (inForce.length === 1 ? 'is' : 'are') + ' in force' +
-        (inForce.length ? ': ' + inForce.map(function(t){
-          var h = hz[t.id] || {}; return esc(h.tab || h.pill || h.hazard || t.id); }).join(', ') : '') + '.</p>' +
-      blocks +
-      '<h3 class="adv__h">Not in force</h3><ul class="adv__rest">' + restList + '</ul>' +
-      watch +
-      '<p class="adv__src">Basis: ' + esc(c.status.source || '') + '. Read again before acting on any figure.</p>' +
-      '</div>';
+      '<div class="adv__cols">' +
+        '<div class="adv__col"><h3 class="adv__h">For officials</h3>' +
+          (noneInForce
+            ? '<p class="adv__calm">No trigger is in force. Keep the routine checks and the standing watch on the season.</p>'
+            : left) +
+        '</div>' +
+        '<div class="adv__col"><h3 class="adv__h">For the public</h3>' +
+          (noneInForce
+            ? '<p class="adv__calm">Nothing is being asked of you today.</p>'
+            : right) +
+        '</div>' +
+      '</div></div>';
   }
   var advTab = advisory
     ? '<button class="ttab ttab--adv" role="tab" aria-selected="false" data-pane="rt-adv">Advisory</button>'

@@ -135,7 +135,13 @@
         }
       ],
       "threshold": "Rain above 64.5 mm in 24 hours",
-      "tab": "Rainfall and flooding"
+      "tab": "Rainfall and flooding",
+      "public_steps": [
+        "Move to higher ground if your street floods.",
+        "Do not walk or drive through moving water.",
+        "Keep the drain in front of your home clear.",
+        "Ask for help early, before water enters the house."
+      ]
     },
     {
       "id": "heat-wave",
@@ -169,7 +175,13 @@
         "parks",
         "lighting"
       ],
-      "armed": "1 March to 31 May"
+      "armed": "1 March to 31 May",
+      "public_steps": [
+        "Drink water before you feel thirsty.",
+        "Avoid outdoor work between noon and four in the afternoon.",
+        "Check on the elderly and on anyone living alone.",
+        "Use the water kiosks and the shaded public spaces."
+      ]
     },
     {
       "id": "water-security",
@@ -212,7 +224,13 @@
         "parks",
         "kiosks"
       ],
-      "source": "Cauvery storage as published by KWRIS"
+      "source": "Cauvery storage as published by KWRIS",
+      "public_steps": [
+        "Drinking water first. Keep what you store for drinking and cooking.",
+        "Tankers will serve the wards at the end of the line. Ask at your ward office for the schedule.",
+        "Report a leaking main or a running tap stand.",
+        "Washing streets, parks and vehicles with drinking water is suspended."
+      ]
     },
     {
       "id": "air-quality",
@@ -323,7 +341,13 @@
           ]
         }
       ],
-      "threshold": "Air quality index above 100"
+      "threshold": "Air quality index above 100",
+      "public_steps": [
+        "Keep windows shut on bad days.",
+        "Move exercise and outdoor work indoors.",
+        "Wear a mask if you have to be out.",
+        "Keep children and the elderly indoors."
+      ]
     }
   ],
   "assets": [

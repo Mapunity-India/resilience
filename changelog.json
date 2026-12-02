@@ -5492,6 +5492,21 @@
     "cities.html"
    ],
    "min": 1
+  },
+  "superseded_by": "cities-advisory-two-columns"
+ },
+ {
+  "id": "cities-advisory-two-columns",
+  "date": "2026-12-02",
+  "change": "The advisory is rewritten as two columns and stripped of the explanation. For officials on the left, the instructions that follow from whatever is in force, with who acts beneath them; for the public on the right, what each of us is being asked to do. No readings, no sources, no restatement of the rules. The public lines are held against each trigger in the city file, so a rule that fires brings its own guidance with it. When nothing is in force the left column says so and the right says nothing is being asked",
+  "scope": "cities.html, data/city/bengaluru-south.json, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "adv__cols",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
   }
  }
 ]
