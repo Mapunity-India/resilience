@@ -5536,5 +5536,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-advisory-bullets",
+  "date": "2026-12-02",
+  "change": "The officials list in the advisory is unnumbered, matching the public one. Both columns now read as a list of things to do rather than a sequence, which is what they are",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "absent",
+   "pattern": "ol class=\"adv__acts\"",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
