@@ -5568,13 +5568,13 @@
  {
   "id": "advisories-drop-conservation-line",
   "date": "2026-12-02",
-  "change": "Issue the conservation advisory comes out of the water security block. It was circular: the advisory is what the reader is already holding, so telling officials to issue one is telling them to do what the page has just done. Three lines remain on the officials side",
+  "change": "Issue the conservation advisory comes out of the water security block. It was circular: the advisory is what the reader is already holding, so telling officials to issue one is telling them to do what the page has just done. Three lines remain on the officials side. The line stays in the water security rule card, where it is one action among several; it is only the advisory that must not tell the reader to issue the advisory",
   "scope": "data/advisories.json, cities.html, changelog.json",
   "check": {
    "type": "absent",
    "pattern": "Issue the conservation advisory",
    "paths": [
-    "cities.html"
+    "data/advisories.json"
    ],
    "min": 1
   }
