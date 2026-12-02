@@ -5391,5 +5391,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-res-figure-size",
+  "date": "2026-12-02",
+  "change": "The 27.3 is set at the same 24px as Cauvery Reservoirs, so the name and the figure read as one line of equal weight rather than a caption beside a headline. It stays in the accent colour, which is what separates them now",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": ".res__big{font-family:var(--display);font-size:24px",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
