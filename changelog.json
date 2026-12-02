@@ -5550,5 +5550,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "advisories-standard-set",
+  "date": "2026-12-02",
+  "change": "A standard set of advisories, in data/advisories.json: one fixed block of sentences for each trigger and level, officials on one side and the public on the other. Nine blocks in all, three for rainfall at yellow, orange and red, one each for heat and water security, and four for air quality from moderate to severe. Every line is one action, starts with the verb, carries no figure and no source, and addresses the public as you. The build attaches the set to each city and the advisory pane issues the block for whatever is in force, so the same situation always produces the same words. The page reads it rather than keeping its own copy",
+  "scope": "data/advisories.json, cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "Store three days of water for drinking and cooking",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]

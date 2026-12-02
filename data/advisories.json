@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "note": "Standard advisories. One set of sentences per trigger and level, issued unchanged whenever that trigger is in force. Officials get instructions; the public gets guidance. Keep every line imperative, one action each, and do not add figures here: the readings belong on the card, not in the advisory.",
+  "rules": [
+    "One action per line.",
+    "Start with the verb.",
+    "No figures, no sources, no explanation.",
+    "Public lines address the reader as you.",
+    "The same situation always gets the same words."
+  ],
+  "triggers": {
+    "rainfall": {
+      "label": "Rainfall and flooding",
+      "levels": {
+        "Yellow": {
+          "officials": [
+            "Move desilting crews and pumps to the listed flood-prone spots.",
+            "Open the lake gate watch.",
+            "Clear the stormwater drains on the listed roads."
+          ],
+          "public": [
+            "Keep the drain in front of your home clear.",
+            "Do not park where water collects.",
+            "Report a blocked drain to your ward office."
+          ]
+        },
+        "Orange": {
+          "officials": [
+            "Open the relief centres in the wards with a flood record.",
+            "Divert traffic from the underpasses.",
+            "Draw the tanks down to the notified level.",
+            "Close the lake paths."
+          ],
+          "public": [
+            "Move to higher ground if your street floods.",
+            "Do not walk or drive through moving water.",
+            "Keep children away from tanks, drains and open water.",
+            "Ask for help early, before water enters the house."
+          ]
+        },
+        "Red": {
+          "officials": [
+            "Close the underpasses and stop traffic through them.",
+            "Open every relief centre in the corporation.",
+            "Move people off the ground below the tanks.",
+            "Stop outdoor work and street-level operations."
+          ],
+          "public": [
+            "Leave low-lying ground now. Do not wait for the water.",
+            "Go to the nearest relief centre and register there.",
+            "Do not enter an underpass or a flooded road.",
+            "Carry your documents and medicines with you."
+          ]
+        }
+      }
+    },
+    "heat-wave": {
+      "label": "Heat",
+      "levels": {
+        "Heat wave": {
+          "officials": [
+            "Open the water kiosks.",
+            "Extend the park and lake hours.",
+            "Move outdoor work to the early morning."
+          ],
+          "public": [
+            "Drink water before you feel thirsty.",
+            "Stay out of the sun between noon and four.",
+            "Check on the elderly and on anyone living alone.",
+            "Use the water kiosks and the shaded public spaces."
+          ]
+        }
+      }
+    },
+    "water-security": {
+      "label": "Water security",
+      "levels": {
+        "Below normal": {
+          "officials": [
+            "Take street washing, park irrigation and construction off potable water.",
+            "Send tankers to the wards at the end of the supply line.",
+            "Start the leak-repair drive.",
+            "Issue the conservation advisory."
+          ],
+          "public": [
+            "Store three days of water for drinking and cooking.",
+            "Use drinking water for drinking and cooking only.",
+            "Report a leaking main or a running tap stand.",
+            "Ask at your ward office for the tanker schedule."
+          ]
+        }
+      }
+    },
+    "air-quality": {
+      "label": "Air quality",
+      "levels": {
+        "Moderate": {
+          "officials": [
+            "Sprinkle the arterial roads and the junctions where dust collects.",
+            "Inspect construction sites for dust control and stop the ones that fail.",
+            "Stop waste and leaf burning and cite the spots that repeat."
+          ],
+          "public": [
+            "Do not burn waste or leaves.",
+            "Keep children away from the dusty roadside.",
+            "Check the day's air before you exercise outdoors."
+          ]
+        },
+        "Poor": {
+          "officials": [
+            "Run the sprinklers through the day on the arterial roads.",
+            "Issue the health advisory to schools, outdoor workers and clinics.",
+            "Publish the day's band to the ward offices."
+          ],
+          "public": [
+            "Move exercise and outdoor work indoors.",
+            "Wear a mask if you have to be out.",
+            "Keep children and the elderly indoors."
+          ]
+        },
+        "Very poor": {
+          "officials": [
+            "Halt construction, demolition and earthwork.",
+            "Open the clean-air rooms in public buildings.",
+            "Move school sport indoors."
+          ],
+          "public": [
+            "Stay indoors and keep the windows shut.",
+            "Wear a mask if you must go out.",
+            "Keep children and the elderly indoors.",
+            "Do not burn anything outdoors."
+          ]
+        },
+        "Severe": {
+          "officials": [
+            "Close the worst sites and stop all earthwork.",
+            "Open the clean-air shelters and publish where they are.",
+            "Suspend outdoor municipal work except emergency crews."
+          ],
+          "public": [
+            "Stay indoors and keep the windows shut.",
+            "Go to a clean-air shelter if your home is on a busy road.",
+            "Do not go out for work or exercise if you can avoid it."
+          ]
+        }
+      }
+    }
+  }
+}

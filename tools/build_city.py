@@ -337,22 +337,25 @@ function cityPage(c){
     (c.hazards || []).forEach(function(h){ hz[h.id] = h; });
     var inForce = c.status.triggers.filter(function(t){ return t.state === 'on'; });
 
-    var left = inForce.map(function(t){
+    function standardFor(t){
+      var adv = (c.advisories || {})[t.id];
+      if (!adv) return null;
       var h = hz[t.id] || {};
-      var src = (h.levels && h.level)
-        ? (h.levels.filter(function(l){ return l.name === h.level; })[0] || h.levels[0])
-        : h;
-      var steps = (src.starts || []).map(function(x){
-        return '<li>' + esc(typeof x === 'string' ? x : x.t) + '</li>';
-      }).join('');
-      return '<ul class="adv__acts">' + steps + '</ul>';
+      var key = h.level || Object.keys(adv.levels)[0];
+      return adv.levels[key] || null;
+    }
+
+    var left = inForce.map(function(t){
+      var std = standardFor(t);
+      var lines = std ? std.officials : [];
+      var steps = lines.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('');
+      return steps ? '<ul class="adv__acts">' + steps + '</ul>' : '';
     }).join('');
 
     var right = inForce.map(function(t){
-      var h = hz[t.id] || {};
-      var steps = (h.public_steps || []).map(function(x){
-        return '<li>' + esc(x) + '</li>';
-      }).join('');
+      var std = standardFor(t);
+      var lines = std ? std.public : [];
+      var steps = lines.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('');
       return steps ? '<ul class="adv__acts adv__acts--pub">' + steps + '</ul>' : '';
     }).join('');
 
@@ -678,6 +681,9 @@ def main():
     if not files:
         sys.exit('no city files in data/city')
     cities = [json.loads(p.read_text(encoding='utf-8')) for p in files]
+    standards = json.loads((ROOT / 'data' / 'advisories.json').read_text(encoding='utf-8'))
+    for c in cities:
+        c['advisories'] = standards['triggers']
     built = (datetime.datetime.now(ZoneInfo('Asia/Kolkata')) if ZoneInfo
              else datetime.datetime.utcnow()).strftime('%Y-%m-%d %H:%M IST')
     html = TEMPLATE.replace('__DATA__', json.dumps(cities, ensure_ascii=False)).replace('__BUILT__', built)
