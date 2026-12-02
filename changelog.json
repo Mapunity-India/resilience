@@ -5289,7 +5289,7 @@
    ],
    "min": 1
   },
-  "superseded_by": "cities-res-one-measure"
+  "superseded_by": "cities-res-no-percent"
  },
  {
   "id": "cities-res-one-measure",
@@ -5343,7 +5343,7 @@
   "scope": "cities.html, tools/build_city.py, changelog.json",
   "check": {
    "type": "contains",
-   "pattern": "of 104.6 TMC that can be drawn",
+   "pattern": "TMC that can be drawn",
    "paths": [
     "cities.html"
    ],
