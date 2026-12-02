@@ -5377,5 +5377,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-res-crumb-removed",
+  "date": "2026-12-02",
+  "change": "The Storage levels crumb comes off the reservoir card head. The card opens on the basin name, the volume and what it is of, which is enough to say what the card is",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "absent",
+   "pattern": "Storage levels",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]

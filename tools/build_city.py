@@ -494,7 +494,7 @@ function cityPage(c){
                  (arrow ? '<span class="res__arw">' + arrow + '</span>' : '') + '</span>' +
                  '<span class="res__lv">' + lvl + '</span></div></div>';
     }).join('');
-    res = '<div class="res"><div class="res__head"><div class="card__t">Storage levels</div>' +
+    res = '<div class="res"><div class="res__head">' +
       '<div class="res__top"><span class="res__name">' + esc(rv.basin) + ' Reservoirs</span>' +
       '<span class="res__big">' + (+rv.live_tmc).toFixed(1) + '</span></div>' +
       '<div class="res__sub2"><span class="res__sub">' +
