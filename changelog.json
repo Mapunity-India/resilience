@@ -5349,5 +5349,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-res-unit-below",
+  "date": "2026-12-02",
+  "change": "The TMC moves off the figure and sits beneath it, on the right where the date was, and the date comes off the card head since it will be carried in the caption. The card reads 27.3 on the top right, TMC beneath it, and of 104.6 TMC that can be drawn on the left. The dates remain in the source line, which is attribution rather than display",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "res__date\">TMC",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
