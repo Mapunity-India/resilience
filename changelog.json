@@ -5437,5 +5437,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-res-name-centre",
+  "date": "2026-12-02",
+  "change": "Cauvery Reservoirs goes to 25px, and the two lines are centred in the head band rather than packed toward its top: the grid now centres its rows and the name and sub-line sit at their natural heights. Measured in the render, 11 pixels above the block and 12 below",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "align-content:center;row-gap:1px",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]

@@ -194,10 +194,11 @@ td.h{font-weight:600;white-space:nowrap}
 .fc-lo{font-weight:400;color:var(--muted);opacity:.9}
 .fc-card__src{font-family:var(--mono);font-size:10.5px;letter-spacing:.4px;color:var(--muted);opacity:.8;flex:none}
 .res{background:#fff;border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
-.res__head{background:#f2eee6;border-bottom:1px solid var(--line);padding:10px 16px 10px;
- display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:center;column-gap:14px}
-.res__name{grid-column:1;grid-row:1;align-self:end}
-.res__sub{grid-column:1;grid-row:2;align-self:start}
+.res__head{background:#f2eee6;border-bottom:1px solid var(--line);padding:11px 16px 11px;
+ display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:center;
+ align-content:center;row-gap:1px;column-gap:14px}
+.res__name{grid-column:1;grid-row:1;align-self:auto}
+.res__sub{grid-column:1;grid-row:2;align-self:auto}
 .res__big{grid-column:2;grid-row:1 / span 2;align-self:center;font-size:44px;line-height:1}
 .res__body{padding:10px 16px 12px;display:flex;flex-direction:column;flex:1}
 .res .card__t{margin:0 0 3px;font-size:12.5px;color:#6b655d}
@@ -208,7 +209,7 @@ td.h{font-weight:600;white-space:nowrap}
 .res__arw{font-size:15px;line-height:1;margin-left:3px;color:var(--accent);vertical-align:-1px}
 .res__pb{font-family:var(--mono);font-size:9px;letter-spacing:.8px;text-transform:uppercase;
  color:var(--muted);opacity:.7;margin-left:5px;font-weight:400}
-.res__name{font-family:var(--display);font-size:22px;line-height:1.15;color:var(--ink)}
+.res__name{font-family:var(--display);font-size:25px;line-height:1.15;color:var(--ink)}
 .res__unit-in{font-family:var(--mono);font-size:11.5px;letter-spacing:.6px;color:var(--muted);
  opacity:.85;margin-left:6px;vertical-align:2px;font-weight:400}
 .res__big{font-family:var(--display);color:var(--accent);flex:none}
