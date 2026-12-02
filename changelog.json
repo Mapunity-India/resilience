@@ -5634,5 +5634,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-contrast-lift",
+  "date": "2026-12-02",
+  "change": "A contrast pass after the feedback that the page reads faint. Three changes only, no redesign. Secondary text was being thinned with opacity between .70 and .85, which pulled the muted colour down to about 6.6 to 1 against white; those are lifted to .92 to .96, giving 11.6 to 13.1 to 1. The pastels are deepened a step: rain bars from #9dc4e0 to #8ab6d8, the temperature band from ten to fifteen per cent, the chart hairlines from #efe9df to #e4dccf, the asset chips and card heads a shade stronger. The page ground moves from #faf9f7 to #f6f2ec so the white cards sit on something rather than floating",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "--warm:#f6f2ec",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
