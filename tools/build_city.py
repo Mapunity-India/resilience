@@ -412,6 +412,7 @@ function cityPage(c){
     var band = 'M' + tmaxPts.map(function(p){ return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L') +
                ' L' + tminPts.slice().reverse().map(function(p){ return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L') + ' Z';
     var line = 'M' + tmaxPts.map(function(p){ return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L');
+    var lineLo = 'M' + tminPts.map(function(p){ return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L');
     var tAxis = '';
     [10, 20, 30, 40].forEach(function(v){
       tAxis += '<text x="' + (W - 2) + '" y="' + (yTemp(v) + 3).toFixed(1) + '" text-anchor="end" ' +
@@ -462,6 +463,7 @@ function cityPage(c){
         grid + tAxis +
         '<path d="' + band + '" fill="#c25a12" fill-opacity=".10" stroke="none"/>' +
         '<path d="' + line + '" fill="none" stroke="#c25a12" stroke-width="2" stroke-linejoin="round"/>' +
+        '<path d="' + lineLo + '" fill="none" stroke="#e0a06b" stroke-width="2" stroke-linejoin="round"/>' +
         bars + labels +
       '</svg>' + seasonBlock + '</div>';
   }

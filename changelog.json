@@ -5244,5 +5244,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-rainfall-tab-renamed",
+  "date": "2026-12-02",
+  "change": "The Rainfall trigger is now Rainfall and flooding, in the tab row and in the status row, since the rule is about water on the ground rather than rain in the gauge. The chart also draws the lower bound of the temperature band as a line of its own, in a lighter shade of the same terracotta, so the band is bounded above and below rather than fading out at the bottom",
+  "scope": "cities.html, data/city/bengaluru-south.json, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "Rainfall and flooding",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
