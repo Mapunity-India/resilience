@@ -5187,5 +5187,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "akvan-closed-note",
+  "date": "2026-12-02",
+  "change": "Akvan's title carries the closed note the other two retired pages have: 20 November 2026, closed, in the small mono capitals beside the name. The page had been retired without it, so it read as a live title. The style for that note did not exist in this file either and is added",
+  "scope": "events/akvan.html, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "header__title-note\">20 November 2026",
+   "paths": [
+    "events/akvan.html"
+   ],
+   "min": 1
+  }
  }
 ]
