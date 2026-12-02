@@ -3955,7 +3955,8 @@
     "cities.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "cities-res-live-gross"
  },
  {
   "id": "cities-res-date-short",
@@ -4156,7 +4157,8 @@
     "cities.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "cities-res-live-gross"
  },
  {
   "id": "cities-dam-rows-tightened",
@@ -5268,6 +5270,20 @@
   "check": {
    "type": "contains",
    "pattern": "Rainfall and flooding",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-res-live-gross",
+  "date": "2026-12-02",
+  "change": "The reservoir card says which measure each figure is, because the two read as a contradiction otherwise: the basin headline of 26.1 per cent counts live storage, 27.339 of 104.551 TMC, while each dam's percentage from the Tamil Nadu portal is gross, storage over gross capacity including the dead storage below the sill. That is why all four dams read above the basin they belong to. Checked against both sources: KWRIS gives the Cauvery basin as 27.362 of 104.551 TMC live and 50.672 of 114.571 gross, and the portal's four storages sum to 50,764 million cubic feet, which is the gross figure, not the live one",
+  "scope": "cities.html, data/city/bengaluru-south.json, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "live storage",
    "paths": [
     "cities.html"
    ],

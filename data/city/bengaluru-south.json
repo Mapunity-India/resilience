@@ -1023,7 +1023,8 @@
         "outflow": 5384,
         "level_ft": 93.0,
         "full_ft": 124.8,
-        "as_of": "2 Dec 2026"
+        "as_of": "2 Dec 2026",
+        "basis": "gross"
       },
       {
         "name": "Kabini",
@@ -1032,7 +1033,8 @@
         "outflow": 1275,
         "level_ft": 50.21,
         "full_ft": 65.0,
-        "as_of": "2 Dec 2026"
+        "as_of": "2 Dec 2026",
+        "basis": "gross"
       },
       {
         "name": "Harangi",
@@ -1041,7 +1043,8 @@
         "outflow": 1200,
         "level_ft": 109.64,
         "full_ft": 129.0,
-        "as_of": "2 Dec 2026"
+        "as_of": "2 Dec 2026",
+        "basis": "gross"
       },
       {
         "name": "Hemavathi",
@@ -1050,12 +1053,14 @@
         "outflow": 300,
         "level_ft": 91.18,
         "full_ft": 117.0,
-        "as_of": "2 Dec 2026"
+        "as_of": "2 Dec 2026",
+        "basis": "gross"
       }
     ],
-    "note": "Bengaluru drinks from this basin. The dams are not the corporation's to operate.",
+    "note": "The basin figure counts live storage, the water that can be drawn. The per-dam figures from the Tamil Nadu portal are gross, which includes the dead storage below the sill, so the four dams read higher than the basin they belong to.",
     "source_basin": "KWRIS, Water Resources Department",
-    "source_dams": "Tamil Nadu reservoir portal"
+    "source_dams": "Tamil Nadu reservoir portal",
+    "basis": "live"
   },
   "forecast": {
     "source": "Open-Meteo model",
