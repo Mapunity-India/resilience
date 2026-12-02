@@ -5303,6 +5303,21 @@
     "cities.html"
    ],
    "min": 1
+  },
+  "superseded_by": "cities-res-public-measure"
+ },
+ {
+  "id": "cities-res-public-measure",
+  "date": "2026-12-02",
+  "change": "The reservoir card keeps one published measure and drops the operator detail. The basin reads 26.1 per cent, 27.3 of 104.6 TMC that can be drawn, and each dam says only what it is doing: all four drawing down, with their inflow and outflow. Tried in between: the per-dam storage as the portal publishes it, which put 50.7 TMC of gross storage beside 27.3 TMC of live and left the same mismatch in a new place. The feet are gone with it, since a level three quarters of the way up a wall reads as a full dam and is not one. The per-dam storages and levels stay in the city file for anyone who needs them",
+  "scope": "cities.html, data/city/bengaluru-south.json, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "the ones that hold it",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
   }
  }
 ]

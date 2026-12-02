@@ -200,7 +200,7 @@ td.h{font-weight:600;white-space:nowrap}
 .res__top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:-7px 0 2px}
 .res__basis{font-family:var(--mono);font-size:9.5px;letter-spacing:.9px;text-transform:uppercase;
  color:var(--muted);opacity:.8;margin-left:8px;font-weight:400}
-.res__p.res__p--state{font-size:12px;letter-spacing:.4px;color:var(--muted);font-weight:400}
+.res__p.res__p--state{font-size:13px;letter-spacing:.3px;color:var(--muted);font-weight:400}
 .res__pb{font-family:var(--mono);font-size:9px;letter-spacing:.8px;text-transform:uppercase;
  color:var(--muted);opacity:.7;margin-left:5px;font-weight:400}
 .res__name{font-family:var(--display);font-size:24px;line-height:1.15;color:var(--ink)}
@@ -487,8 +487,7 @@ function cityPage(c){
       return '<div class="res__row">' +
                '<div class="res__col"><span class="res__n">' + esc(x.name) + '</span>' +
                  '<span class="res__l2">' + flow + '</span></div>' +
-               '<div class="res__col res__col--r"><span class="res__p res__p--state">' + state + '</span>' +
-                 '<span class="res__lv">' + lvl + '</span></div></div>';
+               '<div class="res__col res__col--r"><span class="res__p res__p--state">' + state + '</span></div></div>';
     }).join('');
     res = '<div class="res"><div class="res__head"><div class="card__t">Storage levels</div>' +
       '<div class="res__top"><span class="res__name">' + esc(rv.basin) + ' Reservoirs</span>' +
