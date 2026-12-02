@@ -5620,5 +5620,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-triggers-gap",
+  "date": "2026-12-02",
+  "change": "The Triggers and responses section takes eighteen pixels of air beneath it, so the map and events row below no longer sits against the bottom of the advisory card. Measured in the render: 18 pixels between the section and the row",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": ".tabgroup{margin-bottom:18px}",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
