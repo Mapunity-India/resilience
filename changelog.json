@@ -5465,5 +5465,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-res-caption-shorter",
+  "date": "2026-12-02",
+  "change": "The reservoir caption is cut from 49 words to 33. Per-dam levels and flows becomes levels and flows, the second date becomes same date, and the closing sentence loses the restatement of what live storage is. It reads: Basin total: KWRIS, Water Resources Department, 2 Dec 2026. Levels and flows: Tamil Nadu reservoir portal, same date. The basin figure is live storage; each dam is shown by what it is doing",
+  "scope": "cities.html, data/city/bengaluru-south.json, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "each dam is shown by what it is doing",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]

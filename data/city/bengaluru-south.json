@@ -1057,7 +1057,7 @@
         "storage_mcft": 17531
       }
     ],
-    "note": "Storage as published: the basin total is live storage from KWRIS. The four dams are the ones that hold it, and each is shown by what it is doing.",
+    "note": "The basin figure is live storage; each dam is shown by what it is doing.",
     "source_basin": "KWRIS, Water Resources Department",
     "source_dams": "Tamil Nadu reservoir portal"
   },
