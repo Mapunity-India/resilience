@@ -5592,5 +5592,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "advisories-treated-water-line",
+  "date": "2026-12-02",
+  "change": "The first line of the water security block reads Enable treated water for streets, parks, carwash. It says what to switch to rather than only what to stop, which is the instruction an engineer can act on",
+  "scope": "data/advisories.json, cities.html, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "Enable treated water for streets, parks, carwash",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
