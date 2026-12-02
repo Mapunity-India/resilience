@@ -5318,6 +5318,21 @@
     "cities.html"
    ],
    "min": 1
+  },
+  "superseded_by": "cities-res-volume-headline"
+ },
+ {
+  "id": "cities-res-volume-headline",
+  "date": "2026-12-02",
+  "change": "The reservoir card leads with the volume rather than the share: 27.3 TMC as the figure in the label row, with 26.1 per cent of the 104.6 TMC that can be drawn beneath it, so the percentage stays for the 30 per cent trigger and the volume is what the eye lands on. Each dam carries its level again, in feet of full depth, below what it is doing",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "res__unit",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
   }
  }
 ]

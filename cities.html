@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- cities | built 2026-12-02 08:34 IST -->
+<!-- cities | built 2026-12-02 08:40 IST -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -189,6 +189,7 @@ td.h{font-weight:600;white-space:nowrap}
  color:var(--muted);opacity:.7;margin-left:5px;font-weight:400}
 .res__name{font-family:var(--display);font-size:24px;line-height:1.15;color:var(--ink)}
 .res__big{font-family:var(--display);font-size:35px;line-height:1;color:var(--accent);flex:none}
+.res__unit{font-family:var(--mono);font-size:12px;letter-spacing:1.1px;margin-left:5px;opacity:.75}
 .res__sub2{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0}
 .res__sub{font-size:14px;color:var(--muted);margin:0}
 .res__date{font-family:var(--mono);font-size:11.5px;letter-spacing:.5px;color:var(--muted);opacity:.85}
@@ -471,13 +472,14 @@ function cityPage(c){
       return '<div class="res__row">' +
                '<div class="res__col"><span class="res__n">' + esc(x.name) + '</span>' +
                  '<span class="res__l2">' + flow + '</span></div>' +
-               '<div class="res__col res__col--r"><span class="res__p res__p--state">' + state + '</span></div></div>';
+               '<div class="res__col res__col--r"><span class="res__p res__p--state">' + state + '</span>' +
+                 '<span class="res__lv">' + lvl + '</span></div></div>';
     }).join('');
     res = '<div class="res"><div class="res__head"><div class="card__t">Storage levels</div>' +
       '<div class="res__top"><span class="res__name">' + esc(rv.basin) + ' Reservoirs</span>' +
-      '<span class="res__big">' + rv.percent + '%</span></div>' +
+      '<span class="res__big">' + (+rv.live_tmc).toFixed(1) + '<span class="res__unit">TMC</span></span></div>' +
       '<div class="res__sub2"><span class="res__sub">' +
-        (+rv.live_tmc).toFixed(1) + ' of ' + (+rv.capacity_tmc).toFixed(1) + ' TMC that can be drawn</span>' +
+        rv.percent + '% of the ' + (+rv.capacity_tmc).toFixed(1) + ' TMC that can be drawn</span>' +
         '<span class="res__date">' + esc(rv.as_of) + '</span></div></div>' +
       '<div class="res__body">' + damRows +
       '<p class="res__src">Basin total: ' + esc(rv.source_basin) + ', ' + esc(rv.as_of) +
