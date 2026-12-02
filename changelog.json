@@ -5363,5 +5363,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-res-arrows-flows",
+  "date": "2026-12-02",
+  "change": "Each dam carries a small down arrow after drawing down, in the accent colour, with an up arrow reserved for a dam that is filling. The flows are written in the order they are read aloud: 1,291 cusecs in, 5,384 out",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "res__arw",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
