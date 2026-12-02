@@ -5288,6 +5288,21 @@
     "cities.html"
    ],
    "min": 1
+  },
+  "superseded_by": "cities-res-one-measure"
+ },
+ {
+  "id": "cities-res-one-measure",
+  "date": "2026-12-02",
+  "change": "The reservoir card settles on one measure, live storage, and drops the second one. The four dams no longer carry a gross percentage beside a live basin figure, which needed a footnote to explain and asked the reader to hold two definitions at once. The headline reads 26.1 per cent with 27.3 of 104.6 TMC that can be drawn, and each dam now says what it is doing, in words: all four are drawing down, releasing more than they receive. The percentages were also rounded to one decimal, since a public page does not need three",
+  "scope": "cities.html, data/city/bengaluru-south.json, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "that can be drawn",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
   }
  }
 ]

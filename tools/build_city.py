@@ -200,6 +200,7 @@ td.h{font-weight:600;white-space:nowrap}
 .res__top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:-7px 0 2px}
 .res__basis{font-family:var(--mono);font-size:9.5px;letter-spacing:.9px;text-transform:uppercase;
  color:var(--muted);opacity:.8;margin-left:8px;font-weight:400}
+.res__p.res__p--state{font-size:12px;letter-spacing:.4px;color:var(--muted);font-weight:400}
 .res__pb{font-family:var(--mono);font-size:9px;letter-spacing:.8px;text-transform:uppercase;
  color:var(--muted);opacity:.7;margin-left:5px;font-weight:400}
 .res__name{font-family:var(--display);font-size:24px;line-height:1.15;color:var(--ink)}
@@ -476,7 +477,9 @@ function cityPage(c){
   if (c.reservoirs){
     var rv = c.reservoirs;
     var damRows = rv.dams.map(function(x){
-      var pct = (x.percent != null) ? x.percent.toFixed(1) + '%' : '';
+      var state = (x.inflow != null && x.outflow != null)
+        ? (x.outflow > x.inflow * 1.1 ? 'drawing down' : (x.inflow > x.outflow * 1.1 ? 'filling' : 'steady'))
+        : '';
       var lvl = (x.level_ft != null) ? x.level_ft.toFixed(2) + ' of ' + x.full_ft.toFixed(2) + ' ft' : '';
       var flow = (x.inflow != null)
         ? 'in ' + x.inflow.toLocaleString() + ' \u00b7 out ' + x.outflow.toLocaleString() + ' cusecs'
@@ -484,15 +487,14 @@ function cityPage(c){
       return '<div class="res__row">' +
                '<div class="res__col"><span class="res__n">' + esc(x.name) + '</span>' +
                  '<span class="res__l2">' + flow + '</span></div>' +
-               '<div class="res__col res__col--r"><span class="res__p">' + pct +
-                 '<span class="res__pb">gross</span></span>' +
+               '<div class="res__col res__col--r"><span class="res__p res__p--state">' + state + '</span>' +
                  '<span class="res__lv">' + lvl + '</span></div></div>';
     }).join('');
     res = '<div class="res"><div class="res__head"><div class="card__t">Storage levels</div>' +
-      '<div class="res__top"><span class="res__name">' + esc(rv.basin) + ' Reservoirs' +
-        '<span class="res__basis">live storage</span></span>' +
+      '<div class="res__top"><span class="res__name">' + esc(rv.basin) + ' Reservoirs</span>' +
       '<span class="res__big">' + rv.percent + '%</span></div>' +
-      '<div class="res__sub2"><span class="res__sub">' + rv.live_tmc + ' of ' + rv.capacity_tmc + ' TMC live</span>' +
+      '<div class="res__sub2"><span class="res__sub">' +
+        (+rv.live_tmc).toFixed(1) + ' of ' + (+rv.capacity_tmc).toFixed(1) + ' TMC that can be drawn</span>' +
         '<span class="res__date">' + esc(rv.as_of) + '</span></div></div>' +
       '<div class="res__body">' + damRows +
       '<p class="res__src">Basin total: ' + esc(rv.source_basin) + ', ' + esc(rv.as_of) +
