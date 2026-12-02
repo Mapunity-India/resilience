@@ -5578,5 +5578,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "advisories-leak-wording",
+  "date": "2026-12-02",
+  "change": "Start the leak-repair drive becomes Step up leak-repair operations, in the water security block of the standard set. The corporation has a standing repair operation; what a shortage asks of it is more of the same, not a new one starting",
+  "scope": "data/advisories.json, cities.html, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "Step up leak-repair operations",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
