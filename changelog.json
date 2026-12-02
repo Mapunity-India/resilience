@@ -5479,5 +5479,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-advisory-tab",
+  "date": "2026-12-02",
+  "change": "A fifth tab, Advisory, sits at the right-hand end of the tab strip rather than beside Air quality. It is not another rule but a reading of all four, assembled from the same data so it moves when they do: how many triggers are in force and which, the evidence for each, the actions that follow with who acts and how long it is held, then the rules that are not in force with the reason, a watch note on the north-east monsoon, and the basis for every figure. Today it reads one of four in force, water security, with the four actions off the rule and a watch on the season standing 38 per cent short",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "ttab--adv",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
