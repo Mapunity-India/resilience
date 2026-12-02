@@ -5404,6 +5404,21 @@
     "cities.html"
    ],
    "min": 1
+  },
+  "superseded_by": "cities-res-head-grid"
+ },
+ {
+  "id": "cities-res-head-grid",
+  "date": "2026-12-02",
+  "change": "The card head is a two-row grid. Cauvery Reservoirs carries its unit in brackets, in the same face as the name, and of 104.6 TMC that can be drawn sits beneath. The 27.3 is back up to 44px and straddles both lines, centred against the block rather than sitting on the first line. The TMC that stood where the date had been is gone with it",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "Reservoirs (TMC)",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
   }
  }
 ]

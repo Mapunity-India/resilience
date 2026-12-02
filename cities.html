@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- cities | built 2026-12-02 08:49 IST -->
+<!-- cities | built 2026-12-02 08:51 IST -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -178,7 +178,11 @@ td.h{font-weight:600;white-space:nowrap}
 .fc-lo{font-weight:400;color:var(--muted);opacity:.9}
 .fc-card__src{font-family:var(--mono);font-size:10.5px;letter-spacing:.4px;color:var(--muted);opacity:.8;flex:none}
 .res{background:#fff;border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
-.res__head{background:#f2eee6;border-bottom:1px solid var(--line);padding:12px 16px 11px}
+.res__head{background:#f2eee6;border-bottom:1px solid var(--line);padding:10px 16px 10px;
+ display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:center;column-gap:14px}
+.res__name{grid-column:1;grid-row:1;align-self:end}
+.res__sub{grid-column:1;grid-row:2;align-self:start}
+.res__big{grid-column:2;grid-row:1 / span 2;align-self:center;font-size:44px;line-height:1}
 .res__body{padding:10px 16px 12px;display:flex;flex-direction:column;flex:1}
 .res .card__t{margin:0 0 3px;font-size:12.5px;color:#6b655d}
 .res__top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:-7px 0 2px}
@@ -188,8 +192,8 @@ td.h{font-weight:600;white-space:nowrap}
 .res__arw{font-size:15px;line-height:1;margin-left:3px;color:var(--accent);vertical-align:-1px}
 .res__pb{font-family:var(--mono);font-size:9px;letter-spacing:.8px;text-transform:uppercase;
  color:var(--muted);opacity:.7;margin-left:5px;font-weight:400}
-.res__name{font-family:var(--display);font-size:24px;line-height:1.15;color:var(--ink)}
-.res__big{font-family:var(--display);font-size:24px;line-height:1.15;color:var(--accent);flex:none}
+.res__name{font-family:var(--display);font-size:22px;line-height:1.15;color:var(--ink)}
+.res__big{font-family:var(--display);color:var(--accent);flex:none}
 .res__unit{font-family:var(--mono);font-size:12px;letter-spacing:1.1px;margin-left:5px;opacity:.75}
 .res__sub2{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0}
 .res__sub{font-size:14px;color:var(--muted);margin:0}
@@ -479,11 +483,9 @@ function cityPage(c){
                  '<span class="res__lv">' + lvl + '</span></div></div>';
     }).join('');
     res = '<div class="res"><div class="res__head">' +
-      '<div class="res__top"><span class="res__name">' + esc(rv.basin) + ' Reservoirs</span>' +
-      '<span class="res__big">' + (+rv.live_tmc).toFixed(1) + '</span></div>' +
-      '<div class="res__sub2"><span class="res__sub">' +
-        'of ' + (+rv.capacity_tmc).toFixed(1) + ' TMC that can be drawn</span>' +
-        '<span class="res__date">TMC</span></div></div>' +
+      '<span class="res__name">' + esc(rv.basin) + ' Reservoirs (TMC)</span>' +
+      '<span class="res__big">' + (+rv.live_tmc).toFixed(1) + '</span>' +
+      '<span class="res__sub">of ' + (+rv.capacity_tmc).toFixed(1) + ' TMC that can be drawn</span></div>' +
       '<div class="res__body">' + damRows +
       '<p class="res__src">Basin total: ' + esc(rv.source_basin) + ', ' + esc(rv.as_of) +
         '. Per-dam levels and flows: ' + esc(rv.source_dams) + ', ' + esc(rv.as_of) +
