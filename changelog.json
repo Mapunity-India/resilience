@@ -3048,7 +3048,8 @@
     "events/akvan.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "akvan-closed-note"
  },
  {
   "id": "akvan-post-event-first-step",
@@ -5191,7 +5192,7 @@
  {
   "id": "akvan-closed-note",
   "date": "2026-12-02",
-  "change": "Akvan's title carries the closed note the other two retired pages have: 20 November 2026, closed, in the small mono capitals beside the name. The page had been retired without it, so it read as a live title. The style for that note did not exist in this file either and is added",
+  "change": "Akvan's title carries the closed note the other two retired pages have: 20 November 2026, closed, in the small mono capitals beside the name. This is not the note that was removed earlier: that one spelled out the descriptor and its hours, repeating the Strength at landfall and Landfall cards. This one says only that the page is closed and when, which is what Arnab and Murasu carry and what Akvan was missing after retirement. The style for the note did not exist in this file and is added",
   "scope": "events/akvan.html, changelog.json",
   "check": {
    "type": "contains",
