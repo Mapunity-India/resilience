@@ -5422,5 +5422,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-res-unit-small",
+  "date": "2026-12-02",
+  "change": "The bracketed TMC beside Cauvery Reservoirs is set small, in the mono face and the muted colour, the way the unit sat on the figure before. The name carries the unit without the unit competing with it",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "res__unit-in",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]

@@ -209,6 +209,8 @@ td.h{font-weight:600;white-space:nowrap}
 .res__pb{font-family:var(--mono);font-size:9px;letter-spacing:.8px;text-transform:uppercase;
  color:var(--muted);opacity:.7;margin-left:5px;font-weight:400}
 .res__name{font-family:var(--display);font-size:22px;line-height:1.15;color:var(--ink)}
+.res__unit-in{font-family:var(--mono);font-size:11.5px;letter-spacing:.6px;color:var(--muted);
+ opacity:.85;margin-left:6px;vertical-align:2px;font-weight:400}
 .res__big{font-family:var(--display);color:var(--accent);flex:none}
 .res__unit{font-family:var(--mono);font-size:12px;letter-spacing:1.1px;margin-left:5px;opacity:.75}
 .res__sub2{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0}
@@ -499,7 +501,8 @@ function cityPage(c){
                  '<span class="res__lv">' + lvl + '</span></div></div>';
     }).join('');
     res = '<div class="res"><div class="res__head">' +
-      '<span class="res__name">' + esc(rv.basin) + ' Reservoirs (TMC)</span>' +
+      '<span class="res__name">' + esc(rv.basin) + ' Reservoirs' +
+        '<span class="res__unit-in">(TMC)</span></span>' +
       '<span class="res__big">' + (+rv.live_tmc).toFixed(1) + '</span>' +
       '<span class="res__sub">of ' + (+rv.capacity_tmc).toFixed(1) + ' TMC that can be drawn</span></div>' +
       '<div class="res__body">' + damRows +
