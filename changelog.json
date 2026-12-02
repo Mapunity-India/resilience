@@ -5202,5 +5202,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "akvan-postevent-figures",
+  "date": "2026-12-02",
+  "change": "Akvan's post-event record is filled from published accounts, seven entries, each with its source and the day it was found: no deaths reported in Odisha; 4,40,461 people evacuated with 3,653 of 10,000 shelters operational; Patrapur the wettest at 209 mm with Ganjam averaging 118.74 mm; 5,674 pregnant women moved and 2,316 babies delivered; crop loss across Ganjam, Puri, Jagatsinghpur, Kendrapara and Gajapati, including the Baghua reservoir breaching its canals near Tumbeswar; relief of Rs 2,500 and 50 kg of rice a family with compensation raised to Rs 11,000 a hectare for crops and Rs 1.6 lakh for a damaged house; and rain and flooding across several West Bengal districts. Where the state gave two figures on different days, both are recorded and the later one is marked as superseding",
+  "scope": "data/akvan-postevent.json, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "Baghua",
+   "paths": [
+    "data/akvan-postevent.json"
+   ],
+   "min": 1
+  }
  }
 ]
