@@ -4347,7 +4347,8 @@
     "cities.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "cities-status-on-only"
  },
  {
   "id": "cities-status-row-larger",
@@ -4375,7 +4376,8 @@
     "cities.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "cities-status-on-only"
  },
  {
   "id": "cities-forecast-line",
