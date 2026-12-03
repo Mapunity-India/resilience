@@ -6078,5 +6078,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-status-on-only",
+  "date": "2026-12-03",
+  "change": "The trigger row drops the count and lists only the rules in force: Water security and Air quality, side by side at the left, with the time of the check at the right. The rules that are off are no longer shown here, since the row is a statement of what is on today and the four rules have their own section below. When nothing is in force the row says No trigger in force",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "absent",
+   "pattern": "TRIGGERS TODAY",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]

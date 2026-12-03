@@ -204,7 +204,7 @@ td.h{font-weight:600;white-space:nowrap}
 @media (max-width:700px){.plan{grid-template-columns:1fr}}
 .statusbar{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:center;
  background:#eed7c3;border:1px solid #dcbfa6;border-radius:12px;padding:12px 18px;margin:0 0 16px}
-.statusbar__group{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;
+.statusbar__group{display:flex;align-items:center;justify-content:flex-start;gap:22px;min-width:0;
  padding-right:16px}
 .statusbar__when{font-family:var(--mono);font-size:11px;letter-spacing:.7px;color:var(--muted);
  opacity:.96;justify-self:end}
@@ -671,18 +671,15 @@ function cityPage(c){
 
   var statusBar = '';
   if (c.status && c.status.triggers){
-    var rank = {on:0, unknown:1, off:2};
-    var ordered = c.status.triggers.slice().sort(function(a,b){ return (a.state in rank ? rank[a.state] : 2) - (b.state in rank ? rank[b.state] : 2); });
-    var on = c.status.triggers.filter(function(t){ return t.state === 'on'; }).length;
-    var label = on + ' trigger' + (on === 1 ? '' : 's') + ' today';
-    statusBar = '<div class="statusbar"><span class="statusbar__group"><span class="statusbar__t">' + label + '</span>' +
-      ordered.map(function(t){
+    var onList = c.status.triggers.filter(function(t){ return t.state === 'on'; });
+    var noneOn = '<span class="statusbar__t">No trigger in force</span>';
+    statusBar = '<div class="statusbar"><span class="statusbar__group">' +
+      (onList.length ? '' : noneOn) +
+      onList.map(function(t){
         var h = (c.hazards || []).filter(function(x){ return x.id === t.id; })[0] || {};
-        var cls = t.state === 'on' ? ' st--on' : (t.state === 'unknown' ? ' st--unknown' : '');
-        return '<span class="st' + cls + '" title="' + esc(t.evidence || '') + '"' +
+        return '<span class="st st--on" title="' + esc(t.evidence || '') + '"' +
                (h.pillColour ? ' style="--c:' + esc(h.pillColour) + '"' : '') + '>' +
-               '<span class="st__dot"></span>' + esc(h.pill || h.hazard || t.id) +
-               (t.state === 'unknown' ? ' <span class="st__e">not checked</span>' : '') + '</span>';
+               '<span class="st__dot"></span>' + esc(h.pill || h.hazard || t.id) + '</span>';
       }).join('') + '</span>' +
       '<span class="statusbar__when">Checked ' + esc(c.status.as_of) + '</span>' +
       '</div>';
