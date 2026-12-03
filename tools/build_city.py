@@ -65,9 +65,30 @@ td.h{font-weight:600;white-space:nowrap}
 .src{font-family:var(--mono);font-size:11.5px;letter-spacing:.6px;color:var(--muted);text-transform:uppercase}
 .note{font-size:15px;color:var(--muted);margin:10px 0 0}
 .top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.mapcol{display:flex;flex-direction:column;gap:16px;min-width:0}
+.air{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+ display:flex;flex-direction:column;flex:1}
+.air__head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+ background:#eee8dc;border-bottom:1px solid var(--line);padding:9px 16px}
+.air__t{font-family:var(--mono);font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--accent);font-weight:700}
+.air__when{font-family:var(--mono);font-size:10.5px;letter-spacing:.5px;color:var(--muted)}
+.air__top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 16px 4px}
+.air__worst{font-family:var(--display);font-size:19px;color:var(--ink)}
+.air__big{font-family:var(--display);font-size:34px;line-height:1}
+.air__body{padding:2px 16px 8px;display:flex;flex-direction:column;justify-content:space-around;flex:1}
+.air__row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+ padding:7px 0;border-top:1px solid #ece5d8}
+.air__n{font-size:14.5px;color:var(--ink)}
+.air__net{font-family:var(--mono);font-size:9.5px;letter-spacing:.8px;text-transform:uppercase;
+ color:var(--muted);margin-left:7px}
+.air__v{display:flex;align-items:baseline;gap:8px}
+.air__v b{font-family:var(--display);font-size:18px;font-weight:400}
+.air__b{font-family:var(--mono);font-size:9.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--muted)}
+.air__src{font-family:var(--mono);font-size:10px;line-height:1.55;color:var(--muted);
+ margin:0;padding:0 16px 11px}
 .mapcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px 12px;
  display:flex;flex-direction:column;min-height:0}
-.stack{display:grid;gap:12px}
+.stack{display:grid;gap:12px;align-self:start}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px;
  display:flex;flex-direction:column}
 .card__t{font-family:var(--mono);font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin:0 0 7px}
@@ -419,6 +440,33 @@ function cityPage(c){
       return '<div class="pane' + (i === 0 && !advisory ? ' on' : '') + '" id="rt-' + i + '" role="tabpanel">' + ruleCards[i] + '</div>';
     }).join('') + advPane + '</div>';
 
+  var airCard = '';
+  if (c.air && c.air.stations){
+    var bandColour = {
+      'good': '#3f7d2c', 'satisfactory': '#6b8f2a', 'moderate': '#c08a1e',
+      'poor': '#c2551e', 'very poor': '#a52a1a', 'severe': '#7a1a14'
+    };
+    var worstName = (c.air.worst || {}).name;
+    var airRows = c.air.stations.filter(function(st){ return st.name !== worstName; }).map(function(st){
+      var col = bandColour[st.band] || '#8a8378';
+      var aqi = (st.aqi != null) ? st.aqi : '&mdash;';
+      return '<div class="air__row">' +
+        '<span class="air__n">' + esc(st.name) +
+          '<span class="air__net">' + esc(st.net || '') + '</span></span>' +
+        '<span class="air__v"><b style="color:' + col + '">' + aqi + '</b>' +
+          '<span class="air__b">' + esc(st.band || '') + '</span></span></div>';
+    }).join('');
+    var worst = c.air.worst || {};
+    airCard = '<div class="air"><div class="air__head">' +
+      '<span class="air__t">Air quality</span>' +
+      '<span class="air__when">' + esc(c.air.as_of) + '</span></div>' +
+      '<div class="air__top"><span class="air__worst">' + esc(worst.name || '') + '</span>' +
+        '<span class="air__big" style="color:' + (bandColour[worst.band] || '#8a8378') + '">' +
+        (worst.aqi != null ? worst.aqi : '') + '</span></div>' +
+      '<div class="air__body">' + airRows + '</div>' +
+      '<p class="air__src">' + esc(c.air.source || '') + '</p></div>';
+  }
+
   var map = '';
   if (c.map){
     map = '<div class="mapcard"><div class="maplabel"><span>' + esc(c.city) + '</span>' +
@@ -635,7 +683,7 @@ function cityPage(c){
   return statusBar + '<div class="firstrow">' + climate + forecastCard + res + '</div>' +
     '<h2>Triggers and responses</h2>' +
     rules +
-    '<div class="top">' + map +
+    '<div class="top"><div class="mapcol">' + map + airCard + '</div>' +
       '<div class="stack">' + eventsCard + '</div></div>' +
     planBlock;
 }

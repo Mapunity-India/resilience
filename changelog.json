@@ -5665,5 +5665,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-air-card",
+  "date": "2026-12-03",
+  "change": "An air quality card sits under the map, because until now the trigger row could say air quality was in force while the page showed no reading behind it. The worst station is the figure at the top, RVCE-Mailasandra at AQI 104 moderate, and the other three reporting stations follow with their reading and band, coloured by band from green to dark red. Mugilu is named as the source. The map and the card share the left column, and the events column keeps its own height rather than stretching to match",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "air__row",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
