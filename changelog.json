@@ -6007,5 +6007,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-sw-strokes-parallel",
+  "date": "2026-12-03",
+  "change": "The two pale strokes in the SW monsoon drawing now run with the arrow instead of across it. They had been drawn from the top-left down to the bottom-right while the arrow runs the other way, so they crossed its shaft at right angles; the NE drawing was already parallel and is unchanged",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "M4 26 L10 20",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
