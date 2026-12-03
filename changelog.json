@@ -5978,5 +5978,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-monsoon-label-gap",
+  "date": "2026-12-03",
+  "change": "Two pixels of air under SW MONSOON and under NE MONSOON, between each name and the bar it belongs to",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": ".srow__lab{margin-bottom:2px}",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
