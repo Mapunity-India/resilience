@@ -6442,5 +6442,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-air-reading-count",
+  "date": "2026-12-03",
+  "change": "The air footer counts what it is reporting: Mugilu, via the OAQ broker, 5 readings at 3 Dec 2026, 08:45 IST. The number is the stations that returned a reading, not the roster, so it moves with the feed rather than with the list of sensors",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "readings at ",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]

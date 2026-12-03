@@ -499,7 +499,8 @@ function cityPage(c){
           '<span class="air__dash">&ndash;</span>' +
           '<b style="color:' + byValue(rg[1]) + '">' + rg[1] + '</b>' : '') + '</span></div>' +
       '<div class="air__body">' + airRows + '</div>' +
-      '<p class="air__src">' + esc(c.air.source || '') + ' &middot; readings at ' + esc(c.air.as_of || '') + '</p></div>';
+      '<p class="air__src">' + esc(c.air.source || '') + ' &middot; ' + c.air.stations.filter(function(x){ return x.aqi != null; }).length +
+        ' readings at ' + esc(c.air.as_of || '') + '</p></div>';
   }
 
   var planBlock = '';
