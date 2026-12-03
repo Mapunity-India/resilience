@@ -73,7 +73,8 @@ td.h{font-weight:600;white-space:nowrap}
 .air__t{font-family:var(--mono);font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--accent);font-weight:700}
 .air__when{font-family:var(--mono);font-size:10.5px;letter-spacing:.5px;color:var(--muted)}
 .air__top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 16px 4px}
-.air__worst{font-family:var(--display);font-size:19px;color:var(--ink)}
+.air__worst{font-family:var(--display);font-size:19px;color:var(--ink);display:flex;flex-direction:column;gap:2px}
+.air__sub{font-family:var(--mono);font-size:10.5px;letter-spacing:.5px;color:var(--muted)}
 .air__big{font-family:var(--display);font-size:34px;line-height:1}
 .air__body{padding:2px 16px 8px;display:flex;flex-direction:column;justify-content:space-around;flex:1}
 .air__row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
@@ -481,9 +482,10 @@ function cityPage(c){
     airCard = '<div class="air"><div class="air__head">' +
       '<span class="cardtitle">Air quality</span>' +
       '<span class="cardtitle__q">(Mugilu, ' + esc(c.air.as_of) + ')</span></div>' +
-      '<div class="air__top"><span class="air__worst">' + esc(worst.name || '') + '</span>' +
-        '<span class="air__big" style="color:' + (bandColour[worst.band] || '#8a8378') + '">' +
-        (worst.aqi != null ? worst.aqi : '') + '</span></div>' +
+      '<div class="air__top"><span class="air__worst">Average of ' + c.air.stations.filter(function(x){ return x.aqi != null; }).length + ' stations' +
+        '<span class="air__sub">worst ' + esc(worst.name || '') + ' at ' + (worst.aqi != null ? worst.aqi : '') + '</span></span>' +
+        '<span class="air__big" style="color:' + (bandColour[c.air.average_band] || '#8a8378') + '">' +
+        (c.air.average != null ? c.air.average.toFixed(0) : '') + '</span></div>' +
       '<div class="air__body">' + airRows + '</div>' +
       '<p class="air__src">' + esc(c.air.source || '') + '</p></div>';
   }

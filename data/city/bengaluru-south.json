@@ -1169,6 +1169,8 @@
       "aqi": 69,
       "band": "satisfactory"
     },
-    "note": "Stations within five kilometres of the centre, IIM Bangalore at 12.8976, 77.6002. The Airnet sensors were reporting again at this hour. RVCE-Mailasandra, which set the earlier reading, is more than ten kilometres from the centre and falls outside this radius."
+    "note": "Stations within five kilometres of the centre, IIM Bangalore at 12.8976, 77.6002. The Airnet sensors were reporting again at this hour. RVCE-Mailasandra, which set the earlier reading, is more than ten kilometres from the centre and falls outside this radius.",
+    "average": 43.2,
+    "average_band": "good"
   }
 }

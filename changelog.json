@@ -6208,5 +6208,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-air-average-headline",
+  "date": "2026-12-03",
+  "change": "The air card leads with the average of the reporting stations rather than the worst one: 43, good, with the worst named beneath it, Silk Board at 69. Two numbers, two jobs. The average describes the city's air, which is what CPCB's own city index is built on and what a reader wants from a card headed Air quality; the worst is what the trigger uses, because exposure is local and a mean belongs to no place. Today neither reaches the threshold of 101",
+  "scope": "cities.html, data/city/bengaluru-south.json, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "Average of ",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
