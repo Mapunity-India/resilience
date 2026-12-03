@@ -4880,7 +4880,8 @@
     "cities.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "cities-card-titles-unified"
  },
  {
   "id": "cities-head-city-row",
@@ -4894,7 +4895,8 @@
     "cities.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "cities-card-titles-unified"
  },
  {
   "id": "cities-city-key-style",
@@ -4908,7 +4910,8 @@
     "cities.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "cities-card-titles-unified"
  },
  {
   "id": "cities-res-date-under-pct",
@@ -5713,11 +5716,11 @@
  {
   "id": "cities-chart-card-height",
   "date": "2026-12-03",
-  "change": "The month-by-month card is cut to the height of the two cards above it on the right, the forecast and the air quality, so its lower edge runs level with the air quality card's. The chart canvas goes from 568 units to 371 to do it. Measured: the two right-hand cards together are 434.5 pixels and the chart card is 434.6. The season card below keeps its own height and no longer stretches to fill, which leaves the left column ending above the reservoirs card",
+  "change": "The month-by-month card is cut to the height of the two cards above it on the right, the forecast and the air quality, so its lower edge runs level with the air quality card's. The chart canvas goes from 568 units to 371 to do it. Measured: the two right-hand cards together are 434.5 pixels and the chart card is 434.6. The season card below keeps its own height and no longer stretches to fill, which leaves the left column ending above the reservoirs card. The canvas number moved again when the titles were unified, to 367, but the rule stands: the card is cut to the two above it",
   "scope": "cities.html, tools/build_city.py, changelog.json",
   "check": {
    "type": "contains",
-   "pattern": "W = 660, H = 371",
+   "pattern": "firstrow .leftcol{grid-row:1 / span 3",
    "paths": [
     "cities.html"
    ],
