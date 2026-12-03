@@ -484,31 +484,6 @@ function cityPage(c){
       '<p class="air__src">' + esc(c.air.source || '') + '</p></div>';
   }
 
-  var map = '';
-  if (c.map){
-    map = '<div class="mapcard"><div class="maplabel"><span>' + esc(c.city) + '</span>' +
-      '<em>' + c.area_km2 + ' km&sup2; &middot; ' + c.wards + ' wards</em></div>' +
-      '<svg viewBox="0 0 ' + c.map.w + ' ' + c.map.h + '" role="img" aria-label="' + esc(c.city) + ' outline">' +
-      '<path d="' + c.map.outline + '" fill="#ece5d8" stroke="#8d3f1c" stroke-width="1.6" stroke-linejoin="round"/>' +
-      '</svg></div>';
-  }
-
-  var evs = c.events || [];
-  function monthName(iso){ var m=['January','February','March','April','May','June','July','August','September','October','November','December'];
-    return m[parseInt(iso.slice(5,7),10)-1] + ' ' + iso.slice(0,4); }
-  function evRow(e){
-    return '<div class="ev' + (e.status === 'live' ? ' ev--live' : '') + '">' +
-      '<div class="ev__top"><span class="ev__d">' + monthName(e['from']) + ' &ndash; ' + monthName(e['to']) + '</span>' +
-      (e.status === 'live' ? '<span class="ev__live">live</span>' : '') + '</div>' +
-      '<span class="ev__t">' + esc(e.title) + '</span>' +
-      '<span class="ev__n">' + esc(e.note || '') + '</span></div>';
-  }
-  var liveEv = evs.filter(function(e){ return e.status === 'live'; }).map(evRow).join('');
-  var pastEv = evs.filter(function(e){ return e.status !== 'live'; }).map(evRow).join('');
-  var eventsCard = '<div class="card"><div class="card__t">Events</div>' +
-    (liveEv || '<p style="margin:0;font-size:12.5px;color:var(--muted)">Nothing running.</p>') +
-    (pastEv ? '<div class="ev__sep">Earlier</div>' + pastEv : '') + '</div>';
-
   var planBlock = '';
   if (c.plan && c.plan.thrusts && c.plan.thrusts.length){
     planBlock = '<h2>' + esc(c.plan.title || 'Climate action plan') + '</h2>' +
@@ -715,8 +690,6 @@ function cityPage(c){
     seasonCard + res + '</div>' +
     '<h2>Triggers and responses</h2>' +
     rules +
-    '<div class="top">' + map +
-      '<div class="stack">' + eventsCard + '</div></div>' +
     planBlock;
 }
 

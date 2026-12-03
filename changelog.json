@@ -6021,5 +6021,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-map-row-removed",
+  "date": "2026-12-03",
+  "change": "The row carrying the city map and the Events card comes off the page, and with it the two builders that drew them. The page now runs from the five cards straight into Triggers and responses, and closes with the climate action plan. The map outline and the events remain in the city file, so the row can be put back without refetching anything",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "absent",
+   "pattern": "class=\"mapcard\"",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
