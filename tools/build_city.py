@@ -71,7 +71,10 @@ td.h{font-weight:600;white-space:nowrap}
 .air__head{display:flex;align-items:center;justify-content:space-between;gap:14px;
  background:#eee8dc;border-bottom:1px solid var(--line);padding:10px 16px}
 .air__head .cardtitle{grid-column:1;grid-row:1}
-.air__big{font-family:var(--display);font-size:40px;line-height:1;white-space:nowrap}
+.air__big{font-family:var(--display);font-size:40px;line-height:1;white-space:nowrap;
+ display:inline-flex;align-items:baseline;gap:1px}
+.air__big b{font-weight:400}
+.air__dash{color:var(--muted);font-size:30px}
 .air__t{font-family:var(--mono);font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--accent);font-weight:700}
 .air__when{font-family:var(--mono);font-size:10.5px;letter-spacing:.5px;color:var(--muted)}
 .air__body{padding:2px 16px 6px;display:flex;flex-direction:column;justify-content:flex-start;
@@ -485,10 +488,16 @@ function cityPage(c){
     }).join('');
     var worst = c.air.worst || {};
     var rg = c.air.range || [];
+    var byValue = function(v){
+      var hit = c.air.stations.filter(function(st){ return st.aqi === v; })[0] || {};
+      return bandColour[hit.band] || '#8a8378';
+    };
     airCard = '<div class="air"><div class="air__head">' +
       '<span class="cardtitle">Air quality</span>' +
-      '<span class="air__big" style="color:' + (bandColour[worst.band] || '#8a8378') + '">' +
-        (rg.length ? rg[0] + '&ndash;' + rg[1] : '') + '</span></div>' +
+      '<span class="air__big">' +
+        (rg.length ? '<b style="color:' + byValue(rg[0]) + '">' + rg[0] + '</b>' +
+          '<span class="air__dash">&ndash;</span>' +
+          '<b style="color:' + byValue(rg[1]) + '">' + rg[1] + '</b>' : '') + '</span></div>' +
       '<div class="air__body">' + airRows + '</div>' +
       '<p class="air__src">' + esc(c.air.source || '') + ' &middot; readings at ' + esc(c.air.as_of || '') + '</p></div>';
   }

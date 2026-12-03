@@ -6354,5 +6354,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-aqi-range-colours",
+  "date": "2026-12-03",
+  "change": "Each end of the range in the air head takes the colour of its own band: 13 in the green of good, 69 in the olive of satisfactory, with the dash between them in the muted grey. The whole range had been painted in the worst band's colour, which said that a station reading 13 was as bad as one reading 69",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "air__dash",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
