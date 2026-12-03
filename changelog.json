@@ -6109,5 +6109,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-trigger-colours",
+  "date": "2026-12-03",
+  "change": "Water security moves from #1f4e79 to #0d6b66 and Heat takes #c2410c, which it had never had. The navy it used was the same colour as the monsoon arrows in the season card, so one colour carried two meanings two cards apart. Heat had no colour at all and fell back to the default green, the same green as an unselected tab. Rainfall keeps its amber and air quality its purple. The colours show in the trigger row and on the tab of whichever rule is open",
+  "scope": "cities.html, data/city/bengaluru-south.json, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "#0d6b66",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]

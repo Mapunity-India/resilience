@@ -181,13 +181,15 @@
         "Avoid outdoor work between noon and four in the afternoon.",
         "Check on the elderly and on anyone living alone.",
         "Use the water kiosks and the shaded public spaces."
-      ]
+      ],
+      "pillColour": "#c2410c",
+      "pill": "Heat"
     },
     {
       "id": "water-security",
       "hazard": "Water",
       "pill": "Water security",
-      "pillColour": "#1f4e79",
+      "pillColour": "#0d6b66",
       "trigger": "Live storage in the four Cauvery reservoirs below 30 per cent at the end of the northeast monsoon, with no rain forecast",
       "scale": "Local operating rule",
       "starts": [
