@@ -6268,5 +6268,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-air-all-rows",
+  "date": "2026-12-03",
+  "change": "Silk Board appears in the air card again. The list had been skipping the worst station, which made sense while the worst was the headline and repeating it below was redundant; once the headline became the average, the skip meant the one station setting the band had no row of its own. All seven now show, the worst included",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "var airRows = c.air.stations.map",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]

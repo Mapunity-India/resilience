@@ -470,7 +470,7 @@ function cityPage(c){
       'poor': '#c2551e', 'very poor': '#a52a1a', 'severe': '#7a1a14'
     };
     var worstName = (c.air.worst || {}).name;
-    var airRows = c.air.stations.filter(function(st){ return st.name !== worstName; }).map(function(st){
+    var airRows = c.air.stations.map(function(st){
       var col = bandColour[st.band] || '#8a8378';
       var aqi = (st.aqi != null) ? st.aqi : '&mdash;';
       return '<div class="air__row">' +
