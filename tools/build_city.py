@@ -217,10 +217,11 @@ td.h{font-weight:600;white-space:nowrap}
 .st__e{font-family:var(--mono);font-size:10.5px;color:var(--muted);opacity:.75}
 @media (max-width:900px){.statusbar{gap:10px}.statusbar__n{margin-left:0}}
 .firstrow{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
- grid-template-rows:auto 1fr;gap:16px;margin:0 0 16px;align-items:stretch}
-.firstrow .climate{grid-row:1 / span 2}
+ grid-template-rows:auto auto 1fr;gap:16px;margin:0 0 16px;align-items:stretch}
+.firstrow .climate{grid-row:1 / span 3}
 .firstrow .fc-card{grid-column:2;grid-row:1}
-.firstrow .res{grid-column:2;grid-row:2}
+.firstrow .air{grid-column:2;grid-row:2}
+.firstrow .res{grid-column:2;grid-row:3}
 .climate{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px 12px;
  display:flex;flex-direction:column}
 .fc-card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
@@ -528,7 +529,7 @@ function cityPage(c){
 
   var climate = '';
   if (c.climate && c.climate.rain && c.climate.rain.length === 12){
-    var cl = c.climate, W = 660, H = 345, top = 20, base = 288, bw = 26;
+    var cl = c.climate, W = 660, H = 600, top = 35, base = 543, bw = 26;
     var rainMax = Math.max.apply(null, cl.rain) * 1.15;
     var tHi = 40, tLo = 10;
     var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -680,10 +681,10 @@ function cityPage(c){
       '</div>';
   }
 
-  return statusBar + '<div class="firstrow">' + climate + forecastCard + res + '</div>' +
+  return statusBar + '<div class="firstrow">' + climate + forecastCard + airCard + res + '</div>' +
     '<h2>Triggers and responses</h2>' +
     rules +
-    '<div class="top"><div class="mapcol">' + map + airCard + '</div>' +
+    '<div class="top">' + map +
       '<div class="stack">' + eventsCard + '</div></div>' +
     planBlock;
 }

@@ -5681,5 +5681,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-air-in-first-row",
+  "date": "2026-12-03",
+  "change": "The air quality card moves out from under the map and into the first row, between the forecast and the reservoirs, so all three live cards sit together at the top of the page. The climate card spans the three rows and its chart is redrawn on a 600-unit canvas rather than 345, which closes the slack the extra card opened: measured, thirteen pixels below the season block where it had been 237. The map now sits alone in its row with the events beside it",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "firstrow .air{grid-column:2;grid-row:2}",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
