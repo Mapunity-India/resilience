@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- cities | built 2026-12-03 11:01 IST -->
+<!-- cities | built 2026-12-03 11:03 IST -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -58,7 +58,12 @@ td.h{font-weight:600;white-space:nowrap}
 .air__big{font-family:var(--display);font-size:40px;line-height:1;white-space:nowrap}
 .air__t{font-family:var(--mono);font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--accent);font-weight:700}
 .air__when{font-family:var(--mono);font-size:10.5px;letter-spacing:.5px;color:var(--muted)}
-.air__body{padding:2px 16px 8px;display:flex;flex-direction:column;justify-content:space-around;flex:1}
+.air__body{padding:2px 16px 6px;display:flex;flex-direction:column;justify-content:flex-start;
+ max-height:174px;flex:0 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin;
+ scrollbar-color:#cfc5b4 transparent}
+.air__body::-webkit-scrollbar{width:7px}
+.air__body::-webkit-scrollbar-thumb{background:#cfc5b4;border-radius:4px}
+.air__body::-webkit-scrollbar-track{background:transparent}
 .air__row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
  padding:7px 0;border-top:1px solid #ece5d8}
 .air__n{font-size:14.5px;color:var(--ink)}
@@ -451,7 +456,8 @@ function cityPage(c){
       'poor': '#c2551e', 'very poor': '#a52a1a', 'severe': '#7a1a14'
     };
     var worstName = (c.air.worst || {}).name;
-    var airRows = c.air.stations.filter(function(st){ return st.aqi != null; }).map(function(st){
+    var airRows = c.air.stations.filter(function(st){ return st.aqi != null; })
+      .sort(function(a, b){ return b.aqi - a.aqi; }).map(function(st){
       var col = bandColour[st.band] || '#8a8378';
       var aqi = (st.aqi != null) ? st.aqi : '&mdash;';
       return '<div class="air__row">' +

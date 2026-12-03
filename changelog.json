@@ -6312,5 +6312,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-air-sorted-scroll",
+  "date": "2026-12-03",
+  "change": "The air rows run worst first: Silk Board 69, BTM Layout 63, AECS C Block Begur 23, JP Nagar 7th phase 18, Kaikondrahalli 13. The list holds four rows and scrolls past them rather than growing the card: the box is 174 pixels, four rows of 43, and the fifth is 48 pixels below the fold. Measured: the box is 174 tall against 222 of content, and the card stays at 314",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "max-height:174px",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
