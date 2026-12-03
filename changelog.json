@@ -6382,7 +6382,8 @@
     "cities.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "cities-air-fit-to-column"
  },
  {
   "id": "cities-statusbar-time-centre",
@@ -6392,6 +6393,20 @@
   "check": {
    "type": "contains",
    "pattern": "justify-self:end;position:relative;top:1px",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-air-fit-to-column",
+  "date": "2026-12-03",
+  "change": "The air list no longer decides how tall the row is. Its height is set to the room the chart card beside it leaves, minus the forecast card and the list's own head and caption, and recalculated on resize. Until the script runs, a 174-pixel fallback holds the space. The chart card therefore sets the row and the air card fits inside it. Measured with four extra rows added: the row stays at 879, the chart at 502, the air card at 314, and the list scrolls; at 1040 wide the row stays at 826 and the list takes 154",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "--airbody",
    "paths": [
     "cities.html"
    ],

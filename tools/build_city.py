@@ -79,7 +79,7 @@ td.h{font-weight:600;white-space:nowrap}
 .air__when{font-family:var(--mono);font-size:10.5px;letter-spacing:.5px;color:var(--muted)}
 .air__body{padding:2px 16px 6px;display:flex;flex-direction:column;justify-content:flex-start;
  flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin;
- scrollbar-color:#cfc5b4 transparent}
+ max-height:var(--airbody,174px);scrollbar-color:#cfc5b4 transparent}
 .air__body::-webkit-scrollbar{width:7px}
 .air__body::-webkit-scrollbar-thumb{background:#cfc5b4;border-radius:4px}
 .air__body::-webkit-scrollbar-track{background:transparent}
@@ -742,6 +742,33 @@ document.addEventListener('click', function(ev){
 });
 render();
 markScroll();
+
+// The air list may not decide the height of the row it sits in. It is given the
+// room the chart card beside it leaves: the chart sets the row, the forecast
+// takes its share, and the rest belongs to the station list. Re-run on resize.
+(function(){
+  function fit(){
+    var row = document.querySelector('.firstrow');
+    var chart = document.querySelector('.climate');
+    var fc = document.querySelector('.fc-card');
+    var air = document.querySelector('.air');
+    if (!row || !chart || !fc || !air) return;
+    if (getComputedStyle(row).gridTemplateColumns.split(' ').length < 2){
+      air.style.removeProperty('--airbody');
+      return;
+    }
+    var head = air.querySelector('.air__head');
+    var src = air.querySelector('.air__src');
+    var gap = parseFloat(getComputedStyle(row).rowGap) || 16;
+    var room = chart.offsetHeight - fc.offsetHeight - gap
+             - (head ? head.offsetHeight : 0) - (src ? src.offsetHeight : 0) - 10;
+    air.style.setProperty('--airbody', Math.max(120, Math.round(room)) + 'px');
+  }
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  setTimeout(fit, 60);
+})();
 </script>
 </body>
 </html>
