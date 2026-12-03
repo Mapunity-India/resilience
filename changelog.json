@@ -5770,5 +5770,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-two-rows",
+  "date": "2026-12-03",
+  "change": "The five cards take two rows. The long-term averages sit on the left of the first with the forecast and air quality stacked beside them, and the second row puts the ongoing season on the left with the reservoirs on the right. The season card keeps its own height rather than stretching: filled to the reservoirs card it left a band floating in the middle of the card with white above it, which read worse than the space beneath it does",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "firstrow .rightcol",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]

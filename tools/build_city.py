@@ -220,11 +220,11 @@ td.h{font-weight:600;white-space:nowrap}
 .st__e{font-family:var(--mono);font-size:10.5px;color:var(--muted);opacity:.75}
 @media (max-width:900px){.statusbar{gap:10px}.statusbar__n{margin-left:0}}
 .firstrow{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
- grid-template-rows:auto auto 1fr;gap:16px;margin:0 0 16px;align-items:stretch}
-.firstrow .leftcol{grid-row:1 / span 3;display:flex;flex-direction:column;gap:16px;min-width:0}
-.firstrow .fc-card{grid-column:2;grid-row:1}
-.firstrow .air{grid-column:2;grid-row:2}
-.firstrow .res{grid-column:2;grid-row:3}
+ grid-template-rows:auto auto;gap:16px;margin:0 0 16px;align-items:stretch}
+.firstrow .climate{grid-column:1;grid-row:1}
+.firstrow .rightcol{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:16px;min-width:0}
+.firstrow .seasoncard{grid-column:1;grid-row:2;align-self:start}
+.firstrow .res{grid-column:2;grid-row:2}
 .climate{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px 12px;
  display:flex;flex-direction:column}
 .seasoncard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 18px 12px}
@@ -689,8 +689,9 @@ function cityPage(c){
       '</div>';
   }
 
-  return statusBar + '<div class="firstrow"><div class="leftcol">' + climate + seasonCard + '</div>' +
-    forecastCard + airCard + res + '</div>' +
+  return statusBar + '<div class="firstrow">' + climate +
+    '<div class="rightcol">' + forecastCard + airCard + '</div>' +
+    seasonCard + res + '</div>' +
     '<h2>Triggers and responses</h2>' +
     rules +
     '<div class="top">' + map +
