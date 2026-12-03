@@ -5992,5 +5992,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-bars-narrow-icons-tall",
+  "date": "2026-12-03",
+  "change": "The monsoon bars give up a fifth of their width, taken off the left so their right ends stay where they were and the normal mark keeps its place. The illustrations grow to the height of the whole row, spanning the name, the bar and the figures beneath it, so the direction reads at a glance rather than as a mark beside the row",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "overflow:hidden;margin-left:20%",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]

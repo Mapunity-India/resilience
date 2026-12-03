@@ -303,9 +303,9 @@ td.h{font-weight:600;white-space:nowrap}
 .season__h .cardtitle__q{margin-left:0}
 .season__t{font-family:var(--mono);font-size:10.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);flex:1}
 .season__b{font-family:var(--mono);font-size:10px;color:var(--muted);opacity:.7}
-.srow{display:grid;grid-template-columns:36px 1fr;gap:2px 12px;align-items:start;padding:4px 0}
-.srow__ic{display:block;width:36px;height:36px}
-.srow__icon{width:36px;height:36px;display:block}
+.srow{display:grid;grid-template-columns:58px 1fr;gap:2px 14px;align-items:stretch;padding:4px 0}
+.srow__ic{display:flex;align-items:center;justify-content:center;min-height:100%}
+.srow__icon{width:58px;height:100%;min-height:58px;display:block}
 .srow__body{display:flex;flex-direction:column;gap:3px;min-width:0}
 .srow__lab{margin-bottom:2px}
 .srow__lab{font-family:var(--mono);font-size:15px;letter-spacing:1.1px;text-transform:uppercase;
