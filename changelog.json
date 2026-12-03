@@ -6064,5 +6064,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-statusbar-band",
+  "date": "2026-12-03",
+  "change": "The trigger row at the top of the page takes the same wash and edge as the band around Triggers and responses, so the two things that say what is on today look like one system rather than a white card above a tinted section",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "background:#eed7c3;border:1px solid #dcbfa6;border-radius:12px",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
