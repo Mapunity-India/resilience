@@ -6340,5 +6340,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-aqi-band-colours",
+  "date": "2026-12-03",
+  "change": "The six AQI bands are pushed apart in colour. There was a ladder already, good to severe, but the first two rungs were both green within a shade of each other, so a card reading 69 and 23 looked like one colour. Good is now #1c7c45 and satisfactory #8a9410, an olive, with amber, orange, red and dark red above them. The range in the head takes the colour of the worst band it contains",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "'satisfactory': '#8a9410'",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]

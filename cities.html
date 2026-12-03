@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- cities | built 2026-12-03 11:06 IST -->
+<!-- cities | built 2026-12-03 11:07 IST -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -453,8 +453,8 @@ function cityPage(c){
   var airCard = '';
   if (c.air && c.air.stations){
     var bandColour = {
-      'good': '#3f7d2c', 'satisfactory': '#6b8f2a', 'moderate': '#c08a1e',
-      'poor': '#c2551e', 'very poor': '#a52a1a', 'severe': '#7a1a14'
+      'good': '#1c7c45', 'satisfactory': '#8a9410', 'moderate': '#c07d05',
+      'poor': '#c9481a', 'very poor': '#a81f16', 'severe': '#6d0f0c'
     };
     var worstName = (c.air.worst || {}).name;
     var airRows = c.air.stations.filter(function(st){ return st.aqi != null; })
