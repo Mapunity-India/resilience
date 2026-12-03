@@ -93,7 +93,7 @@ td.h{font-weight:600;white-space:nowrap}
  display:flex;flex-direction:column}
 .cardtitle{font-family:var(--display);font-size:25px;line-height:1.15;color:var(--ink);margin:0}
 .cardtitle__q{font-family:var(--mono);font-size:11.5px;letter-spacing:.6px;color:var(--muted);
- margin-left:6px;vertical-align:2px;font-weight:400}
+ margin-left:6px;vertical-align:2px;font-weight:400;line-height:1.15}
 .card__t{font-family:var(--mono);font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin:0 0 7px}
 .card__big{font-family:var(--display);font-size:26px;line-height:1.15;margin:0 0 3px}
 .card p{margin:0;font-size:15.5px;color:var(--muted);line-height:1.45}
@@ -283,7 +283,7 @@ td.h{font-weight:600;white-space:nowrap}
 @media (max-width:900px){.firstrow{grid-template-columns:1fr}}
 .climate svg{width:100%;height:auto;display:block;margin-top:30px}
 .climate__head{display:flex;align-items:baseline;
- margin:-14px -18px 8px;padding:8px 18px;
+ margin:-14px -18px 8px;padding:9.5px 18px;
  background:#eee8dc;border-bottom:1px solid var(--line)}
 .climate__legend{display:flex;flex-direction:column;align-items:flex-end;gap:0;margin:10px 0 2px}
 .climate__right{display:contents}

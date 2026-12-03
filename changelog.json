@@ -5858,5 +5858,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-head-heights-matched",
+  "date": "2026-12-03",
+  "change": "The head band of the year card is set to the same height as the Next 3 days band, 48.8 pixels, by adding a pixel and a half of padding. The Open-Meteo model qualifier was the same font and size as the Mugilu one already, but its line box was 17.8 pixels against 13 because it inherited the forecast card's looser line height; the qualifier now sets its own, so the two render identically at 13.2 and 13",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "vertical-align:2px;font-weight:400;line-height:1.15",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
