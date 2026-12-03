@@ -6035,5 +6035,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-rules-band",
+  "date": "2026-12-03",
+  "change": "Triggers and responses sits in a band of its own, a deeper terracotta wash against the cream page with a hairline edge and rounded corners, so the section reads as one block between the cards above and the plan below. The heading, the tabs and the advisory all sit inside it",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "background:#f4e6d9",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
