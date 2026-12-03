@@ -6079,7 +6079,8 @@
     "cities.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "cities-statusbar-white-again"
  },
  {
   "id": "cities-status-on-only",
@@ -6089,6 +6090,20 @@
   "check": {
    "type": "absent",
    "pattern": "TRIGGERS TODAY",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-statusbar-white-again",
+  "date": "2026-12-03",
+  "change": "The trigger row goes back to white. Only the wash on it is undone; the band around Triggers and responses keeps its deeper colour, and the row still lists only the rules in force",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "absent",
+   "pattern": "background:#eed7c3;border:1px solid #dcbfa6;border-radius:12px",
    "paths": [
     "cities.html"
    ],

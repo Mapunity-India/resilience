@@ -203,7 +203,7 @@ td.h{font-weight:600;white-space:nowrap}
 @media (max-width:1000px){.plan{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:700px){.plan{grid-template-columns:1fr}}
 .statusbar{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:center;
- background:#eed7c3;border:1px solid #dcbfa6;border-radius:12px;padding:12px 18px;margin:0 0 16px}
+ background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:0 0 16px}
 .statusbar__group{display:flex;align-items:center;justify-content:flex-start;gap:22px;min-width:0;
  padding-right:16px}
 .statusbar__when{font-family:var(--mono);font-size:11px;letter-spacing:.7px;color:var(--muted);
