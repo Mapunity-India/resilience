@@ -6123,5 +6123,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-recommendations-label",
+  "date": "2026-12-03",
+  "change": "The Advisory tab and the heading inside it now read Recommendations. The word advisory described the document; recommendations says what the two columns are asking for, which is what a reader is looking for in that tab",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "data-pane=\"rt-adv\">Recommendations",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- cities | built 2026-12-03 09:50 IST -->
+<!-- cities | built 2026-12-03 09:56 IST -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -387,7 +387,7 @@ function cityPage(c){
 
     var noneInForce = !inForce.length;
     advisory = '<div class="adv">' +
-      '<div class="adv__head"><span class="adv__t">Advisory</span>' +
+      '<div class="adv__head"><span class="adv__t">Recommendations</span>' +
         '<span class="adv__when">' + esc(c.status.as_of) + '</span></div>' +
       '<div class="adv__cols">' +
         '<div class="adv__col"><h3 class="adv__h">For officials</h3>' +
@@ -435,7 +435,7 @@ function cityPage(c){
       '</div></div>';
   });
   var advTab = advisory
-    ? '<button class="ttab ttab--adv on" role="tab" aria-selected="true" data-pane="rt-adv">Advisory</button>'
+    ? '<button class="ttab ttab--adv on" role="tab" aria-selected="true" data-pane="rt-adv">Recommendations</button>'
     : '';
   var advPane = advisory ? '<div class="pane on" id="rt-adv" role="tabpanel">' + advisory + '</div>' : '';
 
