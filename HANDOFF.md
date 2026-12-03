@@ -149,6 +149,13 @@ splits, so use `near?lat=&lon=` for now.
   fingerprints; use text that survives into the HTML.
 - **Check the built file, not the stylesheet.** Alignment and layout claims are
   worth nothing until measured in the render.
+- **Fetch before you build or deliver.** Two writers reach `main`: a person in a
+  session and the three-times-daily check. A clone left from earlier in the day
+  builds a page that is a day-part out of date while `main` already carries a newer
+  reading, which is how the preview came to show 07:35 while GitHub held 13:54.
+- **`changelog.json` is written with an indent of two.** A session that writes it
+  with any other indent rewrites every line and buries the real change in a diff of
+  thirteen thousand lines.
 
 ### What is still open
 
