@@ -5800,5 +5800,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-chart-headroom",
+  "date": "2026-12-03",
+  "change": "The reason the first change was invisible: the graph had fifteen per cent of empty axis above its tallest bar, so shrinking the margins only moved white space around. The axis now runs three per cent above the tallest bar, which makes every bar and the whole temperature band taller by an eighth, and the head band loses three pixels of padding and the legend two of spacing. Measured: the drawing is 336 pixels of a 454-pixel card, and the tallest bar fills 97 per cent of the plot where it filled 87",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "cl.rain) * 1.03",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
