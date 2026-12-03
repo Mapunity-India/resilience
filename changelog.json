@@ -5750,7 +5750,8 @@
     "cities.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "cities-historical-data-title"
  },
  {
   "id": "cities-legend-above-chart",
@@ -6132,6 +6133,20 @@
   "check": {
    "type": "contains",
    "pattern": "data-pane=\"rt-adv\">Recommendations",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-historical-data-title",
+  "date": "2026-12-03",
+  "change": "The first card is titled Historical data rather than The year, month by month. The chart underneath is unchanged: the same twelve months of rainfall and temperature normals",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": ">Historical data<",
    "paths": [
     "cities.html"
    ],

@@ -595,7 +595,7 @@ function cityPage(c){
         '</div>';
     }
     climate = '<div class="climate"><div class="climate__head">' +
-        '<span class="cardtitle" style="grid-column:1;grid-row:1">The year, month by month</span>' +
+        '<span class="cardtitle" style="grid-column:1;grid-row:1">Historical data</span>' +
       '</div>' +
       '<div class="climate__legend">' +
         '<span class="climate__key"><i style="background:#8ab6d8"></i>Rain, mm</span>' +
