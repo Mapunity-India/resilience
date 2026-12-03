@@ -86,10 +86,11 @@ td.h{font-weight:600;white-space:nowrap}
 .air__net{font-family:var(--mono);font-size:9.5px;letter-spacing:.8px;text-transform:uppercase;
  color:var(--muted);margin-left:7px}
 .air__v{display:flex;align-items:baseline;gap:8px}
-.air__v b{font-family:var(--display);font-size:18px;font-weight:400}
+.air__v b{font-family:var(--display);font-size:18px;font-weight:400;min-width:38px;
+ text-align:right;display:inline-block}
 .air__b{font-family:var(--mono);font-size:9.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--muted)}
 .air__src{font-family:var(--mono);font-size:10px;line-height:1.55;color:var(--muted);
- margin:0;padding:0 16px 11px}
+ margin:auto 0;padding:10px 16px}
 .mapcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px 12px;
  display:flex;flex-direction:column;min-height:0}
 .stack{display:grid;gap:12px;align-self:start}
@@ -479,8 +480,8 @@ function cityPage(c){
       return '<div class="air__row">' +
         '<span class="air__n">' + esc(st.name) +
           '<span class="air__net">' + esc(st.net || '') + '</span></span>' +
-        '<span class="air__v"><b style="color:' + col + '">' + aqi + '</b>' +
-          '<span class="air__b">' + esc(st.band || '') + '</span></span></div>';
+        '<span class="air__v"><span class="air__b">' + esc(st.band || '') + '</span>' +
+          '<b style="color:' + col + '">' + aqi + '</b></span></div>';
     }).join('');
     var worst = c.air.worst || {};
     var rg = c.air.range || [];

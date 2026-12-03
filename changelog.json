@@ -6326,5 +6326,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-air-numbers-right",
+  "date": "2026-12-03",
+  "change": "The band comes before the number in each air row, SATISFACTORY 69 rather than 69 SATISFACTORY, and the number sits in a fixed column of 38 pixels aligned right, so the figures line up down the card whatever the word beside them. The caption below the list centres in the room it has instead of sitting on the last rule",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "min-width:38px",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
