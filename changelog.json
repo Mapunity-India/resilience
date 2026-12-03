@@ -5723,5 +5723,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-card-titles-unified",
+  "date": "2026-12-03",
+  "change": "All five cards in the first row carry the title style the reservoir card had: the name in the display serif at 25 pixels, sentence case, with a small mono qualifier in brackets after it, and a cream band across the head. The year, month by month, Next 3 days with its model named in brackets, Air quality with the source and time, This season against normal with its district, and Cauvery Reservoirs with its unit. The climate and season cards had no band and their titles were mono capitals; both now match the other three. The chart is trimmed to 367 units to keep the card level with the two above it on the right: 452.8 against 453.3",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "cardtitle__q",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
