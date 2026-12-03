@@ -5815,5 +5815,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-chart-breathing-space",
+  "date": "2026-12-03",
+  "change": "Fifteen pixels of white open between the legend and the top of the plot, so the drawing sits down from the text rather than butting against it. The graph keeps its size: the card grows by the fifteen and the air quality card beside it takes the extra height in its rows, so both columns still end level at 469",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "margin-top:15px}",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]

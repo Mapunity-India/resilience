@@ -223,6 +223,7 @@ td.h{font-weight:600;white-space:nowrap}
  grid-template-rows:auto auto;gap:16px;margin:0 0 16px;align-items:stretch}
 .firstrow .climate{grid-column:1;grid-row:1}
 .firstrow .rightcol{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:16px;min-width:0}
+.firstrow .rightcol .air{flex:1}
 .firstrow .seasoncard{grid-column:1;grid-row:2;align-self:start}
 .firstrow .res{grid-column:2;grid-row:2}
 .climate{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px 12px;
@@ -280,7 +281,7 @@ td.h{font-weight:600;white-space:nowrap}
  margin:auto 0 0;padding:8px 0 4px;border-top:1px solid #ece5d8;line-height:1.5}
 .res__f{font-family:var(--mono);font-size:10px;color:var(--muted);opacity:.96;white-space:nowrap}
 @media (max-width:900px){.firstrow{grid-template-columns:1fr}}
-.climate svg{width:100%;height:auto;display:block}
+.climate svg{width:100%;height:auto;display:block;margin-top:15px}
 .climate__head{display:flex;align-items:baseline;
  margin:-14px -18px 8px;padding:8px 18px;
  background:#eee8dc;border-bottom:1px solid var(--line)}
