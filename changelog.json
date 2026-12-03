@@ -6296,5 +6296,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-air-reporting-only",
+  "date": "2026-12-03",
+  "change": "The air card lists only the stations that reported, five of the seven, since each row already names its own network and a row saying not reporting earns its space twice over. The footer shortens to Mugilu, via the OAQ broker, followed by the time of the readings",
+  "scope": "cities.html, data/city/bengaluru-south.json, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "Mugilu, via the OAQ broker",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
