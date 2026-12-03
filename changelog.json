@@ -5740,5 +5740,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-legend-above-chart",
+  "date": "2026-12-03",
+  "change": "The legend comes out of the label row and sits on a line of its own just above the graph: Rain, mm and Temperature, C at the left, the IMD source at the right. The head band now carries only the title, which gives the title the whole width it needed. The chart grows to 381 units to keep the card level with the two beside it, 453.5 against 453.3",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "climate__legend",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
