@@ -5886,5 +5886,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-fc-head-centred",
+  "date": "2026-12-03",
+  "change": "The Open-Meteo qualifier is actually centred now: 17.8 pixels above it and 17.8 below, where it had 22 above and 13.5 below. The earlier attempt did not take, because the rule was written across a line break and the replacement never matched it; the check I ran then measured the box heights and not the space around the text",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "display:flex;align-items:center;justify-content:space-between;gap:12px",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]

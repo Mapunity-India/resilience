@@ -231,7 +231,7 @@ td.h{font-weight:600;white-space:nowrap}
 .seasoncard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 18px 12px}
 .fc-card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .fc-card__head{background:#eee8dc;border-bottom:1px solid var(--line);padding:10px 16px 9px;
- display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+ display:flex;align-items:center;justify-content:space-between;gap:12px}
 .fc-card__t{font-family:var(--mono);font-size:14px;letter-spacing:1.3px;text-transform:uppercase;color:#6b655d;margin:0}
 .fc-card__b{padding:12px 16px 14px}
 .fc-grid{display:grid;grid-template-columns:0.75fr repeat(3,1fr) auto;gap:9px 14px;align-items:center}
