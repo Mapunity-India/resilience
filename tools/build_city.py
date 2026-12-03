@@ -224,7 +224,7 @@ td.h{font-weight:600;white-space:nowrap}
 .firstrow .climate{grid-column:1;grid-row:1}
 .firstrow .rightcol{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:16px;min-width:0}
 .firstrow .rightcol .air{flex:1}
-.firstrow .seasoncard{grid-column:1;grid-row:2;align-self:start}
+.firstrow .seasoncard{grid-column:1;grid-row:2;display:flex;flex-direction:column}
 .firstrow .res{grid-column:2;grid-row:2}
 .climate{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px 12px;
  display:flex;flex-direction:column}
@@ -296,7 +296,8 @@ td.h{font-weight:600;white-space:nowrap}
 .fcline__t{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;opacity:.75}
 .fcline b{color:var(--ink);font-weight:700;font-size:12px}
 .fcline__d{margin-left:auto;opacity:.75}
-.season{margin:0;padding-top:0;border-top:none}
+.season{margin:0;padding-top:0;border-top:none;flex:1;display:flex;flex-direction:column;
+ justify-content:space-between}
 .season__h{display:flex;flex-direction:column;align-items:flex-start;gap:2px;
  margin:0 -18px 10px;padding:14.7px 18px;background:#eee8dc;border-bottom:1px solid var(--line)}
 .season__h .cardtitle__q{margin-left:0}

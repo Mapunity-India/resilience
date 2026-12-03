@@ -5917,5 +5917,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-row2-matched",
+  "date": "2026-12-03",
+  "change": "The season card grows to the height of the reservoir card beside it, both at 360.2 pixels, with its two monsoon rows and the dates spread through the space. The reservoir caption also loses its closing clause: it now reads The basin figure is live storage, rather than saying again that each dam is shown by what it is doing, which the card itself shows",
+  "scope": "cities.html, data/city/bengaluru-south.json, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "The basin figure is live storage.",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
