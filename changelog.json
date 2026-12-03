@@ -4665,7 +4665,8 @@
     "cities.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "cities-season-band-flush"
  },
  {
   "id": "cities-season-rule-up-again",
@@ -4679,7 +4680,8 @@
     "cities.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "cities-season-band-flush"
  },
  {
   "id": "cities-chart-left-axis",
@@ -5885,7 +5887,8 @@
     "cities.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "cities-season-band-flush"
  },
  {
   "id": "cities-fc-head-centred",
