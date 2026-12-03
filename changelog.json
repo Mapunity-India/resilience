@@ -6411,6 +6411,21 @@
     "cities.html"
    ],
    "min": 1
+  },
+  "superseded_by": "cities-air-card-capped"
+ },
+ {
+  "id": "cities-air-card-capped",
+  "date": "2026-12-03",
+  "change": "The cap moves from the station list to the card. Capping the list left the caption sitting on the last row, because the list box was measured a few pixels short of its own padding and clipped the row underneath the caption. The card is now capped to the room the column leaves and the list fills whatever the card has, so the caption keeps its own space. Measured: five rows in a 222-pixel list with nothing cut, the caption starting six pixels below the last row, and with four extra rows added the row stays at 886 and only the list scrolls",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "--airmax",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
   }
  }
 ]

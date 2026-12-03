@@ -67,7 +67,7 @@ td.h{font-weight:600;white-space:nowrap}
 .top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:stretch}
 .mapcol{display:flex;flex-direction:column;gap:16px;min-width:0}
 .air{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;
- display:flex;flex-direction:column;flex:1}
+ display:flex;flex-direction:column;flex:1;max-height:var(--airmax,none)}
 .air__head{display:flex;align-items:center;justify-content:space-between;gap:14px;
  background:#eee8dc;border-bottom:1px solid var(--line);padding:10px 16px}
 .air__head .cardtitle{grid-column:1;grid-row:1}
@@ -79,7 +79,7 @@ td.h{font-weight:600;white-space:nowrap}
 .air__when{font-family:var(--mono);font-size:10.5px;letter-spacing:.5px;color:var(--muted)}
 .air__body{padding:2px 16px 6px;display:flex;flex-direction:column;justify-content:flex-start;
  flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin;
- max-height:var(--airbody,174px);scrollbar-color:#cfc5b4 transparent}
+ scrollbar-color:#cfc5b4 transparent}
 .air__body::-webkit-scrollbar{width:7px}
 .air__body::-webkit-scrollbar-thumb{background:#cfc5b4;border-radius:4px}
 .air__body::-webkit-scrollbar-track{background:transparent}
@@ -754,15 +754,12 @@ markScroll();
     var air = document.querySelector('.air');
     if (!row || !chart || !fc || !air) return;
     if (getComputedStyle(row).gridTemplateColumns.split(' ').length < 2){
-      air.style.removeProperty('--airbody');
+      air.style.removeProperty('--airmax');
       return;
     }
-    var head = air.querySelector('.air__head');
-    var src = air.querySelector('.air__src');
     var gap = parseFloat(getComputedStyle(row).rowGap) || 16;
-    var room = chart.offsetHeight - fc.offsetHeight - gap
-             - (head ? head.offsetHeight : 0) - (src ? src.offsetHeight : 0) - 10;
-    air.style.setProperty('--airbody', Math.max(120, Math.round(room)) + 'px');
+    var room = chart.offsetHeight - fc.offsetHeight - gap;
+    air.style.setProperty('--airmax', Math.max(160, Math.round(room)) + 'px');
   }
   window.addEventListener('load', fit);
   window.addEventListener('resize', fit);
