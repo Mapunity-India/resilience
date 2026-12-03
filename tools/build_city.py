@@ -281,7 +281,7 @@ td.h{font-weight:600;white-space:nowrap}
  margin:auto 0 0;padding:8px 0 4px;border-top:1px solid #ece5d8;line-height:1.5}
 .res__f{font-family:var(--mono);font-size:10px;color:var(--muted);opacity:.96;white-space:nowrap}
 @media (max-width:900px){.firstrow{grid-template-columns:1fr}}
-.climate svg{width:100%;height:auto;display:block;margin-top:15px}
+.climate svg{width:100%;height:auto;display:block;margin-top:30px}
 .climate__head{display:flex;align-items:baseline;
  margin:-14px -18px 8px;padding:8px 18px;
  background:#eee8dc;border-bottom:1px solid var(--line)}

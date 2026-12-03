@@ -5829,5 +5829,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-chart-air-30",
+  "date": "2026-12-03",
+  "change": "Another fifteen pixels of white above the plot, thirty in all, and the air quality card takes the height again so the two columns stay level at 484",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "margin-top:30px}",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
