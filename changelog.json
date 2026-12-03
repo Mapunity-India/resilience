@@ -5248,7 +5248,8 @@
     "cities.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "cities-triggers-20261203-0735"
  },
  {
   "id": "cities-rainfall-tab-renamed",
