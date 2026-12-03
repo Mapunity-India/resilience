@@ -237,7 +237,7 @@
       "hazard": "Air",
       "pill": "Air quality",
       "pillColour": "#7b5ea7",
-      "level": "",
+      "level": "Moderate",
       "level_note": "Threshold levels at AQI 101, 201, 301 and 401. Highest risk among multiple stations is shown.",
       "levels": [
         {
@@ -593,28 +593,28 @@
     "caption": "The corporation outline, and the 28 places that held water in February 2017 and no longer do."
   },
   "status": {
-    "as_of": "2 Dec 2026, 07:32 IST",
-    "source": "IMD Bengaluru district rainfall summary for 1 Dec 2026 (the 2 Dec issue was not out at the time of this check); KWRIS basin storage, 2 Dec 2026; Tamil Nadu reservoir portal per-dam figures, 2 Dec 2026; air quality from Mugilu, 2 Dec 2026, 05:45 IST; forecast from Open-Meteo, 2 Dec 2026",
+    "as_of": "3 Dec 2026, 07:35 IST",
+    "source": "IMD Bengaluru district rainfall summary for 2 Dec 2026; KWRIS basin storage, 3 Dec 2026; Tamil Nadu reservoir portal per-dam figures, 3 Dec 2026; air quality from Mugilu, 3 Dec 2026, 05:45 IST; forecast from Open-Meteo, 3 Dec 2026",
     "triggers": [
       {
         "id": "rainfall",
         "state": "off",
-        "evidence": "0.0 mm in the 24 hours to 1 Dec, against a normal of 0.6 mm. The season from 1 Oct to 1 Dec stands at 123.2 mm against 197.2, a departure of -38 per cent. No level reached. IMD had not posted the 2 Dec bulletin by this check."
+        "evidence": "0.0 mm in the 24 hours to 2 Dec, against a normal of 0.3 mm. The season from 1 Oct to 2 Dec stands at 123.2 mm against 197.5, a departure of -38 per cent. No level reached."
       },
       {
         "id": "heat-wave",
         "state": "off",
-        "evidence": "Out of season: the heat window closed on 31 May. The forecast maximum today is 28.4 C."
+        "evidence": "Out of season: the heat window closed on 31 May. The forecast maximum today is 28.3 C."
       },
       {
         "id": "water-security",
         "state": "on",
-        "evidence": "Cauvery live storage 27.34 of 104.55 TMC, 26.1 per cent on 2 Dec, below the 30 per cent threshold."
+        "evidence": "Cauvery live storage 26.83 of 104.55 TMC, 25.7 per cent on 3 Dec, below the 30 per cent threshold."
       },
       {
         "id": "air-quality",
-        "state": "off",
-        "evidence": "Worst of the five reporting stations inside the corporation: RVCE-Mailasandra, AQI 100, satisfactory, at 05:45 IST on 2 Dec. The moderate level starts at 101."
+        "state": "on",
+        "evidence": "Worst of the four reporting stations inside the corporation: RVCE-Mailasandra, AQI 104, moderate, at 05:45 IST on 3 Dec. The moderate level starts at 101."
       }
     ]
   },
@@ -1026,59 +1026,59 @@
       },
       {
         "name": "NE monsoon",
-        "period": "1 Oct to 1 Dec 2026",
+        "period": "1 Oct to 2 Dec 2026",
         "actual": 123.2,
-        "normal": 197.2,
-        "basis": "Bengaluru Urban district, IMD, to 1 Dec"
+        "normal": 197.5,
+        "basis": "Bengaluru Urban district, IMD, to 2 Dec"
       }
     ]
   },
   "reservoirs": {
     "basin": "Cauvery",
-    "as_of": "2 Dec 2026",
-    "live_tmc": 27.339,
+    "as_of": "3 Dec 2026",
+    "live_tmc": 26.828,
     "capacity_tmc": 104.551,
-    "percent": 26.1,
+    "percent": 25.7,
     "dams": [
       {
         "name": "KRS",
-        "inflow": 1291,
-        "outflow": 5384,
-        "level_ft": 93.0,
+        "inflow": 998,
+        "outflow": 5348,
+        "level_ft": 92.4,
         "full_ft": 124.8,
-        "as_of": "2 Dec 2026",
-        "storage_tmc": 17.8,
-        "storage_mcft": 17804
+        "as_of": "3 Dec 2026",
+        "storage_tmc": 17.4,
+        "storage_mcft": 17419
       },
       {
         "name": "Kabini",
-        "inflow": 220,
-        "outflow": 1275,
-        "level_ft": 50.21,
+        "inflow": 201,
+        "outflow": 1200,
+        "level_ft": 50.02,
         "full_ft": 65.0,
-        "as_of": "2 Dec 2026",
-        "storage_tmc": 11.3,
-        "storage_mcft": 11300
+        "as_of": "3 Dec 2026",
+        "storage_tmc": 11.2,
+        "storage_mcft": 11209
       },
       {
         "name": "Harangi",
-        "inflow": 93,
-        "outflow": 1200,
-        "level_ft": 109.64,
+        "inflow": 100,
+        "outflow": 1062,
+        "level_ft": 108.86,
         "full_ft": 129.0,
-        "as_of": "2 Dec 2026",
-        "storage_tmc": 4.1,
-        "storage_mcft": 4129
+        "as_of": "3 Dec 2026",
+        "storage_tmc": 4.0,
+        "storage_mcft": 4048
       },
       {
         "name": "Hemavathi",
-        "inflow": 91,
+        "inflow": 92,
         "outflow": 300,
-        "level_ft": 91.18,
+        "level_ft": 91.14,
         "full_ft": 117.0,
-        "as_of": "2 Dec 2026",
+        "as_of": "3 Dec 2026",
         "storage_tmc": 17.5,
-        "storage_mcft": 17531
+        "storage_mcft": 17509
       }
     ],
     "note": "The basin figure is live storage; each dam is shown by what it is doing.",
@@ -1087,30 +1087,30 @@
   },
   "forecast": {
     "source": "Open-Meteo model",
-    "as_of": "2 Dec 2026",
+    "as_of": "3 Dec 2026",
     "days": [
-      {
-        "d": "2 Dec",
-        "rain": 3.0,
-        "tmax": 28.4,
-        "tmin": 18.5
-      },
       {
         "d": "3 Dec",
         "rain": 0.0,
-        "tmax": 27.7,
-        "tmin": 18.0
+        "tmax": 28.3,
+        "tmin": 18.2
       },
       {
         "d": "4 Dec",
         "rain": 0.0,
-        "tmax": 28.4,
-        "tmin": 18.6
+        "tmax": 28.2,
+        "tmin": 17.9
+      },
+      {
+        "d": "5 Dec",
+        "rain": 0.0,
+        "tmax": 30.2,
+        "tmin": 17.8
       }
     ]
   },
   "air": {
-    "as_of": "2 Dec 2026, 05:45 IST",
+    "as_of": "3 Dec 2026, 05:45 IST",
     "source": "Mugilu (mugilu.live), mirroring CPCB and Airnet (CSTEP) via the OAQ broker",
     "point": "12.912, 77.62",
     "stations": [
@@ -1118,28 +1118,19 @@
         "name": "Silk Board",
         "net": "CPCB",
         "km": 0.7,
-        "aqi": 47,
+        "aqi": 44,
         "band": "good",
-        "pm25": 21.0,
-        "pm10": 47.0
+        "pm25": 13.0,
+        "pm10": 44.0
       },
       {
         "name": "BTM Layout",
         "net": "CPCB",
         "km": 2.7,
-        "aqi": 86,
+        "aqi": 64,
         "band": "satisfactory",
-        "pm25": 36.52,
-        "pm10": 86.26
-      },
-      {
-        "name": "Jayanagar 5th Block",
-        "net": "CPCB",
-        "km": 3.9,
-        "aqi": 53,
-        "band": "satisfactory",
-        "pm25": 32.0,
-        "pm10": 42.0
+        "pm25": 33.05,
+        "pm10": 42.71
       },
       {
         "name": "Bapuji Nagar",
@@ -1154,17 +1145,17 @@
         "name": "RVCE-Mailasandra",
         "net": "CPCB",
         "km": 12.8,
-        "aqi": 100,
-        "band": "satisfactory",
-        "pm25": 34.05,
-        "pm10": 60.98
+        "aqi": 104,
+        "band": "moderate",
+        "pm25": 33.86,
+        "pm10": 60.4
       }
     ],
     "worst": {
       "name": "RVCE-Mailasandra",
-      "aqi": 100,
-      "band": "satisfactory"
+      "aqi": 104,
+      "band": "moderate"
     },
-    "note": "Five stations inside the corporation reported at 05:45 IST. The Airnet sites read on 1 Dec (JP Nagar 2nd phase, AECS C Block Begur, JP Nagar 7th phase, Kaikondrahalli) were absent from the feed."
+    "note": "Four stations inside the corporation reported at 05:45 IST. Jayanagar 5th Block, in the 2 Dec feed, was absent this time; City Railway Station and Sanegurava Halli reported but sit outside the corporation bounds. The Airnet sites were absent again."
   }
 }

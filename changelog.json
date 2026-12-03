@@ -5651,5 +5651,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-triggers-20261203-0735",
+  "date": "2026-12-03",
+  "change": "Hourly trigger refresh for Bengaluru South, four readings renewed at 07:35 IST. Rain 0.0 mm in the 24 hours to 2 Dec against a normal of 0.3, the season from 1 Oct at 123.2 mm against 197.5, a departure of -38 per cent, so rain stays off. Cauvery live storage 26.83 of 104.55 TMC, 25.7 per cent, down from 26.1 the day before and still under the 30 per cent rule, so water security stays on. Air moves: RVCE-Mailasandra at AQI 104 crosses the 101 rung, the first time a station inside the corporation has done so in this record, so the air trigger comes on at its moderate level and its advisory now shows. Heat stays off out of season at a forecast 28.3 C. Forecast days move to 3, 4 and 5 December and the seasonal departure in the climate card moves to 2 December",
+  "scope": "data/city/bengaluru-south.json, cities.html, tools/run-log.jsonl, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "Cauvery live storage 26.83 of 104.55 TMC",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
