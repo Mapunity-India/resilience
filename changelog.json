@@ -6484,5 +6484,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-action-label-centre",
+  "date": "2026-12-03",
+  "change": "The Action needed label moves one pixel down. Its box was centred in the row but the letters were not: the mono face leaves more room under the baseline than above the cap, so the ink sat about two thirds of a pixel high. Measured after the nudge, the label's letters are centred in the row to within a third of a pixel, and their baseline still sits with the word beside them",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "flex:none;position:relative;top:1px",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
