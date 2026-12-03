@@ -303,7 +303,12 @@ td.h{font-weight:600;white-space:nowrap}
 .season__h .cardtitle__q{margin-left:0}
 .season__t{font-family:var(--mono);font-size:10.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);flex:1}
 .season__b{font-family:var(--mono);font-size:10px;color:var(--muted);opacity:.7}
-.srow{display:grid;grid-template-columns:130px 1fr;gap:3px 12px;align-items:end;padding:4px 0}
+.srow{display:grid;grid-template-columns:36px 1fr;gap:2px 12px;align-items:start;padding:4px 0}
+.srow__ic{display:block;width:36px;height:36px}
+.srow__icon{width:36px;height:36px;display:block}
+.srow__body{display:flex;flex-direction:column;gap:3px;min-width:0}
+.srow__lab{font-family:var(--mono);font-size:11px;letter-spacing:1.1px;text-transform:uppercase;
+ color:var(--muted);text-align:right}
 .srow__n{font-size:13.5px;color:var(--ink)}
 .srow__bar{position:relative;height:14px;background:#ece5d8;border-radius:3px;overflow:hidden;
  margin-bottom:5px}
@@ -585,12 +590,24 @@ function cityPage(c){
           var dep = (sn.actual - sn.normal) / sn.normal * 100;
           var w = Math.min(ratio, 1.25) / 1.25 * 100;
           var mark = 1 / 1.25 * 100;
-          return '<div class="srow"><span class="srow__n">' + esc(sn.name) + '</span>' +
-            '<span class="srow__bar"><span class="srow__fill" style="width:' + w.toFixed(1) + '%"></span>' +
-            '<span class="srow__mark" style="left:' + mark.toFixed(1) + '%"></span></span>' +
-            '<span></span>' +
-            '<span class="srow__v">' + sn.actual.toFixed(0) + ' of ' + sn.normal.toFixed(0) + ' mm &nbsp;' +
-            '<b>' + Math.abs(dep).toFixed(0) + '% ' + (dep < 0 ? 'deficit' : 'surplus') + '</b></span></div>';
+          var fromSW = /SW/i.test(sn.name);
+          var arrow = fromSW
+            ? '<path d="M7 27 L27 7" /><path d="M19 7 H27 V15" />'
+            : '<path d="M27 7 L7 27" /><path d="M15 27 H7 V19" />';
+          var icon = '<svg class="srow__icon" viewBox="0 0 34 34" aria-hidden="true">' +
+            '<g fill="none" stroke="#1f4e79" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+            arrow + '</g>' +
+            '<g fill="none" stroke="#8ab6d8" stroke-width="1.8" stroke-linecap="round">' +
+            (fromSW ? '<path d="M6 18 L13 25" /><path d="M14 10 L19 15" />'
+                    : '<path d="M28 16 L21 23" /><path d="M20 9 L15 14" />') + '</g></svg>';
+          return '<div class="srow"><span class="srow__ic">' + icon + '</span>' +
+            '<div class="srow__body">' +
+              '<span class="srow__lab">' + esc(sn.name) + '</span>' +
+              '<span class="srow__bar"><span class="srow__fill" style="width:' + w.toFixed(1) + '%"></span>' +
+              '<span class="srow__mark" style="left:' + mark.toFixed(1) + '%"></span></span>' +
+              '<span class="srow__v">' + sn.actual.toFixed(0) + ' of ' + sn.normal.toFixed(0) + ' mm &nbsp;' +
+              '<b>' + Math.abs(dep).toFixed(0) + '% ' + (dep < 0 ? 'deficit' : 'surplus') + '</b></span>' +
+            '</div></div>';
         }).join('') +
         '<div class="srow" style="grid-template-columns:1fr;margin-top:4px">' +
           '<span class="srow__v" style="display:flex;justify-content:space-between;gap:14px">' +

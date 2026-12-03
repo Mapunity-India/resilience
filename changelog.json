@@ -5933,5 +5933,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-monsoon-icons",
+  "date": "2026-12-03",
+  "change": "Each monsoon row carries a thumbnail of the wind's direction in place of its name: an arrow running up from the south-west for the SW monsoon, down towards the south-west for the NE, with two paler strokes behind it. The name moves above the bar, right-aligned, in the same small capitals as the dates below",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "srow__icon",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
