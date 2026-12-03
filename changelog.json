@@ -6498,5 +6498,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-action-gap-halved",
+  "date": "2026-12-03",
+  "change": "The gap between the colon and the first trigger dot is halved, from 22 pixels to 11, so the label and what it introduces read as one phrase. The gap between the triggers themselves is unchanged at 22",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "margin-right:-11px",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
