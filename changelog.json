@@ -5963,5 +5963,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-monsoon-labels-15",
+  "date": "2026-12-03",
+  "change": "SW MONSOON and NE MONSOON go up two more steps to fifteen pixels, the size of the figures beneath them, so the name and its number now carry the same weight in the row",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "font-size:15px;letter-spacing:1.1px;text-transform:uppercase",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
