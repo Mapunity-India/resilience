@@ -289,6 +289,7 @@ td.h{font-weight:600;white-space:nowrap}
  margin:-14px -18px 8px;padding:9.5px 18px;
  background:#eee8dc;border-bottom:1px solid var(--line)}
 .climate__legend{display:flex;flex-direction:column;align-items:flex-end;gap:2px;margin:10px 0 2px}
+.climate__legend .climate__key:last-child{margin-top:1px}
 .climate__right{display:contents}
 .climate__t{font-family:var(--mono);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;
  color:var(--accent);font-weight:700}

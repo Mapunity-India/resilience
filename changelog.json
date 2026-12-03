@@ -6166,5 +6166,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-legend-third-gap",
+  "date": "2026-12-03",
+  "change": "One more pixel between the second and third lines of the legend, so the source line stands a little further off the two keys above it",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": ".climate__legend .climate__key:last-child{margin-top:1px}",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
