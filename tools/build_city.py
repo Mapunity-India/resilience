@@ -284,7 +284,7 @@ td.h{font-weight:600;white-space:nowrap}
 .climate__head{display:flex;align-items:baseline;
  margin:-14px -18px 10px;padding:11px 18px;
  background:#eee8dc;border-bottom:1px solid var(--line)}
-.climate__legend{display:flex;flex-direction:column;align-items:flex-end;gap:2px;margin:2px 0 8px}
+.climate__legend{display:flex;flex-direction:column;align-items:flex-end;gap:1px;margin:0 0 4px}
 .climate__right{display:contents}
 .climate__t{font-family:var(--mono);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;
  color:var(--accent);font-weight:700}
@@ -536,7 +536,7 @@ function cityPage(c){
 
   var climate = '';
   if (c.climate && c.climate.rain && c.climate.rain.length === 12){
-    var cl = c.climate, W = 660, H = 341, top = 21, base = 289, bw = 26;
+    var cl = c.climate, W = 660, H = 348, top = 9, base = 296, bw = 26;
     var rainMax = Math.max.apply(null, cl.rain) * 1.15;
     var tHi = 40, tLo = 10;
     var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];

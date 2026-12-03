@@ -5786,5 +5786,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-chart-fills-card",
+  "date": "2026-12-03",
+  "change": "The chart in the first card takes up the room it was leaving empty. The plot now starts nine units below the top of the canvas rather than twenty-one, so the bars and the temperature band begin just under the legend instead of under a band of white, and the legend's own gaps are tightened by four pixels. The canvas grows to 348 units to use what the legend gave back. Measured: the drawing is 321 pixels of a 453-pixel card, with 15 below it",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "W = 660, H = 348",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
