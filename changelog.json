@@ -5698,7 +5698,8 @@
     "cities.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "cities-two-rows"
  },
  {
   "id": "cities-left-card-split",
