@@ -5695,5 +5695,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-left-card-split",
+  "date": "2026-12-03",
+  "change": "The left card in the first row becomes two: the year's chart in the upper card and the season against normal in a card of its own below it. The pair keeps the height the single card had, 822 pixels, with the chart canvas trimmed from 600 units to 568 to pay for the second card's border and the gap between them. Measured: the left column and the right column both end at 822",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "seasoncard",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
