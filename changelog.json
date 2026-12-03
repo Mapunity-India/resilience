@@ -6048,6 +6048,21 @@
     "cities.html"
    ],
    "min": 1
+  },
+  "superseded_by": "cities-rules-band-deeper"
+ },
+ {
+  "id": "cities-rules-band-deeper",
+  "date": "2026-12-03",
+  "change": "The trigger band goes a step deeper again, from #f4e6d9 to #eed7c3, with its edge from #e6d3c2 to #dcbfa6, so it separates from the cream page and the white cards without needing the eye to look twice",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "background:#eed7c3",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
   }
  }
 ]

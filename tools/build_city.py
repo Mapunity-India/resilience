@@ -166,7 +166,7 @@ td.h{font-weight:600;white-space:nowrap}
 .ttabs--trig .ttab.on{background:var(--pc,var(--accent));border-color:var(--pc,var(--accent));
  color:#fff;opacity:1;font-weight:700;padding-bottom:5px}
 .pane{display:none;flex:1;min-height:0;overflow-y:auto;padding-right:6px}
-.rulesband{background:#f4e6d9;border:1px solid #e6d3c2;border-radius:14px;padding:4px 20px 6px;margin:0 0 18px}
+.rulesband{background:#eed7c3;border:1px solid #dcbfa6;border-radius:14px;padding:4px 20px 6px;margin:0 0 18px}
 .rulesband h2{margin:18px 0 12px}
 .rulesband .tabgroup{margin-bottom:14px}
 .tabgroup{margin-bottom:18px}
