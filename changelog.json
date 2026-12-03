@@ -6383,5 +6383,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-statusbar-time-centre",
+  "date": "2026-12-03",
+  "change": "The timestamp in the trigger row moves one pixel down. Its box was centred but the letters were not: the mono face leaves more room under the baseline than above it, so the line sat high. Measured after the nudge, the ink sits 20 pixels from the top of the row and 20 from the bottom",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "justify-self:end;position:relative;top:1px",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]

@@ -215,7 +215,7 @@ td.h{font-weight:600;white-space:nowrap}
 .statusbar__group{display:flex;align-items:center;justify-content:flex-start;gap:22px;min-width:0;
  padding-right:16px}
 .statusbar__when{font-family:var(--mono);font-size:11px;letter-spacing:.7px;color:var(--muted);
- opacity:.96;justify-self:end}
+ opacity:.96;justify-self:end;position:relative;top:1px}
 .statusbar__t{font-family:var(--mono);font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;
  color:var(--accent);font-weight:700;flex:none}
 .fc{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;letter-spacing:.5px;
