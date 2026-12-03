@@ -6152,5 +6152,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-legend-line-spacing",
+  "date": "2026-12-03",
+  "change": "Two pixels between the three legend lines, and the graph sits four pixels lower to make room, since the legend sits above it. The card grows by the same four and the air quality card takes the height, so the row stays level",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "align-items:flex-end;gap:2px;margin:10px 0 2px",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
