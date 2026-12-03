@@ -312,7 +312,7 @@ td.h{font-weight:600;white-space:nowrap}
  color:var(--ink);text-align:right}
 .srow__n{font-size:13.5px;color:var(--ink)}
 .srow__bar{position:relative;height:14px;background:#ece5d8;border-radius:3px;overflow:hidden;
- margin-bottom:5px}
+ margin-left:20%;margin-bottom:5px}
 .srow__fill{position:absolute;left:0;top:0;bottom:0;background:#8ab6d8;border-radius:3px}
 .srow__mark{position:absolute;top:-2px;bottom:-2px;width:2px;background:#8a3f14}
 .srow__v{font-family:var(--mono);font-size:12px;text-align:right;color:var(--muted)}
