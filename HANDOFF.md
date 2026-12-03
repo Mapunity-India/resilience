@@ -100,9 +100,11 @@ they arrive over weeks, and `postevent.py` is where they go when they do.
 it directly, with more than one it renders a chooser. Bengaluru South is the only
 city so far.
 
-The page reads in this order: the trigger row (what is on today, and when it was
-checked), three cards (the climate year, the three-day forecast, the reservoirs),
-then Triggers and responses, then the map and events, then the climate action plan.
+The page reads in this order: the trigger row (what needs action today, and when
+it was checked), five cards in two rows (historical data beside the forecast and
+air quality, then the season beside the reservoirs), then Triggers and responses,
+then the climate action plan. The map and events row came off the page on 3 Dec;
+its outline and event list are still in the city file, so it can go back.
 
 ### Where each reading comes from
 
@@ -113,7 +115,11 @@ then Triggers and responses, then the map and events, then the climate action pl
                 KWRIS per-dam endpoint returns 500 and its documented paths 404
     forecast    Open-Meteo, daily precipitation_sum and temperature_2m_max/min
     air         Mugilu, mugilu.live, which mirrors CPCB and Airnet (CSTEP) via the
-                OAQ broker; near?lat=&lon=&n= gives the nearest stations with AQI
+                OAQ broker; near?lat=&lon=&n= gives the nearest stations with AQI.
+                Ask from 12.8889,77.5949, the centroid of data/bscc-boundary.geojson,
+                with n=40, then keep only what tools/inside_boundary.py calls inside
+                the corporation. A radius was used once and was wrong: it dropped
+                Kaikondrahalli and Jayanagar and kept stations from the north.
 
 Mugilu also returns heat, rain, the official NDMA/IMD warning and the ERA5 heat
 anomaly in one call, so three of the four triggers can be refreshed together. The
@@ -147,9 +153,10 @@ splits, so use `near?lat=&lon=` for now.
 ### What is still open
 
 - Nothing on the site links to `cities.html`; it is reachable by URL only.
-- The air reading is a snapshot, taken by hand on 1 Dec 2026.
-- No scheduled refresh runs yet. The plan is a GitHub Action hourly for air and
-  forecast, with the two PDF and portal sources on a daily pass.
+- The scheduled check runs at 07:30, 13:30 and 18:30 IST, three times a day
+  because air quality has to be read when people are outdoors. Air is refreshed on
+  every run; rain, reservoirs and forecast on the first run of the day, since their
+  sources move once a day. The job is cron 01M8S6XV2XK8S9XMEYW2VRP6HY.
 
 ## Open questions
 
