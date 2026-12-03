@@ -284,9 +284,7 @@ td.h{font-weight:600;white-space:nowrap}
 .climate__head{display:flex;align-items:baseline;
  margin:-14px -18px 10px;padding:11px 18px;
  background:#eee8dc;border-bottom:1px solid var(--line)}
-.climate__legend{display:flex;align-items:baseline;justify-content:space-between;gap:16px;
- flex-wrap:wrap;margin:2px 0 8px}
-.climate__keys{display:flex;align-items:baseline;gap:16px}
+.climate__legend{display:flex;flex-direction:column;align-items:flex-end;gap:2px;margin:2px 0 8px}
 .climate__right{display:contents}
 .climate__t{font-family:var(--mono);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;
  color:var(--accent);font-weight:700}
@@ -538,7 +536,7 @@ function cityPage(c){
 
   var climate = '';
   if (c.climate && c.climate.rain && c.climate.rain.length === 12){
-    var cl = c.climate, W = 660, H = 381, top = 23, base = 323, bw = 26;
+    var cl = c.climate, W = 660, H = 341, top = 21, base = 289, bw = 26;
     var rainMax = Math.max.apply(null, cl.rain) * 1.15;
     var tHi = 40, tLo = 10;
     var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -601,10 +599,8 @@ function cityPage(c){
         '<span class="cardtitle" style="grid-column:1;grid-row:1">The year, month by month</span>' +
       '</div>' +
       '<div class="climate__legend">' +
-        '<span class="climate__keys">' +
-          '<span class="climate__key"><i style="background:#8ab6d8"></i>Rain, mm</span>' +
-          '<span class="climate__key"><i style="background:#c25a12;opacity:.35"></i>Temperature, ' + '&#176;C' + '</span>' +
-        '</span>' +
+        '<span class="climate__key"><i style="background:#8ab6d8"></i>Rain, mm</span>' +
+        '<span class="climate__key"><i style="background:#c25a12;opacity:.35"></i>Temperature, ' + '&#176;C' + '</span>' +
         '<span class="climate__key">' + esc(c.climate.source) + '</span>' +
       '</div>' +
       '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Monthly rainfall and temperature normals">' +

@@ -5756,5 +5756,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-legend-three-lines",
+  "date": "2026-12-03",
+  "change": "The legend above the graph is set as three right-aligned lines again: Rain, mm, then Temperature, C, then the IMD source. The chart is trimmed to 341 units so the card stays level with the two beside it, 453.1 against 453.3",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "flex-direction:column;align-items:flex-end;gap:2px",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
