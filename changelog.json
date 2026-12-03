@@ -6194,5 +6194,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-air-point-iimb",
+  "date": "2026-12-03",
+  "change": "The air reading is taken from IIM Bangalore, 12.8976 and 77.6002, as the centre of the corporation, rather than from a point near Silk Board that sat on its eastern edge. Everything downstream changes. The stations within five kilometres are BTM Layout 63, JP Nagar 2nd phase not reporting, JP Nagar 7th phase 18, Silk Board 69 and AECS C Block Begur 23, and the worst is Silk Board at 69, so the air quality trigger is off rather than on. RVCE-Mailasandra, which set the earlier reading at 104, is more than ten kilometres from the centre. The Airnet sensors were reporting at this hour, contrary to the note in the previous reading",
+  "scope": "cities.html, data/city/bengaluru-south.json, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "IIM Bangalore",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]

@@ -615,8 +615,8 @@
       },
       {
         "id": "air-quality",
-        "state": "on",
-        "evidence": "Worst of the four reporting stations inside the corporation: RVCE-Mailasandra, AQI 104, moderate, at 05:45 IST on 3 Dec. The moderate level starts at 101."
+        "state": "off",
+        "evidence": "Worst of the five stations within five kilometres of the centre: Silk Board, AQI 69, satisfactory, at 08:45."
       }
     ]
   },
@@ -1112,52 +1112,63 @@
     ]
   },
   "air": {
-    "as_of": "3 Dec 2026, 05:45 IST",
+    "as_of": "3 Dec 2026, 08:45 IST",
     "source": "Mugilu (mugilu.live), mirroring CPCB and Airnet (CSTEP) via the OAQ broker",
-    "point": "12.912, 77.62",
+    "point": "12.8976, 77.6002",
+    "point_label": "IIM Bangalore, taken as the centre of the corporation",
+    "radius_km": 5,
     "stations": [
-      {
-        "name": "Silk Board",
-        "net": "CPCB",
-        "km": 0.7,
-        "aqi": 44,
-        "band": "good",
-        "pm25": 13.0,
-        "pm10": 44.0
-      },
       {
         "name": "BTM Layout",
         "net": "CPCB",
-        "km": 2.7,
-        "aqi": 64,
+        "km": 1.9,
+        "aqi": 63,
         "band": "satisfactory",
-        "pm25": 33.05,
-        "pm10": 42.71
+        "pm25": 34.46,
+        "pm10": 63.23
       },
       {
-        "name": "Bapuji Nagar",
-        "net": "CPCB",
-        "km": 9.8,
-        "aqi": 32,
-        "band": "good",
+        "name": "JP Nagar 2nd phase",
+        "net": "Airnet",
+        "km": 2.2,
+        "aqi": null,
+        "band": "not reporting",
         "pm25": null,
         "pm10": null
       },
       {
-        "name": "RVCE-Mailasandra",
+        "name": "JP Nagar 7th phase",
+        "net": "Airnet",
+        "km": 2.9,
+        "aqi": 18,
+        "band": "good",
+        "pm25": 10.89,
+        "pm10": null
+      },
+      {
+        "name": "Silk Board",
         "net": "CPCB",
-        "km": 12.8,
-        "aqi": 104,
-        "band": "moderate",
-        "pm25": 33.86,
-        "pm10": 60.4
+        "km": 3.3,
+        "aqi": 69,
+        "band": "satisfactory",
+        "pm25": 19.0,
+        "pm10": 69.0
+      },
+      {
+        "name": "AECS C Block, Begur",
+        "net": "Airnet",
+        "km": 4.6,
+        "aqi": 23,
+        "band": "good",
+        "pm25": 14.04,
+        "pm10": 15.8
       }
     ],
     "worst": {
-      "name": "RVCE-Mailasandra",
-      "aqi": 104,
-      "band": "moderate"
+      "name": "Silk Board",
+      "aqi": 69,
+      "band": "satisfactory"
     },
-    "note": "Four stations inside the corporation reported at 05:45 IST. Jayanagar 5th Block, in the 2 Dec feed, was absent this time; City Railway Station and Sanegurava Halli reported but sit outside the corporation bounds. The Airnet sites were absent again."
+    "note": "Stations within five kilometres of the centre, IIM Bangalore at 12.8976, 77.6002. The Airnet sensors were reporting again at this hour. RVCE-Mailasandra, which set the earlier reading, is more than ten kilometres from the centre and falls outside this radius."
   }
 }
