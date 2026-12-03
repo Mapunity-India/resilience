@@ -6526,5 +6526,19 @@
       ],
       "min": 1
     }
+  },
+  {
+    "id": "cities-air-20261203-1839",
+    "date": "2026-12-03",
+    "change": "Evening air re-read for Bengaluru South, the run that reads air at the hour people are outdoors. The Mugilu feed from the boundary centroid, filtered to the seven stations inside the corporation, gave six readings from AQI 6 at Kaikondrahalli to 104 at BTM Layout, so the card range widens to 6 to 104 and the air trigger comes on at the Moderate level. Jayanagar 5th Block did not appear in the feed at all and JP Nagar 2nd phase carried no reading, so both are named as silent rather than given an old figure",
+    "scope": "data/city/bengaluru-south.json, cities.html, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": "Worst of the six stations reporting inside the corporation",
+      "paths": [
+        "cities.html"
+      ],
+      "min": 1
+    }
   }
 ]
