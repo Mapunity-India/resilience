@@ -486,7 +486,8 @@ function cityPage(c){
       '<span class="air__big" style="color:' + (bandColour[c.air.average_band] || '#8a8378') + '">' +
         (c.air.average != null ? c.air.average.toFixed(0) : '') + '</span>' +
       '<span class="air__sub">average of ' + c.air.stations.filter(function(x){ return x.aqi != null; }).length +
-        ' stations &middot; worst ' + esc(worst.name || '') + ' at ' + (worst.aqi != null ? worst.aqi : '') + '</span></div>' +
+        ' of ' + c.air.stations.length + ' stations &middot; worst ' +
+        esc(worst.name || '') + ' ' + (worst.aqi != null ? worst.aqi : '') + '</span></div>' +
       '<div class="air__body">' + airRows + '</div>' +
       '<p class="air__src">' + esc(c.air.source || '') + '</p></div>';
   }

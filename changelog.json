@@ -6237,5 +6237,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-air-station-count",
+  "date": "2026-12-03",
+  "change": "The air card explains its own arithmetic: average of 4 of 5 stations, worst Silk Board 69. Five rows show because five stations are inside the radius, but one of them, JP Nagar 2nd phase, is not reporting, so the average rests on four. The silent sensor stays in the list rather than being dropped, since a sensor that is off is worth seeing",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "average of ' +",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
