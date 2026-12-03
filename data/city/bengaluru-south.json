@@ -616,7 +616,7 @@
       {
         "id": "air-quality",
         "state": "off",
-        "evidence": "Worst of the five stations within five kilometres of the centre: Silk Board, AQI 69, satisfactory, at 08:45."
+        "evidence": "Worst of the five stations reporting inside the corporation: Silk Board, AQI 69, satisfactory, at 08:45."
       }
     ]
   },
@@ -1113,24 +1113,34 @@
   },
   "air": {
     "as_of": "3 Dec 2026, 08:45 IST",
-    "source": "CPCB and Airnet (CSTEP), through the OAQ broker",
-    "point": "12.8976, 77.6002",
-    "point_label": "IIM Bangalore, taken as the centre of the corporation",
-    "radius_km": 5,
+    "source": "Mugilu (mugilu.live), mirroring CPCB and Airnet (CSTEP) via the OAQ broker",
+    "roster": "the seven stations inside the corporation boundary, from data/bscc-boundary.geojson",
     "stations": [
       {
         "name": "BTM Layout",
         "net": "CPCB",
-        "km": 1.9,
+        "lat": 12.9135,
+        "lon": 77.5951,
         "aqi": 63,
         "band": "satisfactory",
         "pm25": 34.46,
         "pm10": 63.23
       },
       {
+        "name": "Jayanagar 5th Block",
+        "net": "CPCB",
+        "lat": 12.921,
+        "lon": 77.5849,
+        "aqi": null,
+        "band": "not reporting",
+        "pm25": null,
+        "pm10": null
+      },
+      {
         "name": "JP Nagar 2nd phase",
         "net": "Airnet",
-        "km": 2.2,
+        "lat": 12.9123,
+        "lon": 77.587,
         "aqi": null,
         "band": "not reporting",
         "pm25": null,
@@ -1139,7 +1149,8 @@
       {
         "name": "JP Nagar 7th phase",
         "net": "Airnet",
-        "km": 2.9,
+        "lat": 12.8899,
+        "lon": 77.5745,
         "aqi": 18,
         "band": "good",
         "pm25": 10.89,
@@ -1148,7 +1159,8 @@
       {
         "name": "Silk Board",
         "net": "CPCB",
-        "km": 3.3,
+        "lat": 12.9173,
+        "lon": 77.6228,
         "aqi": 69,
         "band": "satisfactory",
         "pm25": 19.0,
@@ -1157,11 +1169,22 @@
       {
         "name": "AECS C Block, Begur",
         "net": "Airnet",
-        "km": 4.6,
+        "lat": 12.8731,
+        "lon": 77.6341,
         "aqi": 23,
         "band": "good",
         "pm25": 14.04,
         "pm10": 15.8
+      },
+      {
+        "name": "Kaikondrahalli",
+        "net": "Airnet",
+        "lat": 12.911,
+        "lon": 77.6836,
+        "aqi": 13,
+        "band": "good",
+        "pm25": 7.6,
+        "pm10": 8.54
       }
     ],
     "worst": {
@@ -1169,8 +1192,8 @@
       "aqi": 69,
       "band": "satisfactory"
     },
-    "note": "Stations within five kilometres of the centre, IIM Bangalore at 12.8976, 77.6002. The Airnet sensors were reporting again at this hour. RVCE-Mailasandra, which set the earlier reading, is more than ten kilometres from the centre and falls outside this radius.",
-    "average": 43.2,
+    "note": "The seven stations whose coordinates fall inside the corporation boundary. Five reported at this hour; Jayanagar 5th Block and JP Nagar 2nd phase were silent.",
+    "average": 37.2,
     "average_band": "good"
   }
 }

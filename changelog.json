@@ -6207,7 +6207,8 @@
     "cities.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "cities-air-roster-boundary"
  },
  {
   "id": "cities-air-average-headline",
@@ -6236,7 +6237,8 @@
     "cities.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "cities-air-roster-boundary"
  },
  {
   "id": "cities-air-station-count",
@@ -6246,6 +6248,21 @@
   "check": {
    "type": "contains",
    "pattern": "average of ' +",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  },
+  "superseded_by": "cities-air-roster-boundary"
+ },
+ {
+  "id": "cities-air-roster-boundary",
+  "date": "2026-12-03",
+  "change": "The air roster is the seven stations inside the corporation boundary, not the five a five-kilometre radius happened to catch. The boundary is data/bscc-boundary.geojson and tools/inside_boundary.py tests each station against it, which is what the district suite did when it first counted seven. The radius had dropped Kaikondrahalli and Jayanagar 5th Block, both inside the city, and its centre, a point near Silk Board, was never the city's centre: the boundary's own centroid is 12.8889, 77.5949, about a kilometre from IIM Bangalore. Five of the seven reported at 08:45, so the average is 37 over five, the worst is Silk Board at 69, and the trigger stays off",
+  "scope": "cities.html, data/city/bengaluru-south.json, data/bscc-boundary.geojson, tools/inside_boundary.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "Kaikondrahalli",
    "paths": [
     "cities.html"
    ],
