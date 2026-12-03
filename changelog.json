@@ -6456,5 +6456,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-row2-heads-matched",
+  "date": "2026-12-03",
+  "change": "The two heads in the second row now agree in every measure. Their titles were both 25 pixels and both 17 pixels of capital, but the season title sat three pixels lower in its band, which read as smaller; it is lifted to the same line. The second lines were genuinely different, Bengaluru Urban district in 11.5 mono against of 104.6 TMC that can be drawn in 14 DM Sans, and now both are the 11.5 mono the other card heads use. The season band is trimmed to the reservoir band's height so the two rows of text end together: both 67 pixels, both titles starting at the same pixel",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "padding:11.7px 18px 10.3px",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
