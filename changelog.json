@@ -6426,6 +6426,21 @@
     "cities.html"
    ],
    "min": 1
+  },
+  "superseded_by": "cities-air-measure-collapsed"
+ },
+ {
+  "id": "cities-air-measure-collapsed",
+  "date": "2026-12-03",
+  "change": "The reason the card still grew: the room was measured from the chart's height while the air card was inside the row, so the chart was already stretched by the air card's own rows and the measurement returned the inflated height, which was then locked in as the cap. The chart is now measured with the air card collapsed to nothing, so its natural height is read, and the cap is set from that. Rows are tightened to 5.5 pixels of padding so whole rows land in the space rather than a partial one. Measured with five stations: the list is 215 pixels of box for 215 of content, nothing clipped and nothing to scroll; with eleven stations the card stays at 314 and the list scrolls, 363 of content in the same 215",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "'0px'",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
   }
  }
 ]

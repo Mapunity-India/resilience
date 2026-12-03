@@ -77,14 +77,14 @@ td.h{font-weight:600;white-space:nowrap}
 .air__dash{color:var(--muted);font-size:30px}
 .air__t{font-family:var(--mono);font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--accent);font-weight:700}
 .air__when{font-family:var(--mono);font-size:10.5px;letter-spacing:.5px;color:var(--muted)}
-.air__body{padding:2px 16px 6px;display:flex;flex-direction:column;justify-content:flex-start;
+.air__body{padding:2px 16px 2px;display:flex;flex-direction:column;justify-content:flex-start;
  flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin;
  scrollbar-color:#cfc5b4 transparent}
 .air__body::-webkit-scrollbar{width:7px}
 .air__body::-webkit-scrollbar-thumb{background:#cfc5b4;border-radius:4px}
 .air__body::-webkit-scrollbar-track{background:transparent}
 .air__row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
- padding:7px 0;border-top:1px solid #ece5d8}
+ padding:5.5px 0;border-top:1px solid #ece5d8}
 .air__n{font-size:14.5px;color:var(--ink)}
 .air__net{font-family:var(--mono);font-size:9.5px;letter-spacing:.8px;text-transform:uppercase;
  color:var(--muted);margin-left:7px}
@@ -758,7 +758,13 @@ markScroll();
       return;
     }
     var gap = parseFloat(getComputedStyle(row).rowGap) || 16;
-    var room = chart.offsetHeight - fc.offsetHeight - gap;
+    // Measure the chart with the air card out of the way. Left in, the card
+    // stretches the chart to its own height and the room is read from a card
+    // already made too tall by the very rows we are trying to fit.
+    air.style.setProperty('--airmax', '0px');
+    var chartH = chart.offsetHeight;
+    air.style.removeProperty('--airmax');
+    var room = chartH - fc.offsetHeight - gap;
     air.style.setProperty('--airmax', Math.max(160, Math.round(room)) + 'px');
   }
   window.addEventListener('load', fit);
