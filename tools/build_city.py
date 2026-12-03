@@ -689,9 +689,9 @@ function cityPage(c){
   var statusBar = '';
   if (c.status && c.status.triggers){
     var onList = c.status.triggers.filter(function(t){ return t.state === 'on'; });
-    var noneOn = '<span class="statusbar__t">No trigger in force</span>';
-    statusBar = '<div class="statusbar"><span class="statusbar__group">' +
-      (onList.length ? '' : noneOn) +
+    var lead = '<span class="statusbar__t">' +
+      (onList.length ? 'Action needed:' : 'No action needed:') + '</span>';
+    statusBar = '<div class="statusbar"><span class="statusbar__group">' + lead +
       onList.map(function(t){
         var h = (c.hazards || []).filter(function(x){ return x.id === t.id; })[0] || {};
         return '<span class="st st--on" title="' + esc(t.evidence || '') + '"' +

@@ -6470,5 +6470,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-action-needed",
+  "date": "2026-12-03",
+  "change": "The trigger row opens with Action needed: before the rules in force, so a reader knows what the names refer to without looking for a heading. When nothing is in force it reads No action needed:",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "Action needed:",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
