@@ -5872,5 +5872,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-heads-centred",
+  "date": "2026-12-03",
+  "change": "Three head fixes. The Open-Meteo qualifier sits centred in its band rather than on the title's baseline, which had set it low. The Mugilu line moves to the right-hand end of the air quality band and centres there, so it reads as the card's footnote rather than a suffix to its name. The season band carries Bengaluru Urban district on a second line, and the band is set to the height of the Cauvery Reservoirs band beside it: measured, 74.3 against 74.4",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "season__h{display:flex;flex-direction:column",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]

@@ -68,7 +68,7 @@ td.h{font-weight:600;white-space:nowrap}
 .mapcol{display:flex;flex-direction:column;gap:16px;min-width:0}
 .air{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;
  display:flex;flex-direction:column;flex:1}
-.air__head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+.air__head{display:flex;align-items:center;justify-content:space-between;gap:12px;
  background:#eee8dc;border-bottom:1px solid var(--line);padding:9px 16px}
 .air__t{font-family:var(--mono);font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--accent);font-weight:700}
 .air__when{font-family:var(--mono);font-size:10.5px;letter-spacing:.5px;color:var(--muted)}
@@ -297,8 +297,9 @@ td.h{font-weight:600;white-space:nowrap}
 .fcline b{color:var(--ink);font-weight:700;font-size:12px}
 .fcline__d{margin-left:auto;opacity:.75}
 .season{margin:0;padding-top:21px;border-top:1px solid #cfc6b6}
-.season__h{display:flex;align-items:baseline;gap:10px;margin:-2px -18px 10px;padding:11px 18px;
- background:#eee8dc;border-bottom:1px solid var(--line)}
+.season__h{display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+ margin:-2px -18px 10px;padding:14.7px 18px;background:#eee8dc;border-bottom:1px solid var(--line)}
+.season__h .cardtitle__q{margin-left:0}
 .season__t{font-family:var(--mono);font-size:10.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);flex:1}
 .season__b{font-family:var(--mono);font-size:10px;color:var(--muted);opacity:.7}
 .srow{display:grid;grid-template-columns:130px 1fr;gap:3px 12px;align-items:end;padding:4px 0}
@@ -467,8 +468,8 @@ function cityPage(c){
     }).join('');
     var worst = c.air.worst || {};
     airCard = '<div class="air"><div class="air__head">' +
-      '<span class="cardtitle">Air quality<span class="cardtitle__q">(Mugilu, ' + esc(c.air.as_of) + ')</span></span>' +
-      '</div>' +
+      '<span class="cardtitle">Air quality</span>' +
+      '<span class="cardtitle__q">(Mugilu, ' + esc(c.air.as_of) + ')</span></div>' +
       '<div class="air__top"><span class="air__worst">' + esc(worst.name || '') + '</span>' +
         '<span class="air__big" style="color:' + (bandColour[worst.band] || '#8a8378') + '">' +
         (worst.aqi != null ? worst.aqi : '') + '</span></div>' +
@@ -576,8 +577,8 @@ function cityPage(c){
     var seasonBlock = '';
     if (cl.seasons && cl.seasons.length){
       seasonBlock = '<div class="season"><div class="season__h">' +
-          '<span class="cardtitle">This season, against normal' +
-            '<span class="cardtitle__q">(' + esc(cl.seasons[0].basis.split(',')[0]) + ')</span></span></div>' +
+          '<span class="cardtitle">This season, against normal</span>' +
+          '<span class="cardtitle__q">' + esc(cl.seasons[0].basis.split(',')[0]) + '</span></div>' +
         cl.seasons.map(function(sn){
           var ratio = sn.actual / sn.normal;
           var dep = (sn.actual - sn.normal) / sn.normal * 100;
