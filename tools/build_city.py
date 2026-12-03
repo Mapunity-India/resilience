@@ -78,7 +78,7 @@ td.h{font-weight:600;white-space:nowrap}
 .air__t{font-family:var(--mono);font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--accent);font-weight:700}
 .air__when{font-family:var(--mono);font-size:10.5px;letter-spacing:.5px;color:var(--muted)}
 .air__body{padding:2px 16px 6px;display:flex;flex-direction:column;justify-content:flex-start;
- max-height:174px;flex:0 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin;
+ flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin;
  scrollbar-color:#cfc5b4 transparent}
 .air__body::-webkit-scrollbar{width:7px}
 .air__body::-webkit-scrollbar-thumb{background:#cfc5b4;border-radius:4px}
@@ -93,7 +93,7 @@ td.h{font-weight:600;white-space:nowrap}
  text-align:right;display:inline-block}
 .air__b{font-family:var(--mono);font-size:9.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--muted)}
 .air__src{font-family:var(--mono);font-size:10px;line-height:1.55;color:var(--muted);
- margin:auto 0;padding:10px 16px}
+ margin:0;padding:10px 16px 11px}
 .mapcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px 12px;
  display:flex;flex-direction:column;min-height:0}
 .stack{display:grid;gap:12px;align-self:start}

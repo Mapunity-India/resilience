@@ -6325,7 +6325,8 @@
     "cities.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "cities-air-scroll-dynamic"
  },
  {
   "id": "cities-air-numbers-right",
@@ -6363,6 +6364,20 @@
   "check": {
    "type": "contains",
    "pattern": "air__dash",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
+ },
+ {
+  "id": "cities-air-scroll-dynamic",
+  "date": "2026-12-03",
+  "change": "How many air rows show is no longer fixed at four: the list takes whatever height the card has and scrolls only when the rows exceed it. The card's height comes from the column beside it, so a wider page, where the chart is taller, shows more stations and a narrower one fewer. Measured here: five rows fit with no scrollbar at 900, 1040 and 1440 pixels wide, all five visible; squeeze the card to 230 pixels and the list scrolls, 222 of content in a 131-pixel box",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "absent",
+   "pattern": "max-height:174px",
    "paths": [
     "cities.html"
    ],
