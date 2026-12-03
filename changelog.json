@@ -6180,5 +6180,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-forecast-title",
+  "date": "2026-12-03",
+  "change": "The second card is titled Forecast rather than Next 3 days. The three columns beneath still carry the dates, and the Open-Meteo qualifier still sits at the right of the band",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": ">Forecast</p>",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]

@@ -655,7 +655,7 @@ function cityPage(c){
   if (c.forecast && c.forecast.days){
     var drop = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.4c0 0-4.6 5.4-4.6 8.3a4.6 4.6 0 0 0 9.2 0C12.6 6.8 8 1.4 8 1.4z" fill="#7fa8c9"/></svg>';
     var therm = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6a2.1 2.1 0 0 1 2.1 2.1v5.6a3.4 3.4 0 1 1-4.2 0V3.7A2.1 2.1 0 0 1 8 1.6z" fill="none" stroke="#c25a12" stroke-width="1.3"/><circle cx="8" cy="11.6" r="1.5" fill="#c25a12"/></svg>';
-    forecastCard = '<div class="fc-card"><div class="fc-card__head"><p class="cardtitle">Next 3 days</p>' +
+    forecastCard = '<div class="fc-card"><div class="fc-card__head"><p class="cardtitle">Forecast</p>' +
         '<span class="cardtitle__q">(' + esc(c.forecast.source) + ')</span></div>' +
       '<div class="fc-card__b"><div class="fc-grid">' +
         '<span></span>' + c.forecast.days.map(function(x){ return '<span class="fcd__n">' + esc(x.d) + '</span>'; }).join('') +
