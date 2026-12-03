@@ -5358,7 +5358,8 @@
     "cities.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "cities-row2-matched"
  },
  {
   "id": "cities-res-unit-below",
@@ -5488,7 +5489,8 @@
     "cities.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "cities-row2-matched"
  },
  {
   "id": "cities-advisory-tab",
