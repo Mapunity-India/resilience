@@ -296,9 +296,9 @@ td.h{font-weight:600;white-space:nowrap}
 .fcline__t{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;opacity:.75}
 .fcline b{color:var(--ink);font-weight:700;font-size:12px}
 .fcline__d{margin-left:auto;opacity:.75}
-.season{margin:0;padding-top:21px;border-top:1px solid #cfc6b6}
+.season{margin:0;padding-top:0;border-top:none}
 .season__h{display:flex;flex-direction:column;align-items:flex-start;gap:2px;
- margin:-2px -18px 10px;padding:14.7px 18px;background:#eee8dc;border-bottom:1px solid var(--line)}
+ margin:0 -18px 10px;padding:14.7px 18px;background:#eee8dc;border-bottom:1px solid var(--line)}
 .season__h .cardtitle__q{margin-left:0}
 .season__t{font-family:var(--mono);font-size:10.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);flex:1}
 .season__b{font-family:var(--mono);font-size:10px;color:var(--muted);opacity:.7}

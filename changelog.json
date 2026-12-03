@@ -5900,5 +5900,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-season-band-flush",
+  "date": "2026-12-03",
+  "change": "The season band sits flush against the top of its card. Twenty-one pixels of padding on the block below it, left from when this was a section inside the climate card rather than a card of its own, had been pushing the band down; with that gone and the band's own negative margin cleared, it starts one pixel in, the same as the Cauvery Reservoirs band beside it",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": ".season{margin:0;padding-top:0;border-top:none}",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
