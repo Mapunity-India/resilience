@@ -5725,7 +5725,8 @@
     "cities.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "cities-legend-above-chart"
  },
  {
   "id": "cities-card-titles-unified",
