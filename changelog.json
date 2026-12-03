@@ -5844,5 +5844,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-legend-graph-down-10",
+  "date": "2026-12-03",
+  "change": "The legend moves ten pixels down from the head band and the graph follows it ten lower, so the space between the title and the drawing opens further. The air quality card takes the height again and the two columns stay level at 494",
+  "scope": "cities.html, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "gap:0;margin:10px 0 2px",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
