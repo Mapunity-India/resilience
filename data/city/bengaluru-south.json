@@ -1113,7 +1113,7 @@
   },
   "air": {
     "as_of": "3 Dec 2026, 08:45 IST",
-    "source": "Mugilu (mugilu.live), mirroring CPCB and Airnet (CSTEP) via the OAQ broker",
+    "source": "CPCB and Airnet (CSTEP), through the OAQ broker",
     "point": "12.8976, 77.6002",
     "point_label": "IIM Bangalore, taken as the centre of the corporation",
     "radius_km": 5,

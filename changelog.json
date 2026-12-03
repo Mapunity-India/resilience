@@ -6222,5 +6222,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-air-average-in-head",
+  "date": "2026-12-03",
+  "change": "The air card puts its figure where the reservoir card puts its own: 43 in the head band, spanning the two lines, with Air quality and the Mugilu time on the first and average of 4 stations, worst Silk Board at 69 on the second. The footer no longer names Mugilu a second time; it credits the networks instead, CPCB and Airnet (CSTEP), through the OAQ broker",
+  "scope": "cities.html, data/city/bengaluru-south.json, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "through the OAQ broker",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
