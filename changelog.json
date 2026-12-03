@@ -5828,7 +5828,8 @@
     "cities.html"
    ],
    "min": 1
-  }
+  },
+  "superseded_by": "cities-chart-air-30"
  },
  {
   "id": "cities-chart-air-30",
