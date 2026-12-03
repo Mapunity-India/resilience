@@ -6282,5 +6282,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-air-range",
+  "date": "2026-12-03",
+  "change": "The air band carries the heading and the reading range, nothing else: Air quality and 13 to 69. No average, no count, no named station, no time. The range is the lowest and highest of the stations that reported, 13 at Kaikondrahalli and 69 at Silk Board, coloured by the band the highest falls in. The time of the readings moves down to the footer with the source",
+  "scope": "cities.html, data/city/bengaluru-south.json, tools/build_city.py, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "air__big",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]

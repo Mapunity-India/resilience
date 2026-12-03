@@ -1193,7 +1193,9 @@
       "band": "satisfactory"
     },
     "note": "The seven stations whose coordinates fall inside the corporation boundary. Five reported at this hour; Jayanagar 5th Block and JP Nagar 2nd phase were silent.",
-    "average": 37.2,
-    "average_band": "good"
+    "range": [
+      13,
+      69
+    ]
   }
 }
