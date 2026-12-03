@@ -5913,7 +5913,7 @@
   "scope": "cities.html, tools/build_city.py, changelog.json",
   "check": {
    "type": "contains",
-   "pattern": ".season{margin:0;padding-top:0;border-top:none}",
+   "pattern": "border-top:none;flex:1",
    "paths": [
     "cities.html"
    ],
