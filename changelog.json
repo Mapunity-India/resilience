@@ -6570,5 +6570,19 @@
       ],
       "min": 1
     }
+  },
+  {
+    "id": "cities-air-20261204-1831",
+    "date": "2026-12-04",
+    "change": "Evening air re-read for Bengaluru South, the run that reads air at the hour people are outdoors. The Mugilu feed from the boundary centroid, filtered to the seven stations inside the corporation, gave six readings from AQI 7 at AECS C Block, Begur to 89 at Silk Board, so the card range moves to 7 to 89 and the air trigger stays off below the 101 rung. Jayanagar 5th Block returned after a run away from the feed and JP Nagar 2nd phase was in the feed with no reading, so it is named as silent rather than given an old figure. Rain, reservoirs and forecast are not refreshed on this run and keep the morning readings",
+    "scope": "data/city/bengaluru-south.json, cities.html, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": "Mugilu, via the OAQ broker",
+      "paths": [
+        "cities.html"
+      ],
+      "min": 1
+    }
   }
 ]
