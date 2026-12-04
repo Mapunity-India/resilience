@@ -6556,5 +6556,19 @@
       ],
       "min": 1
     }
+  },
+  {
+    "id": "cities-air-20261204-1336",
+    "date": "2026-12-04",
+    "change": "Mid-day air re-read for Bengaluru South, the run that reads air at the hour people are outdoors. The Mugilu feed from the boundary centroid, filtered to the seven stations inside the corporation, gave six readings from AQI 11 at JP Nagar 7th phase to 79 at Silk Board, so the card range sits at 11 to 79 and the air trigger stays off below the 101 rung. Kaikondrahalli returned to the feed after two silent runs and JP Nagar 2nd phase was absent altogether, so it is named as silent rather than given an old figure. Rain, reservoirs and forecast are not refreshed on this run and keep the morning readings",
+    "scope": "data/city/bengaluru-south.json, cities.html, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": "Mugilu, via the OAQ broker",
+      "paths": [
+        "cities.html"
+      ],
+      "min": 1
+    }
   }
 ]
