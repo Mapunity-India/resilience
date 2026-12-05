@@ -6598,5 +6598,19 @@
       ],
       "min": 1
     }
+  },
+  {
+    "id": "cities-air-20261205-1335",
+    "date": "2026-12-05",
+    "change": "Mid-day air re-read for Bengaluru South, the run that reads air at the hour people are outdoors. The Mugilu feed from the boundary centroid, filtered to the seven stations inside the corporation, gave six readings from AQI 16 at Kaikondrahalli to 86 at BTM Layout, so the card range widens to 16 to 86 and the air trigger stays off below the 101 rung. BTM Layout, Silk Board and Jayanagar 5th Block are all satisfactory at 59 to 86, which is the first hour above the good band since the morning. Kaikondrahalli returned to the feed after two runs away from it, and JP Nagar 2nd phase was in the feed with no reading, so it is named as silent rather than given an old figure. The air note now carries the rule that a silent station is named, never given an old figure. Rain, reservoirs and forecast are not refreshed on this run and keep the morning readings",
+    "scope": "data/city/bengaluru-south.json, cities.html, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": "Silent stations are named, never given an old figure",
+      "paths": [
+        "cities.html"
+      ],
+      "min": 1
+    }
   }
 ]
