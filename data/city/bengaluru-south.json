@@ -240,7 +240,7 @@
       "pill": "Air quality",
       "pillColour": "#7b5ea7",
       "level": "",
-      "level_note": "Threshold levels at AQI 101, 201, 301 and 401. Highest risk among multiple stations is shown.",
+      "level_note": "Threshold levels at AQI 101, 201, 301 and 401. Highest risk among multiple stations is shown. The state is set on the 24-hour average; the latest hour is named in the evidence when it runs higher.",
       "levels": [
         {
           "name": "Moderate",
@@ -595,8 +595,8 @@
     "caption": "The corporation outline, and the 28 places that held water in February 2017 and no longer do."
   },
   "status": {
-    "as_of": "5 Dec 2026, 13:35 IST",
-    "source": "IMD Bengaluru district rainfall summary for 4 Dec 2026; KWRIS basin storage, 5 Dec 2026; Tamil Nadu reservoir portal per-dam figures, 5 Dec 2026; air quality from Mugilu, re-read 5 Dec 2026, 13:35 IST, on readings of 11:30 IST; forecast from Open-Meteo, 5 Dec 2026",
+    "as_of": "5 Dec 2026, 18:36 IST",
+    "source": "IMD Bengaluru district rainfall summary for 4 Dec 2026; KWRIS basin storage, 5 Dec 2026; Tamil Nadu reservoir portal per-dam figures, 5 Dec 2026; air quality from Mugilu, re-read 5 Dec 2026, 18:36 IST, on readings of 17:45 IST; forecast from Open-Meteo, 5 Dec 2026",
     "triggers": [
       {
         "id": "rainfall",
@@ -616,7 +616,7 @@
       {
         "id": "air-quality",
         "state": "off",
-        "evidence": "Worst of the six stations reporting inside the corporation: BTM Layout, AQI 86, satisfactory, at 11:30. Silk Board 76, Jayanagar 5th Block 59, AECS C Block Begur 22, JP Nagar 7th phase 21 and Kaikondrahalli 16. No level reached, below the 101 rung."
+        "evidence": "Worst of the six stations reporting inside the corporation: BTM Layout, AQI 81, satisfactory, at 17:45. Silk Board 78, Jayanagar 5th Block 65, Kaikondrahalli 36, AECS C Block Begur 32 and JP Nagar 7th phase 26. No level reached, below the 101 rung. The latest hour at Silk Board reads 108, above the rung, but the 24-hour average the trigger is set on does not."
       }
     ]
   },
@@ -1112,8 +1112,8 @@
     ]
   },
   "air": {
-    "as_of": "5 Dec 2026, 13:35 IST",
-    "source": "Mugilu, via the OAQ broker; station readings of 11:30 IST",
+    "as_of": "5 Dec 2026, 18:36 IST",
+    "source": "Mugilu, via the OAQ broker; station readings of 17:45 IST",
     "roster": "the seven stations inside the corporation boundary, from data/bscc-boundary.geojson, kept by tools/inside_boundary.py",
     "stations": [
       {
@@ -1121,71 +1121,71 @@
         "net": "CPCB",
         "lat": 12.9135218,
         "lon": 77.5950804,
-        "aqi": 86,
+        "aqi": 81,
         "band": "satisfactory",
-        "pm25": 39.37,
-        "pm10": 61.11
+        "pm25": 32.82,
+        "pm10": 63.69
       },
       {
         "name": "Silk Board",
         "net": "CPCB",
         "lat": 12.917348,
         "lon": 77.622813,
-        "aqi": 76,
+        "aqi": 78,
         "band": "satisfactory",
-        "pm25": 24,
-        "pm10": 89
+        "pm25": 31,
+        "pm10": 111
       },
       {
         "name": "Jayanagar 5th Block",
         "net": "CPCB",
         "lat": 12.920984,
         "lon": 77.584908,
-        "aqi": 59,
+        "aqi": 65,
         "band": "satisfactory",
-        "pm25": 35,
-        "pm10": 81
-      },
-      {
-        "name": "AECS C Block, Begur",
-        "net": "Airnet",
-        "lat": 12.873089,
-        "lon": 77.634085,
-        "aqi": 22,
-        "band": "good",
-        "pm25": 12.956,
-        "pm10": 16.076
-      },
-      {
-        "name": "JP Nagar 7th phase",
-        "net": "Airnet",
-        "lat": 12.889933,
-        "lon": 77.574451,
-        "aqi": 21,
-        "band": "good",
-        "pm25": 12.765,
-        "pm10": null
+        "pm25": 44,
+        "pm10": 90
       },
       {
         "name": "Kaikondrahalli",
         "net": "Airnet",
         "lat": 12.911006,
         "lon": 77.683618,
-        "aqi": 16,
+        "aqi": 36,
         "band": "good",
-        "pm25": 9.566,
-        "pm10": 12.279
+        "pm25": 21.303,
+        "pm10": 25.125
+      },
+      {
+        "name": "AECS C Block, Begur",
+        "net": "Airnet",
+        "lat": 12.873089,
+        "lon": 77.634085,
+        "aqi": 32,
+        "band": "good",
+        "pm25": 23.602,
+        "pm10": 27.978
+      },
+      {
+        "name": "JP Nagar 7th phase",
+        "net": "Airnet",
+        "lat": 12.889933,
+        "lon": 77.574451,
+        "aqi": 26,
+        "band": "good",
+        "pm25": 11.029,
+        "pm10": null
       }
     ],
     "worst": {
       "name": "BTM Layout",
-      "aqi": 86,
+      "aqi": 81,
       "band": "satisfactory"
     },
-    "note": "The seven stations whose coordinates fall inside the corporation boundary. At this hour six reported, from Kaikondrahalli at 16 to BTM Layout at 86. JP Nagar 2nd phase was in the feed with no reading, and Kaikondrahalli returned to the feed after two runs away from it. Silent stations are named, never given an old figure.",
+    "note": "The seven stations whose coordinates fall inside the corporation boundary. At this hour six reported, from JP Nagar 7th phase at 26 to BTM Layout at 81. JP Nagar 2nd phase was in the feed with no reading, so it is named as silent. The latest hour runs hotter than the 24-hour average at Silk Board, 108 against 78, and at Jayanagar 5th Block, 90 against 65, so the evening rise is showing in the hour before it reaches the average. Silent stations are named, never given an old figure.",
     "range": [
-      16,
-      86
+      26,
+      81
     ]
   }
 }

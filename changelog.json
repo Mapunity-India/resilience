@@ -6612,5 +6612,19 @@
       ],
       "min": 1
     }
+  },
+  {
+    "id": "cities-air-20261205-1836",
+    "date": "2026-12-05",
+    "change": "Evening air re-read for Bengaluru South, the run that reads air at the hour people are outdoors. The Mugilu feed from the boundary centroid, filtered to the seven stations inside the corporation, gave six readings from AQI 26 at JP Nagar 7th phase to 81 at BTM Layout, so the card range moves to 26 to 81 and the air trigger stays off below the 101 rung. Silk Board 78 and Jayanagar 5th Block 65 are the other two satisfactory readings; Kaikondrahalli 36, AECS C Block Begur 32 and JP Nagar 7th phase 26 are good. JP Nagar 2nd phase was in the feed with no reading, so it is named as silent rather than given an old figure. The latest hour at Silk Board reads 108 and at Jayanagar 90, above and near the rung the 24-hour average has not reached, so the air note now carries the rule that the state is set on the 24-hour average and the latest hour is named when it runs higher. Rain, reservoirs and forecast are not refreshed on this run and keep the morning readings",
+    "scope": "data/city/bengaluru-south.json, cities.html, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": "The state is set on the 24-hour average",
+      "paths": [
+        "cities.html"
+      ],
+      "min": 1
+    }
   }
 ]
