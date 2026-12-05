@@ -6584,5 +6584,19 @@
       ],
       "min": 1
     }
+  },
+  {
+    "id": "cities-triggers-20261205-0734",
+    "date": "2026-12-05",
+    "change": "Morning run for Bengaluru South, the first of the day, so rain, reservoirs and forecast are refreshed with air. Air: the Mugilu feed from the boundary centroid, filtered to the seven stations inside the corporation, gave five readings from AQI 28 at Jayanagar 5th Block to 50 at Silk Board and BTM Layout, so the card range narrows to 28 to 50 and the air trigger stays off below the 101 rung. JP Nagar 2nd phase was in the feed with no reading and Kaikondrahalli was absent altogether, so both are named as silent rather than given an old figure. The roster line now records the filter that keeps the list. Rain: 0.0 mm in the 24 hours to 4 December against a normal of 0.3, the season to 4 December at 123.2 mm against 198, a departure of -38 per cent, so rain stays off. Water: the Cauvery basin at 24.942 of 104.551 TMC live, 23.9 per cent on 5 December, down from 25.0, so the water trigger stays on. Forecast moved to 5 to 7 December: no rain, maxima 28.7 to 29.3 C",
+    "scope": "data/city/bengaluru-south.json, cities.html, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": "kept by tools/inside_boundary.py",
+      "paths": [
+        "cities.html"
+      ],
+      "min": 1
+    }
   }
 ]

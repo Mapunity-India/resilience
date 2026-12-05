@@ -595,28 +595,28 @@
     "caption": "The corporation outline, and the 28 places that held water in February 2017 and no longer do."
   },
   "status": {
-    "as_of": "4 Dec 2026, 18:31 IST",
-    "source": "IMD Bengaluru district rainfall summary for 3 Dec 2026; KWRIS basin storage, 4 Dec 2026; Tamil Nadu reservoir portal per-dam figures, 4 Dec 2026; air quality from Mugilu, re-read 4 Dec 2026, 18:31 IST, on readings of 16:45 IST; forecast from Open-Meteo, 4 Dec 2026",
+    "as_of": "5 Dec 2026, 07:34 IST",
+    "source": "IMD Bengaluru district rainfall summary for 4 Dec 2026; KWRIS basin storage, 5 Dec 2026; Tamil Nadu reservoir portal per-dam figures, 5 Dec 2026; air quality from Mugilu, re-read 5 Dec 2026, 07:34 IST, on readings of 06:45 IST; forecast from Open-Meteo, 5 Dec 2026",
     "triggers": [
       {
         "id": "rainfall",
         "state": "off",
-        "evidence": "0.0 mm in the 24 hours to 3 Dec, against a normal of 0.2 mm. The season from 1 Oct to 3 Dec stands at 123.2 mm against 197.7, a departure of -38 per cent. No level reached."
+        "evidence": "0.0 mm in the 24 hours to 4 Dec, against a normal of 0.3 mm. The season from 1 Oct to 4 Dec stands at 123.2 mm against 198, a departure of -38 per cent. No level reached."
       },
       {
         "id": "heat-wave",
         "state": "off",
-        "evidence": "Out of season: the heat window closed on 31 May. The forecast maximum today is 28.5 C."
+        "evidence": "Out of season: the heat window closed on 31 May. The forecast maximum today is 28.7 C."
       },
       {
         "id": "water-security",
         "state": "on",
-        "evidence": "Cauvery live storage 26.18 of 104.55 TMC, 25.0 per cent on 4 Dec, below the 30 per cent threshold."
+        "evidence": "Cauvery live storage 24.94 of 104.55 TMC, 23.9 per cent on 5 Dec, below the 30 per cent threshold."
       },
       {
         "id": "air-quality",
         "state": "off",
-        "evidence": "Worst of the six stations reporting inside the corporation: Silk Board, AQI 89, satisfactory, at 16:45. No level reached, below the 101 rung."
+        "evidence": "Worst of the five stations reporting inside the corporation: Silk Board, AQI 50, good, at 06:45. No level reached, below the 101 rung."
       }
     ]
   },
@@ -1028,59 +1028,59 @@
       },
       {
         "name": "NE monsoon",
-        "period": "1 Oct to 3 Dec 2026",
+        "period": "1 Oct to 4 Dec 2026",
         "actual": 123.2,
-        "normal": 197.7,
-        "basis": "Bengaluru Urban district, IMD, to 3 Dec"
+        "normal": 198.0,
+        "basis": "Bengaluru Urban district, IMD, to 4 Dec"
       }
     ]
   },
   "reservoirs": {
     "basin": "Cauvery",
-    "as_of": "4 Dec 2026",
-    "live_tmc": 26.175,
+    "as_of": "5 Dec 2026",
+    "live_tmc": 24.942,
     "capacity_tmc": 104.551,
-    "percent": 25.0,
+    "percent": 23.9,
     "dams": [
       {
         "name": "KRS",
-        "inflow": 958,
-        "outflow": 5556,
-        "level_ft": 91.76,
+        "inflow": 948,
+        "outflow": 5754,
+        "level_ft": 91.08,
         "full_ft": 124.8,
-        "as_of": "4 Dec 2026",
-        "storage_tmc": 17.0,
-        "storage_mcft": 17014
+        "as_of": "5 Dec 2026",
+        "storage_tmc": 16.591,
+        "storage_mcft": 16591
       },
       {
         "name": "Kabini",
-        "inflow": 218,
-        "outflow": 1200,
-        "level_ft": 49.83,
+        "inflow": 189,
+        "outflow": 950,
+        "level_ft": 49.68,
         "full_ft": 65.0,
-        "as_of": "4 Dec 2026",
-        "storage_tmc": 11.1,
-        "storage_mcft": 11119
+        "as_of": "5 Dec 2026",
+        "storage_tmc": 11.048,
+        "storage_mcft": 11048
       },
       {
         "name": "Harangi",
-        "inflow": 112,
-        "outflow": 1050,
-        "level_ft": 108.05,
+        "inflow": 118,
+        "outflow": 1225,
+        "level_ft": 107.1,
         "full_ft": 129.0,
-        "as_of": "4 Dec 2026",
-        "storage_tmc": 4.0,
-        "storage_mcft": 3964
+        "as_of": "5 Dec 2026",
+        "storage_tmc": 3.865,
+        "storage_mcft": 3865
       },
       {
         "name": "Hemavathi",
         "inflow": 92,
         "outflow": 300,
-        "level_ft": 91.1,
+        "level_ft": 91.06,
         "full_ft": 117.0,
-        "as_of": "4 Dec 2026",
-        "storage_tmc": 17.5,
-        "storage_mcft": 17486
+        "as_of": "5 Dec 2026",
+        "storage_tmc": 17.464,
+        "storage_mcft": 17464
       }
     ],
     "note": "The basin figure is live storage.",
@@ -1089,103 +1089,93 @@
   },
   "forecast": {
     "source": "Open-Meteo model",
-    "as_of": "4 Dec 2026",
+    "as_of": "5 Dec 2026",
     "days": [
-      {
-        "d": "4 Dec",
-        "rain": 0.0,
-        "tmax": 28.5,
-        "tmin": 18.1
-      },
       {
         "d": "5 Dec",
         "rain": 0.0,
-        "tmax": 29.0,
+        "tmax": 28.7,
         "tmin": 17.9
       },
       {
         "d": "6 Dec",
         "rain": 0.0,
         "tmax": 28.8,
-        "tmin": 18.0
+        "tmin": 18.1
+      },
+      {
+        "d": "7 Dec",
+        "rain": 0.0,
+        "tmax": 29.3,
+        "tmin": 15.9
       }
     ]
   },
   "air": {
-    "as_of": "4 Dec 2026, 18:31 IST",
-    "source": "Mugilu, via the OAQ broker; station readings of 16:45 IST",
-    "roster": "the seven stations inside the corporation boundary, from data/bscc-boundary.geojson",
+    "as_of": "5 Dec 2026, 07:34 IST",
+    "source": "Mugilu, via the OAQ broker; station readings of 06:45 IST",
+    "roster": "the seven stations inside the corporation boundary, from data/bscc-boundary.geojson, kept by tools/inside_boundary.py",
     "stations": [
       {
         "name": "Silk Board",
         "net": "CPCB",
         "lat": 12.917348,
         "lon": 77.622813,
-        "aqi": 89,
-        "band": "satisfactory",
-        "pm25": 17,
-        "pm10": 89
-      },
-      {
-        "name": "Jayanagar 5th Block",
-        "net": "CPCB",
-        "lat": 12.920984,
-        "lon": 77.584908,
-        "aqi": 61,
-        "band": "satisfactory",
-        "pm25": 7,
-        "pm10": 61
+        "aqi": 50,
+        "band": "good",
+        "pm25": 31,
+        "pm10": 70
       },
       {
         "name": "BTM Layout",
         "net": "CPCB",
         "lat": 12.9135218,
         "lon": 77.5950804,
-        "aqi": 55,
-        "band": "satisfactory",
-        "pm25": 33.47,
-        "pm10": 47.88
-      },
-      {
-        "name": "JP Nagar 7th phase",
-        "net": "Airnet",
-        "lat": 12.889933,
-        "lon": 77.574451,
-        "aqi": 12,
+        "aqi": 50,
         "band": "good",
-        "pm25": 7.248,
-        "pm10": null
-      },
-      {
-        "name": "Kaikondrahalli",
-        "net": "Airnet",
-        "lat": 12.911006,
-        "lon": 77.683618,
-        "aqi": 8,
-        "band": "good",
-        "pm25": 4.815,
-        "pm10": 6.992
+        "pm25": 31.37,
+        "pm10": 74.09
       },
       {
         "name": "AECS C Block, Begur",
         "net": "Airnet",
         "lat": 12.873089,
         "lon": 77.634085,
-        "aqi": 7,
+        "aqi": 46,
         "band": "good",
-        "pm25": 4.086,
-        "pm10": 6.555
+        "pm25": 27.493,
+        "pm10": 30.5
+      },
+      {
+        "name": "JP Nagar 7th phase",
+        "net": "Airnet",
+        "lat": 12.889933,
+        "lon": 77.574451,
+        "aqi": 32,
+        "band": "good",
+        "pm25": 19.483,
+        "pm10": null
+      },
+      {
+        "name": "Jayanagar 5th Block",
+        "net": "CPCB",
+        "lat": 12.920984,
+        "lon": 77.584908,
+        "aqi": 28,
+        "band": "good",
+        "pm25": null,
+        "pm10": null
       }
     ],
     "worst": {
       "name": "Silk Board",
-      "aqi": 89,
-      "band": "satisfactory"
+      "aqi": 50,
+      "band": "good"
     },
-    "note": "The seven stations whose coordinates fall inside the corporation boundary. At this hour six reported; JP Nagar 2nd phase was in the feed with no reading.",
+    "note": "The seven stations whose coordinates fall inside the corporation boundary. At this hour five reported; JP Nagar 2nd phase was in the feed with no reading and Kaikondrahalli was absent from the feed altogether.",
     "range": [
-      7,
-      89
+      28,
+      50
     ]
   }
 }
