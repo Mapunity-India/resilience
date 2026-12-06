@@ -6654,5 +6654,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-air-20261206-1831",
+  "date": "2026-12-06",
+  "change": "Evening air re-read for Bengaluru South, the run that reads air at the hour people are outdoors. The Mugilu feed from the boundary centroid, filtered to the seven stations inside the corporation, gave six readings, and the four Airnet stations that had been missing from the feed all day were back: Silk Board 113, Jayanagar 5th Block 92, BTM Layout 80, AECS C Block Begur 62, Kaikondrahalli 55 and JP Nagar 7th phase 43. The range moves from 76 to 105 to 43 to 113, Silk Board is still the worst and still the only station above the 101 rung, so the air-quality trigger stays on at Moderate and the level does not move. JP Nagar 2nd phase was in the feed with no reading, so it is named as silent and given no figure. The latest hour sits below the 24-hour average at every station that reported one, Silk Board 102 against 113, so the level still rests on the average. The air level note now carries the rule that the band is set on the worst station inside the boundary and not on an average of the stations. Rain, reservoirs and forecast are not refreshed on this run and keep the morning readings: 0.0 mm on 5 Dec, Cauvery at 23.4 per cent, no rain in the forecast to 8 Dec.",
+  "scope": "data/city/bengaluru-south.json, cities.html, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "The band is set on the worst station inside the boundary",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
