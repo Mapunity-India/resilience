@@ -6640,5 +6640,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-air-20261206-1338",
+  "date": "2026-12-06",
+  "change": "Mid-day check for Bengaluru South. The Mugilu feed failed: every call from the boundary centroid returned a 503 SERVICE_UNAVAILABLE from its search API, twice at n=40 and once at n=12, and a call from the east arm origin failed the same way, so no station was read and no figure was written. The 07:33 reading is left in place with its own time, 6 Dec 2026, 07:33 IST, on station readings of 05:45 IST: Silk Board 105 moderate, Jayanagar 5th Block 87 and BTM Layout 76, range 76 to 105. No trigger state moved, so air stays on at Moderate, water on at 23.4 per cent, rain off and heat off; the air-quality evidence now names the outage and the reading's own time so an old figure is not read as current, and the air level note carries the rule that a reading keeps its own time. status.as_of moves to 13:38 IST while air.as_of stays at 07:33 IST.",
+  "scope": "data/city/bengaluru-south.json, cities.html, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "A reading keeps its own time and is never carried forward as current",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]

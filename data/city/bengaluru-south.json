@@ -240,7 +240,7 @@
       "pill": "Air quality",
       "pillColour": "#7b5ea7",
       "level": "Moderate",
-      "level_note": "Threshold levels at AQI 101, 201, 301 and 401. Highest risk among multiple stations is shown. The state is set on the 24-hour average; the latest hour is named in the evidence when it runs higher. First set on 6 Dec 2026, on Silk Board’s 24-hour average of 105.",
+      "level_note": "Threshold levels at AQI 101, 201, 301 and 401. Highest risk among multiple stations is shown. The state is set on the 24-hour average; the latest hour is named in the evidence when it runs higher. First set on 6 Dec 2026, on Silk Board’s 24-hour average of 105. A reading keeps its own time and is never carried forward as current: when the feed fails, the card keeps the last reading and says when it was taken.",
       "levels": [
         {
           "name": "Moderate",
@@ -595,7 +595,7 @@
     "caption": "The corporation outline, and the 28 places that held water in February 2017 and no longer do."
   },
   "status": {
-    "as_of": "6 Dec 2026, 07:33 IST",
+    "as_of": "6 Dec 2026, 13:38 IST",
     "source": "IMD Bengaluru district rainfall summary for 5 Dec 2026; KWRIS basin storage, 6 Dec 2026; Tamil Nadu reservoir portal per-dam figures, 6 Dec 2026; air quality from Mugilu, read 6 Dec 2026, 07:33 IST, on readings of 05:45 IST; forecast from Open-Meteo, 6 Dec 2026",
     "triggers": [
       {
@@ -616,7 +616,7 @@
       {
         "id": "air-quality",
         "state": "on",
-        "evidence": "Worst of the three stations reporting inside the corporation: Silk Board, AQI 105, moderate, at 05:45. Jayanagar 5th Block 87 and BTM Layout 76, both satisfactory. That is the first reading above the 101 rung, so the moderate level is set. Kaikondrahalli, AECS C Block Begur, JP Nagar 7th phase and JP Nagar 2nd phase were not in the feed at all, so they carry no figure. The latest hour at BTM Layout reads 82 against its average of 76; at Silk Board the hour, 78, runs below the average that set the level."
+        "evidence": "Unrefreshed at 13:38: the Mugilu feed answered 503 to every call from the boundary centroid, so the 07:33 reading stands with its own time. That reading, on station readings of 05:45, put Silk Board at AQI 105, moderate, the worst of the three stations reporting inside the corporation, with Jayanagar 5th Block at 87 and BTM Layout at 76, both satisfactory. It is the first reading above the 101 rung, so the moderate level is set. Kaikondrahalli, AECS C Block Begur, JP Nagar 7th phase and JP Nagar 2nd phase were not in the feed at all, so they carry no figure."
       }
     ]
   },
