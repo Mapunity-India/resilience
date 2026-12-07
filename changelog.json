@@ -6682,5 +6682,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-air-20261207-1331",
+  "date": "2026-12-07",
+  "change": "Mid-day air re-read for Bengaluru South, the run that reads air at the hour people are outdoors. The Mugilu feed from the boundary centroid, filtered to the seven stations inside the corporation, gave five reporting: Jayanagar 5th Block 146 moderate, Silk Board 128 moderate, AECS C Block Begur 86, BTM Layout 82 and JP Nagar 7th phase 53, so the range moves from 51 to 139 to 53 to 146 and Jayanagar 5th Block is still the worst. Kaikondrahalli was absent from the feed itself rather than silent: a call from its own coordinate, 12.9110, 77.6836, put Silk Board at 6.63 km as the nearest station and returned no Airnet station at all, the same answer that call gave on 6 Dec; JP Nagar 2nd phase was in the feed with no reading. Both are named and neither carries a figure. The latest hour runs below the 24-hour average at every station that carries both, Jayanagar 5th Block 105 against 146 and Silk Board 119 against 128, so the midday hour is the quiet one; the band stays on the average and air stays on at Moderate. The air level note gains the rule that a band comes off on the 24-hour average too, so a quieter midday hour does not lower it. Rain, reservoirs and forecast are not refreshed on this run and keep the morning readings: 0.0 mm on 6 Dec, Cauvery at 23.4 per cent on the 6 Dec basin figure, no rain in the forecast to 9 Dec. status.as_of moves to 13:31 IST and air.as_of with it, since the reading was taken at this run.",
+  "scope": "data/city/bengaluru-south.json, cities.html, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "a quieter midday hour does not lower it",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
