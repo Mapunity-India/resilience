@@ -663,7 +663,8 @@ function cityPage(c){
       '<span class="res__sub">of ' + (+rv.capacity_tmc).toFixed(1) + ' TMC that can be drawn</span></div>' +
       '<div class="res__body">' + damRows +
       '<p class="res__src">Basin total: ' + esc(rv.source_basin) + ', ' + esc(rv.as_of) +
-        '. Levels and flows: ' + esc(rv.source_dams) + ', same date. ' +
+        '. Levels and flows: ' + esc(rv.source_dams) +
+        (rv.dams_as_of && rv.dams_as_of !== rv.as_of ? ', ' + esc(rv.dams_as_of) : ', same date') + '. ' +
         esc(rv.note || '') + '</p></div></div>';
   }
 

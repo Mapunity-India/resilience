@@ -6668,5 +6668,19 @@
    ],
    "min": 1
   }
+ },
+ {
+  "id": "cities-air-20261207-0736",
+  "date": "2026-12-07",
+  "change": "Morning check of 7 Dec: air read at 07:36 on station readings of 06:45, six of the seven stations inside the boundary reporting, Jayanagar 5th Block at 139 the worst and moderate with Silk Board at 126, range 51 to 139. Rain 0.0 mm on 6 Dec and the season at -38 per cent; forecast 28.2 to 29.4 C with no rain to 9 Dec. The KWRIS basin table returned no rows, so the basin total keeps the 6 Dec reading and says so; the four dam readings are refreshed from the Tamil Nadu portal for 7 Dec, and the reservoir card now prints the dam date separately when it differs from the basin date instead of claiming they are the same.",
+  "scope": "data/city/bengaluru-south.json, tools/build_city.py, cities.html, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "rv.dams_as_of",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
+  }
  }
 ]
