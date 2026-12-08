@@ -6739,6 +6739,21 @@
     "cities.html"
    ],
    "min": 1
+  },
+  "superseded_by": "cities-air-20261208-1831"
+ },
+ {
+  "id": "cities-air-20261208-1831",
+  "date": "2026-12-08",
+  "change": "Evening air re-read for Bengaluru South, the run that reads air at the hour people are outdoors. The Mugilu feed from the boundary centroid, filtered to the seven stations inside the corporation by tools/inside_boundary.py, gave six reporting: Silk Board 124 moderate, Jayanagar 5th Block 102 moderate, BTM Layout 81, AECS C Block Begur 50, JP Nagar 7th phase 41 and Kaikondrahalli 18, so the range moves from 11 to 126 to 18 to 124 and Silk Board stays the worst. Kaikondrahalli is still on a latest-hour figure only, so its 18 is carried without a 24-hour average and is named as such. JP Nagar 2nd phase was in the feed with no reading and carries no figure. The evening hour runs below the 24-hour average at every station that carries both, Silk Board 102 against 124 and Jayanagar 5th Block 68 against 102, so the band holds on the average and air stays on at Moderate; the level does not move. Rain, reservoirs and forecast are not refreshed on this run, the third of the day, and keep the morning readings: 0.0 mm on 7 Dec, Cauvery at 23.4 per cent on the 6 Dec basin figure, no rain in the forecast to 10 Dec. status.as_of moves to 18:31 IST and air.as_of with it, since the reading was taken at this run. The midday entry's air fingerprint is replaced by this one; its rain, reservoir and forecast readings stand unchanged in the file.",
+  "scope": "data/city/bengaluru-south.json, cities.html, changelog.json",
+  "check": {
+   "type": "contains",
+   "pattern": "the band holds on the average as it did at midday",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
   }
  }
 ]
