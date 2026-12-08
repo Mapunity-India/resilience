@@ -595,8 +595,8 @@
     "caption": "The corporation outline, and the 28 places that held water in February 2017 and no longer do."
   },
   "status": {
-    "as_of": "8 Dec 2026, 07:35 IST",
-    "source": "IMD Bengaluru district rainfall summary for 7 Dec 2026; KWRIS basin storage of 6 Dec 2026, today's basin table and basin endpoint both returning nothing; Tamil Nadu reservoir portal per-dam figures of 8 Dec 2026; air quality from Mugilu, read 8 Dec 2026, 07:35 IST, on readings of 06:30 IST; forecast from Open-Meteo, 8 Dec 2026",
+    "as_of": "8 Dec 2026, 13:31 IST",
+    "source": "IMD Bengaluru district rainfall summary for 7 Dec 2026; KWRIS basin storage of 6 Dec 2026, today's basin table and basin endpoint both returning nothing; Tamil Nadu reservoir portal per-dam figures of 8 Dec 2026; air quality from Mugilu, read 8 Dec 2026, 13:31 IST, on readings of 11:45 IST; forecast from Open-Meteo, 8 Dec 2026",
     "triggers": [
       {
         "id": "rainfall",
@@ -616,7 +616,7 @@
       {
         "id": "air-quality",
         "state": "on",
-        "evidence": "Read at 07:35 IST on readings of 06:30 IST for both CPCB and Airnet: five of the seven stations inside the corporation reported. Silk Board at AQI 125 is the worst and moderate, with Jayanagar 5th Block at 115 also above the 101 rung, then BTM Layout 80, AECS C Block Begur 56 and JP Nagar 7th phase 46, so the range is 46 to 125. Kaikondrahalli was absent from the feed, confirmed by a call from its own coordinate, and JP Nagar 2nd phase was in the feed with no reading; neither carries a figure. The morning hour runs above the 24-hour average everywhere, Silk Board 191 against 125 and Jayanagar 5th Block 145 against 115, so the band holds on the average."
+        "evidence": "Read at 13:31 IST on readings of 11:45 IST for both CPCB and Airnet: six of the seven stations inside the corporation reported. Silk Board at AQI 126 is the worst and moderate, with Jayanagar 5th Block at 109 also above the 101 rung, then BTM Layout 82, AECS C Block Begur 57, JP Nagar 7th phase 45 and Kaikondrahalli 11, so the range is 11 to 126. Kaikondrahalli's 11 is the latest hour only and has no 24-hour average behind it. JP Nagar 2nd phase was in the feed with no reading and carries no figure. The midday hour runs below the 24-hour average everywhere that carries both, Silk Board 77 against 126 and Jayanagar 5th Block 87 against 109, so the band holds on the average."
       }
     ]
   },
@@ -1113,8 +1113,8 @@
     ]
   },
   "air": {
-    "as_of": "8 Dec 2026, 07:35 IST",
-    "source": "Mugilu, via the OAQ broker; feed generated 07:35 IST, station readings of 06:30 IST on CPCB and Airnet",
+    "as_of": "8 Dec 2026, 13:31 IST",
+    "source": "Mugilu, via the OAQ broker; feed generated 12:35 IST, station readings of 11:45 IST on CPCB and Airnet",
     "roster": "the seven stations inside the corporation boundary, from data/bscc-boundary.geojson, kept by tools/inside_boundary.py",
     "stations": [
       {
@@ -1122,65 +1122,76 @@
         "net": "CPCB",
         "lat": 12.917348,
         "lon": 77.622813,
-        "aqi": 125,
+        "aqi": 126,
         "band": "moderate",
-        "pm25": 77,
-        "pm10": 237,
-        "aqi_1h": 191
+        "pm25": 23,
+        "pm10": 77,
+        "aqi_1h": 77
       },
       {
         "name": "Jayanagar 5th Block",
         "net": "CPCB",
         "lat": 12.920984,
         "lon": 77.584908,
-        "aqi": 115,
+        "aqi": 109,
         "band": "moderate",
-        "pm25": 74,
-        "pm10": 92,
-        "aqi_1h": 145
+        "pm25": 34,
+        "pm10": 87,
+        "aqi_1h": 87
       },
       {
         "name": "BTM Layout",
         "net": "CPCB",
         "lat": 12.9135218,
         "lon": 77.5950804,
-        "aqi": 80,
+        "aqi": 82,
         "band": "satisfactory",
-        "pm25": 43.22,
-        "pm10": 87.54,
-        "aqi_1h": 88
+        "pm25": 39.32,
+        "pm10": 77.45,
+        "aqi_1h": 77
       },
       {
         "name": "AECS C Block Begur",
         "net": "AIRNET",
         "lat": 12.873089,
         "lon": 77.634085,
-        "aqi": 56,
+        "aqi": 57,
         "band": "satisfactory",
-        "pm25": 52.457,
-        "pm10": 59.079,
-        "aqi_1h": 87
+        "pm25": 18.172,
+        "pm10": 23.389,
+        "aqi_1h": 30
       },
       {
         "name": "JP Nagar 7th phase",
         "net": "AIRNET",
         "lat": 12.889933,
         "lon": 77.574451,
-        "aqi": 46,
+        "aqi": 45,
         "band": "good",
-        "pm25": 36.439,
-        "aqi_1h": 60
+        "pm25": 13.871,
+        "aqi_1h": 23
+      },
+      {
+        "name": "Kaikondrahalli",
+        "net": "AIRNET",
+        "lat": 12.911006,
+        "lon": 77.683618,
+        "aqi": 11,
+        "band": "good",
+        "pm25": 6.543,
+        "pm10": 10.65,
+        "aqi_1h": 11
       }
     ],
     "worst": {
       "name": "Silk Board",
-      "aqi": 125,
+      "aqi": 126,
       "band": "moderate"
     },
-    "note": "The seven stations whose coordinates fall inside the corporation boundary, kept by tools/inside_boundary.py. At the morning read five reported: Silk Board 125 moderate, Jayanagar 5th Block 115 moderate, BTM Layout 80, AECS C Block Begur 56 and JP Nagar 7th phase 46, so the range is 46 to 125 and two stations sit above the 101 rung. Kaikondrahalli was absent from the feed itself rather than silent: a call from its own coordinate, 12.9110, 77.6836, put Silk Board at 6.63 km as the nearest station and returned no Airnet station at all. JP Nagar 2nd phase was in the feed with no reading. Both are named and neither carries a figure. The morning hour runs above the 24-hour average at every station that carries both, Silk Board 191 against 125 and Jayanagar 5th Block 145 against 115, so the hour is the busy one and the band holds on the average. Silent stations are named, never given an old figure.",
+    "note": "The seven stations whose coordinates fall inside the corporation boundary. Kept by tools/inside_boundary.py, six reported at the midday read: Silk Board 126 moderate, Jayanagar 5th Block 109 moderate, BTM Layout 82, AECS C Block Begur 57, JP Nagar 7th phase 45 and Kaikondrahalli 11, so the range is 11 to 126 and two stations sit above the 101 rung. Kaikondrahalli was back in the feed but on the latest hour only, so its 11 carries no 24-hour average and is named as such rather than read as a daily figure. JP Nagar 2nd phase was in the feed with no reading and carries no figure. The midday hour runs below the 24-hour average at every station that carries both, Silk Board 77 against 126 and Jayanagar 5th Block 87 against 109, so the band holds on the average and a quieter hour does not lower it. Silent stations are named, never given an old figure.",
     "range": [
-      46,
-      125
+      11,
+      126
     ]
   }
 }
