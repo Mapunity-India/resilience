@@ -6709,6 +6709,21 @@
     "cities.html"
    ],
    "min": 1
+  },
+  "superseded_by": "cities-air-20261208-0735"
+ },
+ {
+  "id": "cities-air-20261208-0735",
+  "date": "2026-12-08",
+  "change": "Morning air re-read for Bengaluru South, the first run of the day and the one that refreshes rain, reservoirs and forecast with it. The Mugilu feed from the boundary centroid, filtered to the seven stations inside the corporation by tools/inside_boundary.py, gave five reporting: Silk Board 125 moderate, Jayanagar 5th Block 115 moderate, BTM Layout 80, AECS C Block Begur 56 and JP Nagar 7th phase 46, so the range moves from 47 to 136 to 46 to 125 and the worst moves from Jayanagar 5th Block to Silk Board. Kaikondrahalli was absent from the feed itself: a call from its own coordinate, 12.9110, 77.6836, put Silk Board at 6.63 km as the nearest station and returned no Airnet station at all, the same answer that call gave on 6 and 7 Dec. JP Nagar 2nd phase was in the feed with no reading. Both are named and neither carries a figure. The morning hour runs above the 24-hour average at every station that carries both, Silk Board 191 against 125 and Jayanagar 5th Block 145 against 115, so the hour is the busy one and the band holds on the average; air stays on at Moderate. Rain is refreshed from the IMD district summary for 7 Dec: 0.0 mm against a normal of 0.5 mm, season 123.2 against 200.1, a departure of -38 per cent, so the rain trigger stays off. The KWRIS basin table again returned no rows and its basin endpoint failed for every date tried, so the basin total keeps the 6 Dec figure of 24.509 of 104.551 TMC at 23.4 per cent and water stays on; the four dams are refreshed from the Tamil Nadu portal for 8 Dec and are identical to the 7 Dec figures at all four, which the card now says may mean the portal has not rolled its numbers over. The forecast is refreshed from Open-Meteo: no rain to 10 Dec, maxima 28.8 to 29.9 C, so heat stays off out of season. status.as_of moves to 8 Dec 2026, 07:35 IST, and air.as_of with it, since the reading was taken at this run.",
+  "scope": "data/city/bengaluru-south.json, cities.html, changelog.json, tools/run-log.jsonl",
+  "check": {
+   "type": "contains",
+   "pattern": "morning hour runs above the 24-hour average",
+   "paths": [
+    "cities.html"
+   ],
+   "min": 1
   }
  }
 ]
