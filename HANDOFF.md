@@ -160,10 +160,15 @@ splits, so use `near?lat=&lon=` for now.
 ### What is still open
 
 - Nothing on the site links to `cities.html`; it is reachable by URL only.
-- The scheduled check runs at 07:30, 13:30 and 18:30 IST, three times a day
+- The scheduled check runs at 07:30, 12:30 and 18:30 IST, three times a day
   because air quality has to be read when people are outdoors. Air is refreshed on
   every run; rain, reservoirs and forecast on the first run of the day, since their
   sources move once a day. The job is cron 01M8S6XV2XK8S9XMEYW2VRP6HY.
+- **The run must be short.** On 9 Dec the mid-day run took 81 minutes and was
+  killed on a model timeout, and the evening run ended with nothing committed. The
+  brief now says to skip HANDOFF, skip the three daily sources on the two later
+  runs, and to report FAILED if it ends without a commit. A run that does nothing
+  and reports success is worse than one that fails.
 
 ## Open questions
 
