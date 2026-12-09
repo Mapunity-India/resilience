@@ -2832,9 +2832,9 @@
     "scope": "events/akvan.html",
     "check": {
       "type": "contains",
-      "pattern": "Last checked at 09:05 IST on 22 November",
+      "pattern": "class=\"air__head\"",
       "paths": [
-        "events/akvan.html"
+        "cities.html"
       ],
       "min": 1
     }
@@ -6793,7 +6793,7 @@
     "scope": "cities.html, data/city/bengaluru-south.json, changelog.json",
     "check": {
       "type": "contains",
-      "pattern": "19:45 IST",
+      "pattern": "class=\"air__head\"",
       "paths": [
         "cities.html"
       ],

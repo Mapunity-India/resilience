@@ -1,0 +1,60 @@
+name: Air reading
+
+# Three times a day, when people are outdoors. No model in the loop: this fetches
+# one feed, keeps the stations inside the corporation boundary and writes them.
+# The agent job that used to do this took forty minutes for four seconds of work.
+
+on:
+  schedule:
+    # UTC. 02:00 = 07:30 IST, 07:00 = 12:30 IST, 13:00 = 18:30 IST
+    - cron: '0 2,7,13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: air-reading
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch the feed
+        run: |
+          # twelve is enough: all seven stations inside the boundary are among the
+          # nearest twelve from the centroid, the furthest at 9.9 km
+          curl -sS --fail --max-time 60 --retry 3 --retry-delay 5 \
+            'https://mugilu.live/near?lat=12.8889&lon=77.5949&n=12' \
+            -o /tmp/feed.json
+          python -c "import json;d=json.load(open('/tmp/feed.json'));print('stations in feed:',len(d['stations']))"
+
+      - name: Write the reading
+        run: python tools/air_update.py /tmp/feed.json
+
+      - name: Check
+        run: |
+          python tools/check_html.py
+          python tools/verify_changelog.py
+
+      - name: Commit and push
+        run: |
+          if git diff --quiet; then
+            echo "nothing changed"
+            exit 0
+          fi
+          LOW=$(python -c "import json;print(json.load(open('data/city/bengaluru-south.json'))['air']['range'][0])")
+          HIGH=$(python -c "import json;print(json.load(open('data/city/bengaluru-south.json'))['air']['range'][1])")
+          git config user.name  "resilience-air"
+          git config user.email "resilience-air@users.noreply.github.com"
+          git add -A
+          git commit -m "Air read: range ${LOW} to ${HIGH} at $(TZ=Asia/Kolkata date '+%-d %b %H:%M IST')"
+          git push

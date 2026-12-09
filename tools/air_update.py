@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Write the air reading into the city file from a Mugilu feed.
+
+The routine refresh needs no judgement: fetch one feed, keep the stations inside
+the corporation boundary, write their readings. That is what this does, so it can
+run on a plain scheduler instead of through a model, which took forty minutes for
+four seconds of work.
+
+    python tools/air_update.py feed.json [--city bengaluru-south] [--dry-run]
+
+feed.json is the body of
+    https://mugilu.live/near?lat=12.8889&lon=77.5949&n=12
+Twelve is enough: all seven stations inside the boundary are among the nearest
+twelve from the centroid, the furthest being Kaikondrahalli at 9.9 km. Ask for
+forty and twenty-eight stations from the north and west come with them.
+
+The script does not fetch. mugilu.live is not reachable from every environment
+this runs in, so the caller fetches and hands over the body. It writes the file,
+rebuilds, and leaves committing to the caller.
+"""
+import argparse
+import datetime as dt
+import json
+import os
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+from inside_boundary import inside  # noqa: E402
+
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+
+
+def normalise(name):
+    """Match feed names to file names: case, spacing and commas vary."""
+    return ' '.join(name.lower().replace(',', ' ').split())
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('feed')
+    ap.add_argument('--city', default='bengaluru-south')
+    ap.add_argument('--dry-run', action='store_true')
+    args = ap.parse_args()
+
+    with open(args.feed, encoding='utf-8') as fh:
+        feed = json.load(fh)
+    stations = feed.get('stations') or []
+    if not stations:
+        sys.exit('feed has no stations')
+
+    path = os.path.join(ROOT, 'data', 'city', '%s.json' % args.city)
+    with open(path, encoding='utf-8') as fh:
+        city = json.load(fh)
+
+    known = {normalise(s['name']): s for s in city['air']['stations']}
+    rows, stamps = [], []
+    for st in stations:
+        lat, lon = st.get('lat'), st.get('lon')
+        if lat is None or lon is None or not inside(lat, lon):
+            continue
+        key = normalise(st.get('name', ''))
+        row = dict(known.get(key, {'name': st.get('name'), 'net': (st.get('provider') or '').upper()}))
+        row['name'] = row.get('name') or st.get('name')
+        row['net'] = row.get('net') or (st.get('provider') or '').upper()
+        row['lat'], row['lon'] = lat, lon
+        row['aqi'] = st.get('aqi')
+        row['band'] = st.get('band') or ('not reporting' if st.get('aqi') is None else '')
+        pol = st.get('pollutants') or {}
+        row['pm25'] = pol.get('pm25')
+        row['pm10'] = pol.get('pm10')
+        rows.append(row)
+        if st.get('ts'):
+            stamps.append(st['ts'])
+
+    if not rows:
+        sys.exit('no station in the feed is inside the boundary')
+
+    rows.sort(key=lambda r: (-1 if r['aqi'] is None else -r['aqi']))
+    readings = [r['aqi'] for r in rows if r['aqi'] is not None]
+    if not readings:
+        sys.exit('no station inside the boundary is reporting')
+
+    worst = max((r for r in rows if r['aqi'] is not None), key=lambda r: r['aqi'])
+    latest = max(stamps) if stamps else None
+    if latest:
+        t = dt.datetime.fromisoformat(latest).astimezone(IST)
+        as_of = t.strftime('%d %b %Y, %H:%M IST').lstrip('0')
+    else:
+        as_of = dt.datetime.now(IST).strftime('%d %b %Y, %H:%M IST').lstrip('0')
+
+    city['air']['stations'] = rows
+    city['air']['range'] = [min(readings), max(readings)]
+    city['air']['worst'] = {'name': worst['name'], 'aqi': worst['aqi'], 'band': worst['band']}
+    city['air']['as_of'] = as_of
+    city['status']['as_of'] = dt.datetime.now(IST).strftime('%d %b %Y, %H:%M IST').lstrip('0')
+
+    on = worst['aqi'] > 100
+    for trig in city['status']['triggers']:
+        if trig['id'] == 'air-quality':
+            trig['state'] = 'on' if on else 'off'
+            trig['evidence'] = ('Worst of the %d stations reporting inside the corporation: %s, AQI %d, %s, at %s.'
+                                % (len(readings), worst['name'], worst['aqi'], worst['band'],
+                                   as_of.split(', ')[-1].replace(' IST', '')))
+
+    print('%d stations inside, %d reporting, range %d to %d, worst %s %d, air quality %s, as of %s'
+          % (len(rows), len(readings), min(readings), max(readings),
+             worst['name'], worst['aqi'], 'on' if on else 'off', as_of))
+
+    if args.dry_run:
+        print('dry run: nothing written')
+        return
+
+    with open(path, 'w', encoding='utf-8') as fh:
+        json.dump(city, fh, indent=2, ensure_ascii=False)
+        fh.write('\n')
+    subprocess.run([sys.executable, os.path.join(HERE, 'build_city.py')], cwd=ROOT, check=True)
+    print('written and rebuilt')
+
+
+if __name__ == '__main__':
+    main()

@@ -160,15 +160,25 @@ splits, so use `near?lat=&lon=` for now.
 ### What is still open
 
 - Nothing on the site links to `cities.html`; it is reachable by URL only.
-- The scheduled check runs at 07:30, 12:30 and 18:30 IST, three times a day
-  because air quality has to be read when people are outdoors. Air is refreshed on
-  every run; rain, reservoirs and forecast on the first run of the day, since their
-  sources move once a day. The job is cron 01M8S6XV2XK8S9XMEYW2VRP6HY.
-- **The run must be short.** On 9 Dec the mid-day run took 81 minutes and was
-  killed on a model timeout, and the evening run ended with nothing committed. The
-  brief now says to skip HANDOFF, skip the three daily sources on the two later
-  runs, and to report FAILED if it ends without a commit. A run that does nothing
-  and reports success is worse than one that fails.
+- **Air is refreshed by a GitHub Action, not by a model.**
+  `.github/workflows/air.yml` runs at 07:30, 12:30 and 18:30 IST: it curls
+  `mugilu.live/near?lat=12.8889&lon=77.5949&n=12`, hands the body to
+  `tools/air_update.py`, which keeps the stations inside the boundary, writes them,
+  rebuilds, and lets the workflow commit. It takes seconds. Twelve stations is
+  enough: all seven inside the boundary are among the nearest twelve from the
+  centroid, the furthest at 9.9 km.
+- **The agent cron is for the daily sources only.** Cron
+  01M8S6XV2XK8S9XMEYW2VRP6HY now runs once, at 07:45 IST, for rain, reservoirs and
+  forecast, and leaves air alone. Those three need judgement — a PDF, a portal that
+  returns 500, a per-dam table that has to be read against a basin total — which is
+  what a model is for. Air does not.
+- **Why the split.** Through 9 Dec the agent ran air three times a day and it went
+  wrong repeatedly: an 81-minute mid-day run killed on a model timeout, and an
+  evening run that reported success having committed nothing. Fetching one JSON and
+  writing six numbers should not involve a model at all.
+- **No changelog entry per reading.** A reading is not a change to the page. Entries
+  that fingerprinted a clock time broke every few hours, because the page's
+  timestamp moves; fingerprints must be fixed phrases.
 
 ## Open questions
 
