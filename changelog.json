@@ -6783,6 +6783,21 @@
         "cities.html"
       ],
       "min": 1
+    },
+    "superseded_by": "cities-air-20261209-1945"
+  },
+  {
+    "id": "cities-air-20261209-1945",
+    "date": "2026-12-09",
+    "change": "Air read again at 19:45, and the fetch asks for twelve stations rather than forty. Twelve is enough: the seven inside the boundary are all among the nearest twelve from the centroid, the last of them Kaikondrahalli at 9.9 km, so asking for forty pulled twenty-eight stations from the north and west of the city that the page then threw away. The reading itself: six reporting, 50 at Kaikondrahalli to 124 at Silk Board, Jayanagar 5th Block 114, so air quality stays on",
+    "scope": "cities.html, data/city/bengaluru-south.json, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": "19:45 IST",
+      "paths": [
+        "cities.html"
+      ],
+      "min": 1
     }
   }
 ]
