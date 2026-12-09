@@ -595,8 +595,8 @@
     "caption": "The corporation outline, and the 28 places that held water in February 2017 and no longer do."
   },
   "status": {
-    "as_of": "9 Dec 2026, 20:45 IST",
-    "source": "IMD Bengaluru district rainfall summary for 8 Dec 2026; KWRIS basin storage of 9 Dec 2026; per-dam figures of 8 Dec 2026 from the Tamil Nadu reservoir portal, not refreshed on this run; air quality from Mugilu, read 9 Dec 2026, 07:39 IST, on readings of 06:45 IST; forecast from Open-Meteo, 9 Dec 2026",
+    "as_of": "9 Dec 2026, 20:48 IST",
+    "source": "IMD Bengaluru district rainfall summary for 8 Dec 2026; KWRIS basin storage of 9 Dec 2026; per-dam figures of 8 Dec 2026 from the Tamil Nadu reservoir portal, not refreshed on this run; air quality from Mugilu, read 9 Dec 2026, 19:45 IST; forecast from Open-Meteo, 9 Dec 2026",
     "triggers": [
       {
         "id": "rainfall",
@@ -1124,8 +1124,8 @@
         "lon": 77.622813,
         "aqi": 124,
         "band": "moderate",
-        "pm25": 49.0,
-        "pm10": 127.0
+        "pm25": 49,
+        "pm10": 127
       },
       {
         "name": "Jayanagar 5th Block",
@@ -1134,8 +1134,8 @@
         "lon": 77.584908,
         "aqi": 114,
         "band": "moderate",
-        "pm25": 69.0,
-        "pm10": 110.0
+        "pm25": 69,
+        "pm10": 110
       },
       {
         "name": "BTM Layout",
@@ -1183,7 +1183,7 @@
         "lat": 12.91225,
         "lon": 77.58696,
         "aqi": null,
-        "band": "not reporting",
+        "band": "unknown",
         "pm25": null,
         "pm10": null
       }

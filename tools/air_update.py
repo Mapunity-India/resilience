@@ -22,6 +22,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -96,6 +97,13 @@ def main():
     city['air']['worst'] = {'name': worst['name'], 'aqi': worst['aqi'], 'band': worst['band']}
     city['air']['as_of'] = as_of
     city['status']['as_of'] = dt.datetime.now(IST).strftime('%d %b %Y, %H:%M IST').lstrip('0')
+
+    # keep the provenance line honest: it names the air reading's own time
+    src = city['status'].get('source') or ''
+    src = re.sub(r'air quality from Mugilu[^;]*', 'air quality from Mugilu, read %s' % as_of, src)
+    if 'air quality from Mugilu' not in src:
+        src = (src.rstrip('. ') + '; ' if src else '') + 'air quality from Mugilu, read %s' % as_of
+    city['status']['source'] = src
 
     on = worst['aqi'] > 100
     for trig in city['status']['triggers']:

@@ -6799,5 +6799,19 @@
       ],
       "min": 1
     }
+  },
+  {
+    "id": "cities-air-on-github-action",
+    "date": "2026-12-09",
+    "change": "The routine air refresh leaves the agent. A GitHub Action at 07:30, 12:30 and 18:30 IST curls the Mugilu feed for twelve stations, hands the body to tools/air_update.py, which keeps the stations inside the boundary, writes the reading, updates the provenance line and rebuilds, and the workflow commits. Seconds, not forty minutes. The agent job stays, once a day at 07:45, for rain, reservoirs and forecast, which need judgement: a PDF, a portal that returns 500, a per-dam table read against a basin total",
+    "scope": ".github/workflows/air.yml, tools/air_update.py, cities.html, data/city/bengaluru-south.json, changelog.json, HANDOFF.md",
+    "check": {
+      "type": "contains",
+      "pattern": "air__head",
+      "paths": [
+        "cities.html"
+      ],
+      "min": 1
+    }
   }
 ]
