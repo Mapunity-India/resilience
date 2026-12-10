@@ -11,6 +11,11 @@ on:
     # while this is being proved. Move to 02:00/07:00/13:00 once it has run.
     - cron: '45 2,7,13 * * *'
   workflow_dispatch:
+  push:
+    # fires only when this file itself changes: a way to prove the workflow runs
+    # at all, without waiting for a schedule or a manual dispatch
+    branches: [main]
+    paths: ['.github/workflows/air.yml']
 
 permissions:
   contents: write
