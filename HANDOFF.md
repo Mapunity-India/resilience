@@ -160,18 +160,19 @@ splits, so use `near?lat=&lon=` for now.
 ### What is still open
 
 - Nothing on the site links to `cities.html`; it is reachable by URL only.
-- **Air is written by a script; the schedule is the agent's.**
-  `tools/air_update.py` takes a Mugilu feed body and does everything: keeps the
-  stations inside the boundary, writes the reading, updates the provenance line,
-  rebuilds. The agent fetches `mugilu.live/near?lat=12.8889&lon=77.5949&n=12`, saves
-  the body and runs the script; it does not read the feed. Twelve stations is
-  enough: all seven inside the boundary are among the nearest twelve from the
-  centroid, the furthest at 9.9 km.
-- **The GitHub Action is written but has never run.** `.github/workflows/air.yml` is
-  active on the repo and `gh api .../actions/runs` returns a total of zero, so
-  Actions appears to be off for this repository and needs an admin to switch it on.
-  Until then the agent carries air at 07:30, 12:30 and 18:30. If the Action starts
-  working, retire step 2 of the agent's brief to avoid two writers.
+- **Air runs on a GitHub Action, and it works.** `.github/workflows/air.yml` fires at
+  07:30, 12:30 and 18:30 IST: it curls
+  `mugilu.live/near?lat=12.8889&lon=77.5949&n=12`, runs `tools/air_update.py`, checks
+  and commits. First proven run: 13 seconds, commit `947238a`. The script keeps the
+  stations inside the boundary, writes the reading, updates the provenance line and
+  rebuilds. Twelve stations is enough: all seven inside the boundary are among the
+  nearest twelve from the centroid, the furthest at 9.9 km.
+- **The `push` trigger on that workflow is deliberate.** It fires only when the
+  workflow file itself changes, which is how the Action was proved to run at all
+  while the schedule stayed silent. Leave it.
+- **Scheduled runs on this repo start late.** The 07:30 slot did not fire on 10 Dec
+  although the workflow was active and Actions were on; a push-triggered run at
+  10:12 did. Watch the first few scheduled slots before trusting the cron times.
 - **The agent cron is for the daily sources only.** Cron
   01M8S6XV2XK8S9XMEYW2VRP6HY now runs once, at 07:45 IST, for rain, reservoirs and
   forecast, and leaves air alone. Those three need judgement — a PDF, a portal that
