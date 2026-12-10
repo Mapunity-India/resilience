@@ -160,13 +160,18 @@ splits, so use `near?lat=&lon=` for now.
 ### What is still open
 
 - Nothing on the site links to `cities.html`; it is reachable by URL only.
-- **Air is refreshed by a GitHub Action, not by a model.**
-  `.github/workflows/air.yml` runs at 07:30, 12:30 and 18:30 IST: it curls
-  `mugilu.live/near?lat=12.8889&lon=77.5949&n=12`, hands the body to
-  `tools/air_update.py`, which keeps the stations inside the boundary, writes them,
-  rebuilds, and lets the workflow commit. It takes seconds. Twelve stations is
+- **Air is written by a script; the schedule is the agent's.**
+  `tools/air_update.py` takes a Mugilu feed body and does everything: keeps the
+  stations inside the boundary, writes the reading, updates the provenance line,
+  rebuilds. The agent fetches `mugilu.live/near?lat=12.8889&lon=77.5949&n=12`, saves
+  the body and runs the script; it does not read the feed. Twelve stations is
   enough: all seven inside the boundary are among the nearest twelve from the
   centroid, the furthest at 9.9 km.
+- **The GitHub Action is written but has never run.** `.github/workflows/air.yml` is
+  active on the repo and `gh api .../actions/runs` returns a total of zero, so
+  Actions appears to be off for this repository and needs an admin to switch it on.
+  Until then the agent carries air at 07:30, 12:30 and 18:30. If the Action starts
+  working, retire step 2 of the agent's brief to avoid two writers.
 - **The agent cron is for the daily sources only.** Cron
   01M8S6XV2XK8S9XMEYW2VRP6HY now runs once, at 07:45 IST, for rain, reservoirs and
   forecast, and leaves air alone. Those three need judgement — a PDF, a portal that
