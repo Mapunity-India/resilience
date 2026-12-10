@@ -160,19 +160,22 @@ splits, so use `near?lat=&lon=` for now.
 ### What is still open
 
 - Nothing on the site links to `cities.html`; it is reachable by URL only.
-- **Air runs on a GitHub Action, and it works.** `.github/workflows/air.yml` fires at
-  07:30, 12:30 and 18:30 IST: it curls
-  `mugilu.live/near?lat=12.8889&lon=77.5949&n=12`, runs `tools/air_update.py`, checks
-  and commits. First proven run: 13 seconds, commit `947238a`. The script keeps the
-  stations inside the boundary, writes the reading, updates the provenance line and
-  rebuilds. Twelve stations is enough: all seven inside the boundary are among the
+- **GitHub Actions schedules do not fire on this repository.** On 10 Dec the
+  workflow was active, Actions were on, the file was on `main` — and every scheduled
+  slot passed in silence: 07:30 and 12:30 for `air.yml`, and both 18:00 and 18:30 for
+  a canary workflow whose only job was to print the time. Every run that ever
+  happened was push-triggered. Do not rebuild the schedule on the assumption that it
+  will start working; find out why first, with a canary.
+- **Air therefore runs on the agent cron**, at 07:30, 12:30 and 18:30, with
+  `tools/air_update.py` doing the writing. The agent fetches
+  `mugilu.live/near?lat=12.8889&lon=77.5949&n=12`, saves the body, runs the script,
+  checks and pushes. That takes about a minute, because the model never reads the
+  feed. Twelve stations is enough: all seven inside the boundary are among the
   nearest twelve from the centroid, the furthest at 9.9 km.
-- **The `push` trigger on that workflow is deliberate.** It fires only when the
-  workflow file itself changes, which is how the Action was proved to run at all
-  while the schedule stayed silent. Leave it.
-- **Scheduled runs on this repo start late.** The 07:30 slot did not fire on 10 Dec
-  although the workflow was active and Actions were on; a push-triggered run at
-  10:12 did. Watch the first few scheduled slots before trusting the cron times.
+- **`.github/workflows/air.yml` stays as a manual tool.** Its `push` trigger fires
+  when the workflow file itself changes, and `workflow_dispatch` works if someone
+  presses the button; both have run, in 12 to 13 seconds. The schedule entry is kept
+  for when the scheduling problem is solved, not because it works.
 - **The agent cron is for the daily sources only.** Cron
   01M8S6XV2XK8S9XMEYW2VRP6HY now runs once, at 07:45 IST, for rain, reservoirs and
   forecast, and leaves air alone. Those three need judgement — a PDF, a portal that
