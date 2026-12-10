@@ -6828,5 +6828,19 @@
       ],
       "min": 1
     }
+  },
+  {
+    "id": "cities-triggers-20261210-0755",
+    "date": "2026-12-10",
+    "change": "Bengaluru South daily readings refreshed for 10 December. Rain: IMD's district summary dated 9 December gives Bengaluru Urban 0.0 mm in the 24 hours to 9 December against a normal of 0.4 mm, and 123.2 mm for the season from 1 October against 200.9, a departure of -39 per cent, so the rainfall trigger stays off. Reservoirs: KWRIS answered and puts Cauvery live storage at 23.754 of 104.551 TMC, 22.7 per cent, on its 10 December reading, below the 30 per cent threshold and with no rain forecast over the three days shown, so water security stays on; the Tamil Nadu per-dam portal did not answer again, so KRS, Kabini, Harangi and Hemavathi keep their 8 December figures and say so. Heat stays off, out of season, with the forecast maximum at 29.3 C. Air quality is left as read on 9 December at 19:45. Forecast from Open-Meteo at 12.97, 77.59: no rain on 10, 11 and 12 December, maxima 29.3, 29.4 and 30.3 C. The fingerprint is the reservoir note's sentence on the Tamil Nadu portal, which the page embeds with the city data.",
+    "scope": "data/city/bengaluru-south.json, cities.html, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": "the Tamil Nadu portal did not answer",
+      "paths": [
+        "cities.html"
+      ],
+      "min": 1
+    }
   }
 ]
