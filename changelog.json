@@ -6842,5 +6842,19 @@
       ],
       "min": 1
     }
+  },
+  {
+    "id": "cities-reservoir-two-decimals",
+    "date": "2026-12-10",
+    "change": "The reservoir headline and its capacity carry two decimals, 23.75 of 104.55 TMC, where they carried one. At one decimal a fall from 23.83 to 23.75 read as 23.8 twice, so a day's draw-down was invisible on the card. Two decimals show the movement the basin is actually making",
+    "scope": "cities.html, tools/build_city.py, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": "toFixed(2) + '</span>'",
+      "paths": [
+        "cities.html"
+      ],
+      "min": 1
+    }
   }
 ]

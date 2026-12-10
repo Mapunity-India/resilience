@@ -659,8 +659,8 @@ function cityPage(c){
     res = '<div class="res"><div class="res__head">' +
       '<span class="res__name">' + esc(rv.basin) + ' Reservoirs' +
         '<span class="res__unit-in">(TMC)</span></span>' +
-      '<span class="res__big">' + (+rv.live_tmc).toFixed(1) + '</span>' +
-      '<span class="res__sub">of ' + (+rv.capacity_tmc).toFixed(1) + ' TMC that can be drawn</span></div>' +
+      '<span class="res__big">' + (+rv.live_tmc).toFixed(2) + '</span>' +
+      '<span class="res__sub">of ' + (+rv.capacity_tmc).toFixed(2) + ' TMC that can be drawn</span></div>' +
       '<div class="res__body">' + damRows +
       '<p class="res__src">Basin total: ' + esc(rv.source_basin) + ', ' + esc(rv.as_of) +
         '. Levels and flows: ' + esc(rv.source_dams) +
