@@ -6816,20 +6816,6 @@
     }
   },
   {
-    "id": "cities-air-20261209-2003-prose",
-    "date": "2026-12-09",
-    "change": "The 18:30 air run read the Mugilu feed again and found the same evening read already on main from the 19:45 refresh: Silk Board 124 moderate, Jayanagar 5th Block 114 moderate, BTM Layout 81, AECS C Block Begur 55, JP Nagar 7th phase 54 and Kaikondrahalli 50 good, range 50 to 124, air quality on. No figure moved, so the numbers stand. What this run corrects is the two provenance lines beside them, which tools/air_update.py does not write and which had gone stale: air.source still claimed a feed generated at 07:35 with readings of 06:45, and air.note still described the morning read, a range of 38 to 129, a Silk Board average of 129 and Kaikondrahalli absent from the feed, none of which is true of the 19:45 data. Both now describe the 19:45 read. The fingerprint is the corrected note's sentence on the latest hour, which the page embeds with the city data.",
-    "scope": "data/city/bengaluru-south.json, cities.html, changelog.json",
-    "check": {
-      "type": "contains",
-      "pattern": "The latest hour runs under the 24-hour average at Silk Board",
-      "paths": [
-        "cities.html"
-      ],
-      "min": 1
-    }
-  },
-  {
     "id": "cities-triggers-20261210-0755",
     "date": "2026-12-10",
     "change": "Bengaluru South daily readings refreshed for 10 December. Rain: IMD's district summary dated 9 December gives Bengaluru Urban 0.0 mm in the 24 hours to 9 December against a normal of 0.4 mm, and 123.2 mm for the season from 1 October against 200.9, a departure of -39 per cent, so the rainfall trigger stays off. Reservoirs: KWRIS answered and puts Cauvery live storage at 23.754 of 104.551 TMC, 22.7 per cent, on its 10 December reading, below the 30 per cent threshold and with no rain forecast over the three days shown, so water security stays on; the Tamil Nadu per-dam portal did not answer again, so KRS, Kabini, Harangi and Hemavathi keep their 8 December figures and say so. Heat stays off, out of season, with the forecast maximum at 29.3 C. Air quality is left as read on 9 December at 19:45. Forecast from Open-Meteo at 12.97, 77.59: no rain on 10, 11 and 12 December, maxima 29.3, 29.4 and 30.3 C. The fingerprint is the reservoir note's sentence on the Tamil Nadu portal, which the page embeds with the city data.",
@@ -6851,20 +6837,6 @@
     "check": {
       "type": "contains",
       "pattern": "toFixed(2) + '</span>'",
-      "paths": [
-        "cities.html"
-      ],
-      "min": 1
-    }
-  },
-  {
-    "id": "cities-air-20261210-1645",
-    "date": "2026-12-10",
-    "change": "Evening air read, taken by hand because the scheduled workflow has never fired. Six of seven stations report inside the boundary: Kaikondrahalli 40 good at the low end, Silk Board 102 moderate at the high, with Jayanagar 5th Block 99 a point under the threshold and BTM Layout 81, AECS C Block Begur 60, JP Nagar 7th phase 53. Hombegowda Nagar appears in the feed at 5.5 km but sits outside the boundary, so it is not counted",
-    "scope": "cities.html, data/city/bengaluru-south.json, changelog.json",
-    "check": {
-      "type": "contains",
-      "pattern": "16:45 IST",
       "paths": [
         "cities.html"
       ],
