@@ -6856,5 +6856,19 @@
       ],
       "min": 1
     }
+  },
+  {
+    "id": "cities-air-20261210-1645",
+    "date": "2026-12-10",
+    "change": "Evening air read, taken by hand because the scheduled workflow has never fired. Six of seven stations report inside the boundary: Kaikondrahalli 40 good at the low end, Silk Board 102 moderate at the high, with Jayanagar 5th Block 99 a point under the threshold and BTM Layout 81, AECS C Block Begur 60, JP Nagar 7th phase 53. Hombegowda Nagar appears in the feed at 5.5 km but sits outside the boundary, so it is not counted",
+    "scope": "cities.html, data/city/bengaluru-south.json, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": "16:45 IST",
+      "paths": [
+        "cities.html"
+      ],
+      "min": 1
+    }
   }
 ]

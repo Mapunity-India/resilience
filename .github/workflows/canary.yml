@@ -1,0 +1,26 @@
+name: Schedule canary
+
+# Does GitHub fire scheduled workflows on this repository at all? This does
+# nothing but print the time. It exists only to answer that question, and should
+# be deleted once it has.
+#
+# If this runs on schedule, the problem is in air.yml. If it does not, schedules
+# are not running here and air must be driven another way.
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Say the time
+        run: |
+          echo "schedule fired at $(date -u '+%Y-%m-%d %H:%M UTC')"
+          echo "IST $(TZ=Asia/Kolkata date '+%H:%M')"
