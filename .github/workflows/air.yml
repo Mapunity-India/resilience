@@ -6,8 +6,10 @@ name: Air reading
 
 on:
   schedule:
-    # UTC. 02:00 = 07:30 IST, 07:00 = 12:30 IST, 13:00 = 18:30 IST
-    - cron: '0 2,7,13 * * *'
+    # UTC. 02:45 = 08:15 IST, 07:15 = 12:45 IST, 13:15 = 19:15 IST.
+    # A quarter past the agent's runs, so the two never commit at the same moment
+    # while this is being proved. Move to 02:00/07:00/13:00 once it has run.
+    - cron: '45 2,7,13 * * *'
   workflow_dispatch:
 
 permissions:
