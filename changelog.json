@@ -6871,5 +6871,19 @@
       ],
       "min": 1
     }
+  },
+  {
+    "id": "cities-chart-today-bar",
+    "date": "2026-12-11",
+    "change": "The historical data chart gains a thirteenth slot at the right: today's forecast high and low, drawn as a solid terracotta bar on the same temperature scale as the monthly band, with the two figures beside it and Today under the axis. Twelve months of normals say what December usually is; the bar says what today is, in the same frame. The right margin widens so the bar clears the temperature axis",
+    "scope": "cities.html, tools/build_city.py, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": ">Today</text>",
+      "paths": [
+        "cities.html"
+      ],
+      "min": 1
+    }
   }
 ]

@@ -547,8 +547,9 @@ function cityPage(c){
     var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     function yRain(v){ return base - (v / rainMax) * (base - top); }
     function yTemp(v){ return base - ((v - tLo) / (tHi - tLo)) * (base - top); }
-    var LM = 42, RM = 34, PW = W - LM - RM;
-    var slot = PW / 12;
+    var LM = 42, RM = 56, PW = W - LM - RM;   // right margin clears today's bar of the axis
+    // thirteen slots: the twelve months, then today
+    var slot = PW / 13;
     var bars = '', labels = '', tmaxPts = [], tminPts = [];
     cl.rain.forEach(function(v, i){
       var cx = LM + slot * i + slot / 2;
@@ -559,6 +560,23 @@ function cityPage(c){
       tmaxPts.push([cx, yTemp(cl.tmax[i])]);
       tminPts.push([cx, yTemp(cl.tmin[i])]);
     });
+    // today's own range, set against the months behind it
+    var today = (c.forecast && c.forecast.days && c.forecast.days[0]) || null;
+    var todayMark = '';
+    if (today && today.tmax != null && today.tmin != null){
+      var tx = LM + slot * 12 + slot / 2;
+      var yHi = yTemp(today.tmax), yLo = yTemp(today.tmin);
+      todayMark = '<rect x="' + (tx - 5).toFixed(1) + '" y="' + yHi.toFixed(1) + '" width="10" ' +
+                  'height="' + (yLo - yHi).toFixed(1) + '" rx="3" fill="#8a3f14"/>' +
+                  '<text x="' + tx.toFixed(1) + '" y="' + (yHi - 5).toFixed(1) + '" text-anchor="middle" ' +
+                  'font-family="JetBrains Mono, monospace" font-size="10.5" fill="#8a3f14">' +
+                  Math.round(today.tmax) + '&#176;</text>' +
+                  '<text x="' + tx.toFixed(1) + '" y="' + (yLo + 12).toFixed(1) + '" text-anchor="middle" ' +
+                  'font-family="JetBrains Mono, monospace" font-size="10.5" fill="#8a3f14">' +
+                  Math.round(today.tmin) + '&#176;</text>' +
+                  '<text x="' + tx.toFixed(1) + '" y="' + (base + 16) + '" text-anchor="middle" ' +
+                  'font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#8a3f14">Today</text>';
+    }
     var band = 'M' + tmaxPts.map(function(p){ return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L') +
                ' L' + tminPts.slice().reverse().map(function(p){ return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L') + ' Z';
     var line = 'M' + tmaxPts.map(function(p){ return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L');
@@ -625,6 +643,7 @@ function cityPage(c){
         '<path d="' + band + '" fill="#c25a12" fill-opacity=".15" stroke="none"/>' +
         '<path d="' + line + '" fill="none" stroke="#c25a12" stroke-width="2" stroke-linejoin="round"/>' +
         '<path d="' + lineLo + '" fill="none" stroke="#e0a06b" stroke-width="2" stroke-linejoin="round"/>' +
+        todayMark +
         bars + labels +
       '</svg></div>';
   }
