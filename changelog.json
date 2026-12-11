@@ -6972,7 +6972,8 @@
         "cities.html"
       ],
       "min": 1
-    }
+    },
+    "superseded_by": "cities-chart-clipped-to-year"
   },
   {
     "id": "cities-chart-clipped-to-year",
