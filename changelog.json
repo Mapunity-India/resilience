@@ -7045,5 +7045,19 @@
       ],
       "min": 1
     }
+  },
+  {
+    "id": "cities-plan-scroll-restored",
+    "date": "2026-12-11",
+    "change": "The Climate Action Plan cards scroll again. Their panes were set to flex:1 with min-height:0, but the tab group they sit in was a plain block, so the pane grew to its content inside a card fixed at 400 pixels and the card simply clipped it: no scrollbar, and the fade at the foot was left as the only sign there was more. The tab group is now a flex column that fills the card, so the pane is constrained and scrolls. Measured: the air card's pane is 305 pixels tall against 413 of content and scrolls; the water card 305 against 531",
+    "scope": "cities.html, tools/build_city.py, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": ".thrust .tabgroup{display:flex",
+      "paths": [
+        "cities.html"
+      ],
+      "min": 1
+    }
   }
 ]

@@ -178,6 +178,11 @@ td.h{font-weight:600;white-space:nowrap}
 .rulesband h2{margin:18px 0 12px}
 .rulesband .tabgroup{margin-bottom:14px}
 .tabgroup{margin-bottom:18px}
+/* the plan cards are a fixed 400 pixels tall: the tab group has to be a flex
+   column that fills the card, or the pane grows to its content and the card
+   clips it with no scrollbar */
+.thrust .tabgroup{display:flex;flex-direction:column;flex:1;min-height:0;margin-bottom:0}
+.thrust .pane{flex:1 1 auto;min-height:0}
 .tabgroup > .pane{padding-top:2px}
 .rule{border:1px solid var(--line);border-radius:10px;background:#fff;margin:0 0 12px;overflow:hidden}
 .rule__when{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 16px;
