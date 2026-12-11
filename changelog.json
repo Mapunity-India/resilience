@@ -7002,5 +7002,19 @@
       ],
       "min": 1
     }
+  },
+  {
+    "id": "cities-chart-range-black",
+    "date": "2026-12-11",
+    "change": "Today's range line in December is black instead of red, same two-pixel weight and same end strokes. Against the terracotta band and the blue bars it reads as a mark laid over the chart rather than as another series in the palette",
+    "scope": "cities.html, tools/build_city.py, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": "stroke=\"#14110e\"",
+      "paths": [
+        "cities.html"
+      ],
+      "min": 1
+    }
   }
 ]

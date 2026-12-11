@@ -585,7 +585,7 @@ function cityPage(c){
       var tx = LM + slot * slotOf(mIdx);
       var yTop = yTemp(today.tmax), yBot = yTemp(today.tmin);
       var cap = 4;   // half the width of the end strokes
-      var red = ' stroke="#b3261e" stroke-width="2" stroke-linecap="butt"';
+      var red = ' stroke="#14110e" stroke-width="2" stroke-linecap="butt"';
       todayMark =
         '<line x1="' + tx.toFixed(1) + '" y1="' + yTop.toFixed(1) +
           '" x2="' + tx.toFixed(1) + '" y2="' + yBot.toFixed(1) + '"' + red + '/>' +
