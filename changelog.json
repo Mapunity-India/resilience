@@ -6827,7 +6827,8 @@
         "cities.html"
       ],
       "min": 1
-    }
+    },
+    "superseded_by": "cities-triggers-20261211-0730"
   },
   {
     "id": "cities-reservoir-two-decimals",
@@ -6837,6 +6838,20 @@
     "check": {
       "type": "contains",
       "pattern": "toFixed(2) + '</span>'",
+      "paths": [
+        "cities.html"
+      ],
+      "min": 1
+    }
+  },
+  {
+    "id": "cities-triggers-20261211-0730",
+    "date": "2026-12-11",
+    "change": "Bengaluru South daily readings refreshed for 11 December. Rain: IMD's district summary dated 10 December gives Bengaluru Urban 0.0 mm in the 24 hours to 10 December against a normal of 0.2 mm, and 123.2 mm for the season from 1 October against 201.1, a departure of -39 per cent, so the rainfall trigger stays off. Reservoirs: KWRIS answered and puts Cauvery live storage at 23.697 of 104.551 TMC, 22.7 per cent, on its 11 December reading, below the 30 per cent threshold and with no rain forecast over the three days shown, so water security stays on; the Tamil Nadu per-dam portal answered this time, so KRS, Kabini, Harangi and Hemavathi carry 11 December figures of their own: KRS 88.84 ft and 15.258 TMC with 641 cusecs in and 1017 out, Kabini 49.22 ft and 10.831 TMC, Harangi 105.65 ft and 3.714 TMC, Hemavathi 90.76 ft and 17.295 TMC. Heat stays off, out of season, with the forecast maximum at 29.5 C. Air is read by the script: three stations inside the corporation reporting, Silk Board the worst at 108 moderate, so air quality stays on. The feed was asked for eight stations rather than twelve because the fetch tool truncates a longer body; every station inside the boundary is within the nearest eight, the furthest of them BTM Layout at 2.7 km. Forecast from Open-Meteo at 12.97, 77.59: no rain on 11, 12 and 13 December, maxima 29.5, 29.7 and 30.9 C. The fingerprint is the reservoir note's sentence on the Tamil Nadu portal, which the page embeds with the city data.",
+    "scope": "data/city/bengaluru-south.json, cities.html, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": "from the Tamil Nadu reservoir portal",
       "paths": [
         "cities.html"
       ],

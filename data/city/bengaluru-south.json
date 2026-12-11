@@ -595,28 +595,28 @@
     "caption": "The corporation outline, and the 28 places that held water in February 2017 and no longer do."
   },
   "status": {
-    "as_of": "11 Dec 2026, 05:17 IST",
-    "source": "IMD Bengaluru district rainfall summary for 9 Dec 2026; KWRIS basin storage of 10 Dec 2026; per-dam figures of 8 Dec 2026 from the Tamil Nadu reservoir portal, which did not answer on this run; air quality left as read on 9 Dec 2026 at 19:45 IST; forecast from Open-Meteo, 10 Dec 2026; air quality from Mugilu, read 11 Dec 2026, 03:45 IST",
+    "as_of": "11 Dec 2026, 07:34 IST",
+    "source": "IMD Bengaluru district rainfall summary for 10 Dec 2026; KWRIS basin storage of 11 Dec 2026; per-dam figures of 11 Dec 2026 from the Tamil Nadu reservoir portal; forecast from Open-Meteo, 11 Dec 2026; air quality from Mugilu, read 11 Dec 2026, 05:45 IST",
     "triggers": [
       {
         "id": "rainfall",
         "state": "off",
-        "evidence": "0.0 mm in the 24 hours to 9 Dec, against a normal of 0.4 mm. The season from 1 Oct to 9 Dec stands at 123.2 mm against 200.9, a departure of -39 per cent. No level reached."
+        "evidence": "0.0 mm in the 24 hours to 10 Dec, against a normal of 0.2 mm. The season from 1 Oct to 10 Dec stands at 123.2 mm against 201.1, a departure of -39 per cent. No level reached."
       },
       {
         "id": "heat-wave",
         "state": "off",
-        "evidence": "Out of season: the heat window closed on 31 May. The forecast maximum today is 29.3 C."
+        "evidence": "Out of season: the heat window closed on 31 May. The forecast maximum today is 29.5 C."
       },
       {
         "id": "water-security",
         "state": "on",
-        "evidence": "Cauvery live storage 23.75 of 104.55 TMC, 22.7 per cent, on the 10 Dec basin reading from KWRIS. Below the 30 per cent threshold, with no rain forecast over the three days shown. The four dams keep their 8 Dec figures, as the Tamil Nadu portal did not answer."
+        "evidence": "Cauvery live storage 23.70 of 104.55 TMC, 22.7 per cent, on the 11 Dec basin reading from KWRIS. Below the 30 per cent threshold, with no rain forecast over the three days shown. The four dams' readings are of 11 Dec, from the Tamil Nadu reservoir portal."
       },
       {
         "id": "air-quality",
         "state": "on",
-        "evidence": "Worst of the 3 stations reporting inside the corporation: Silk Board, AQI 105, moderate, at 03:45."
+        "evidence": "Worst of the 3 stations reporting inside the corporation: Silk Board, AQI 108, moderate, at 05:45."
       }
     ]
   },
@@ -1028,92 +1028,92 @@
       },
       {
         "name": "NE monsoon",
-        "period": "1 Oct to 9 Dec 2026",
+        "period": "1 Oct to 10 Dec 2026",
         "actual": 123.2,
-        "normal": 200.9,
-        "basis": "Bengaluru Urban district, IMD, to 9 Dec"
+        "normal": 201.1,
+        "basis": "Bengaluru Urban district, IMD, to 10 Dec"
       }
     ]
   },
   "reservoirs": {
     "basin": "Cauvery",
-    "as_of": "10 Dec 2026",
-    "live_tmc": 23.754,
+    "as_of": "11 Dec 2026",
+    "live_tmc": 23.697,
     "capacity_tmc": 104.551,
     "percent": 22.7,
     "dams": [
       {
         "name": "KRS",
-        "inflow": 637,
-        "outflow": 4296,
-        "level_ft": 89.86,
+        "inflow": 641,
+        "outflow": 1017,
+        "level_ft": 88.84,
         "full_ft": 124.8,
-        "as_of": "8 Dec 2026",
-        "storage_tmc": 15.854,
-        "storage_mcft": 15854
+        "as_of": "11 Dec 2026",
+        "storage_tmc": 15.258,
+        "storage_mcft": 15258
       },
       {
         "name": "Kabini",
-        "inflow": 225,
-        "outflow": 1096,
-        "level_ft": 49.35,
+        "inflow": 199,
+        "outflow": 250,
+        "level_ft": 49.22,
         "full_ft": 65.0,
-        "as_of": "8 Dec 2026",
-        "storage_tmc": 10.892,
-        "storage_mcft": 10892
+        "as_of": "11 Dec 2026",
+        "storage_tmc": 10.831,
+        "storage_mcft": 10831
       },
       {
         "name": "Harangi",
-        "inflow": 142,
-        "outflow": 900,
-        "level_ft": 105.45,
+        "inflow": 272,
+        "outflow": 200,
+        "level_ft": 105.65,
         "full_ft": 129.0,
-        "as_of": "8 Dec 2026",
-        "storage_tmc": 3.694,
-        "storage_mcft": 3694
+        "as_of": "11 Dec 2026",
+        "storage_tmc": 3.714,
+        "storage_mcft": 3714
       },
       {
         "name": "Hemavathi",
-        "inflow": 58,
-        "outflow": 330,
-        "level_ft": 90.96,
+        "inflow": 38,
+        "outflow": 310,
+        "level_ft": 90.76,
         "full_ft": 117.0,
-        "as_of": "8 Dec 2026",
-        "storage_tmc": 17.407,
-        "storage_mcft": 17407
+        "as_of": "11 Dec 2026",
+        "storage_tmc": 17.295,
+        "storage_mcft": 17295
       }
     ],
-    "note": "The basin figure is live storage. It is refreshed from KWRIS on 10 Dec 2026. The four dams' own readings are of 8 Dec 2026 and are not refreshed on this run: the Tamil Nadu portal did not answer from the sandbox, so the per-dam figures keep their own date rather than being presented as current.",
+    "note": "The basin figure is live storage. It is refreshed from KWRIS on 11 Dec 2026. The four dams' readings are of 11 Dec 2026, from the Tamil Nadu reservoir portal.",
     "source_basin": "KWRIS, Water Resources Department",
     "source_dams": "Tamil Nadu reservoir portal",
-    "dams_as_of": "8 Dec 2026"
+    "dams_as_of": "11 Dec 2026"
   },
   "forecast": {
     "source": "Open-Meteo model",
-    "as_of": "10 Dec 2026",
+    "as_of": "11 Dec 2026",
     "days": [
-      {
-        "d": "10 Dec",
-        "rain": 0.0,
-        "tmax": 29.3,
-        "tmin": 15.8
-      },
       {
         "d": "11 Dec",
         "rain": 0.0,
-        "tmax": 29.4,
-        "tmin": 16.4
+        "tmax": 29.5,
+        "tmin": 16.7
       },
       {
         "d": "12 Dec",
         "rain": 0.0,
-        "tmax": 30.3,
-        "tmin": 15.2
+        "tmax": 29.7,
+        "tmin": 15.9
+      },
+      {
+        "d": "13 Dec",
+        "rain": 0.0,
+        "tmax": 30.9,
+        "tmin": 15.8
       }
     ]
   },
   "air": {
-    "as_of": "11 Dec 2026, 03:45 IST",
+    "as_of": "11 Dec 2026, 05:45 IST",
     "source": "Mugilu, via the OAQ broker; station readings of 17:45 IST on 10 Dec 2026 on CPCB and Airnet",
     "roster": "the seven stations inside the corporation boundary, from data/bscc-boundary.geojson, kept by tools/inside_boundary.py",
     "stations": [
@@ -1122,20 +1122,20 @@
         "net": "CPCB",
         "lat": 12.917348,
         "lon": 77.622813,
-        "aqi": 105,
+        "aqi": 108,
         "band": "moderate",
         "pm25": 61,
-        "pm10": 101
+        "pm10": 121
       },
       {
         "name": "Jayanagar 5th Block",
         "net": "CPCB",
         "lat": 12.920984,
         "lon": 77.584908,
-        "aqi": 99,
+        "aqi": 100,
         "band": "satisfactory",
-        "pm25": 59,
-        "pm10": 74
+        "pm25": 64,
+        "pm10": 85
       },
       {
         "name": "BTM Layout",
@@ -1144,19 +1144,19 @@
         "lon": 77.5950804,
         "aqi": 77,
         "band": "satisfactory",
-        "pm25": 36.35,
-        "pm10": 85.48
+        "pm25": 36.02,
+        "pm10": 82.86
       }
     ],
     "worst": {
       "name": "Silk Board",
-      "aqi": 105,
+      "aqi": 108,
       "band": "moderate"
     },
     "note": "The seven stations whose coordinates fall inside the corporation boundary. Kept by tools/inside_boundary.py. Six reported at this evening read: Silk Board 101 moderate, Jayanagar 5th Block 97 satisfactory, BTM Layout 81, AECS C Block Begur 63, JP Nagar 7th phase 51 and Kaikondrahalli 41 good, so the range is 41 to 101 and Silk Board alone sits above the 100 rung on the 24-hour average, by a single point, which is what keeps air quality on. The latest hour runs over the average at Silk Board, 104 against 101, and at AECS C Block Begur, 110 against 63, and under it at Jayanagar 5th Block, 92 against 97, BTM Layout, 65 against 81, and JP Nagar 7th phase, 36 against 51. Kaikondrahalli carries the latest hour only and is named as such. JP Nagar 7th phase reports PM2.5 without PM10. JP Nagar 2nd phase was in the feed with no reading and carries no figure. Silent stations are named, never given an old figure.",
     "range": [
       77,
-      105
+      108
     ]
   }
 }
