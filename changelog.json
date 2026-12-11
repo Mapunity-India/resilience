@@ -6929,7 +6929,8 @@
         "cities.html"
       ],
       "min": 1
-    }
+    },
+    "superseded_by": "cities-chart-no-flat-ends"
   },
   {
     "id": "cities-chart-dec-to-jan",
