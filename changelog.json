@@ -6988,5 +6988,19 @@
       ],
       "min": 1
     }
+  },
+  {
+    "id": "cities-chart-labels-in-year",
+    "date": "2026-12-11",
+    "change": "The month labels now name only the months the axis shows. The December at the left and the January at the right are gone, since both slots sit outside the clipped year and their labels pointed at space. Twelve labels remain, January to December, each over its own bar. Counted in the render: 12",
+    "scope": "cities.html, tools/build_city.py, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": "i > 0 && i < order.length - 1",
+      "paths": [
+        "cities.html"
+      ],
+      "min": 1
+    }
   }
 ]

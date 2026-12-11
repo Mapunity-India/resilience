@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- cities | built 2026-12-11 08:44 IST -->
+<!-- cities | built 2026-12-11 08:48 IST -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -549,8 +549,12 @@ function cityPage(c){
         bars += '<rect x="' + (cx - bw/2).toFixed(1) + '" y="' + yRain(cl.rain[m]).toFixed(1) + '" width="' + bw +
                 '" height="' + (base - yRain(cl.rain[m])).toFixed(1) + '" rx="2" fill="#8ab6d8"/>';
       }
-      labels += '<text x="' + cx.toFixed(1) + '" y="' + (base + 16) + '" text-anchor="middle" ' +
-                'font-family="JetBrains Mono, monospace" font-size="11.5" fill="#2b2721">' + months[m] + '</text>';
+      // the December and January points sit outside the clipped year, so their
+      // labels would name a slot the axis no longer shows
+      if (i > 0 && i < order.length - 1){
+        labels += '<text x="' + cx.toFixed(1) + '" y="' + (base + 16) + '" text-anchor="middle" ' +
+                  'font-family="JetBrains Mono, monospace" font-size="11.5" fill="#2b2721">' + months[m] + '</text>';
+      }
       tmaxPts.push([cx, yTemp(cl.tmax[m])]);
       tminPts.push([cx, yTemp(cl.tmin[m])]);
     });
