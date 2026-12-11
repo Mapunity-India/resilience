@@ -6982,7 +6982,7 @@
     "scope": "cities.html, tools/build_city.py, changelog.json",
     "check": {
       "type": "contains",
-      "pattern": "clipPath id=\\\"yr\\\"",
+      "pattern": "clipPath id=\"yr\"",
       "paths": [
         "cities.html"
       ],
