@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- cities | built 2026-12-11 08:49 IST -->
+<!-- cities | built 2026-12-11 08:54 IST -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -562,11 +562,16 @@ function cityPage(c){
     var today = (c.forecast && c.forecast.days && c.forecast.days[0]) || null;
     var todayMark = '';
     if (today && today.tmax != null && today.tmin != null){
-      var mNow = (today.d || '').split(' ')[1];
+      var parts = (today.d || '').split(' ');
+      var dayNow = parseInt(parts[0], 10), mNow = parts[1];
       var mIdx = months.indexOf(mNow);
       if (mIdx < 0) mIdx = 11;
       var slotOf = function(m){ return m === 11 ? 12 : (m === 0 ? 1 : m + 1); };
-      var tx = LM + slot * slotOf(mIdx);
+      // place it at the day, not the middle of the month: a slot runs from the 1st
+      // to the last day, and its point sits at the centre
+      var mLen = [31,28,31,30,31,30,31,31,30,31,30,31][mIdx];
+      var frac = (dayNow >= 1 && dayNow <= mLen) ? (dayNow - 0.5) / mLen : 0.5;
+      var tx = LM + slot * (slotOf(mIdx) - 0.5 + frac);
       var yTop = yTemp(today.tmax), yBot = yTemp(today.tmin);
       var cap = 4;   // half the width of the end strokes
       var red = ' stroke="#14110e" stroke-width="2" stroke-linecap="butt"';

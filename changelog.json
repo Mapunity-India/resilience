@@ -7015,6 +7015,21 @@
         "cities.html"
       ],
       "min": 1
+    },
+    "superseded_by": "cities-chart-range-at-day"
+  },
+  {
+    "id": "cities-chart-range-at-day",
+    "date": "2026-12-11",
+    "change": "Today's range line sits at the day of the month, not the middle of it. A slot runs from the first of the month to the last, so its centre is the fifteenth; on the eleventh the line now sits a little left of centre, about six pixels at this width. Measured in the render, the shaft is at 697 pixels where it stood at 703. It still reads as inside December",
+    "scope": "cities.html, tools/build_city.py, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": "var frac = (dayNow",
+      "paths": [
+        "cities.html"
+      ],
+      "min": 1
     }
   }
 ]
