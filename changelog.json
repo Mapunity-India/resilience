@@ -6973,5 +6973,19 @@
       ],
       "min": 1
     }
+  },
+  {
+    "id": "cities-chart-clipped-to-year",
+    "date": "2026-12-11",
+    "change": "The plot is clipped to 1 January to 31 December while the data still runs from December to the January after it. The December and January points that close the cycle now sit just outside the frame, so the segments joining them are cut at the edge and the turn between the two months shows as a partial rise and fall rather than as a drawn end. Nothing in the curve changed; a clipPath hides the half month either side. The month labels stay outside the clip, so Dec and Jan still name what the cut segments belong to",
+    "scope": "cities.html, tools/build_city.py, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": "clipPath id=\\\"yr\\\"",
+      "paths": [
+        "cities.html"
+      ],
+      "min": 1
+    }
   }
 ]

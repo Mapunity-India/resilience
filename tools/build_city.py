@@ -658,11 +658,19 @@ function cityPage(c){
       '</div>' +
       '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Monthly rainfall and temperature normals">' +
         grid + tAxis +
-        '<path d="' + band + '" fill="#c25a12" fill-opacity=".15" stroke="none"/>' +
-        '<path d="' + line + '" fill="none" stroke="#c25a12" stroke-width="2" stroke-linejoin="round"/>' +
-        '<path d="' + lineLo + '" fill="none" stroke="#e0a06b" stroke-width="2" stroke-linejoin="round"/>' +
-        todayMark +
-        bars + labels +
+        // the axis runs 1 January to 31 December: the December and January points
+        // that close the cycle sit just outside it, so their joining segments show
+        // cut at the frame, which is how the turn between them should read
+        '<defs><clipPath id="yr"><rect x="' + (LM + slot * 0.5).toFixed(1) +
+          '" y="0" width="' + (slot * 12).toFixed(1) + '" height="' + H + '"/></clipPath></defs>' +
+        '<g clip-path="url(#yr)">' +
+          '<path d="' + band + '" fill="#c25a12" fill-opacity=".15" stroke="none"/>' +
+          '<path d="' + line + '" fill="none" stroke="#c25a12" stroke-width="2" stroke-linejoin="round"/>' +
+          '<path d="' + lineLo + '" fill="none" stroke="#e0a06b" stroke-width="2" stroke-linejoin="round"/>' +
+          todayMark +
+          bars +
+        '</g>' +
+        labels +
       '</svg></div>';
   }
 
