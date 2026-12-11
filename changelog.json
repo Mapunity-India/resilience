@@ -6958,5 +6958,19 @@
       ],
       "min": 1
     }
+  },
+  {
+    "id": "cities-chart-no-flat-ends",
+    "date": "2026-12-11",
+    "change": "The band starts at mid-December and ends at mid-January thirteen months later, with the first and last points on the plot edges. It had been carried flat to both edges, which drew a horizontal run at each end: the same fault as before in a new place. Fourteen points now span the width at equal spacing, so the curve turns at its first and last month instead of running straight into the frame",
+    "scope": "cities.html, tools/build_city.py, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": "var slot = PW / (order.length - 1)",
+      "paths": [
+        "cities.html"
+      ],
+      "min": 1
+    }
   }
 ]
