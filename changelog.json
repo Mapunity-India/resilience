@@ -6885,6 +6885,21 @@
         "cities.html"
       ],
       "min": 1
+    },
+    "superseded_by": "cities-chart-today-line"
+  },
+  {
+    "id": "cities-chart-today-line",
+    "date": "2026-12-11",
+    "change": "Today's range is a thin red line inside December rather than a bar beside it. It runs from the forecast low to the forecast high on the temperature scale, 17 to 30 degrees today, with no label and no padding: two pixels wide, square ends, drawn over the band. The thirteenth slot is gone and the months have their width back. Measured in the render, the line sits at 722 to 723 pixels, December's bar centred on 722.5",
+    "scope": "cities.html, tools/build_city.py, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": "stroke=\"#b3261e\"",
+      "paths": [
+        "cities.html"
+      ],
+      "min": 1
     }
   }
 ]

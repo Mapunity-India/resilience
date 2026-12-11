@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- cities | built 2026-12-11 07:56 IST -->
+<!-- cities | built 2026-12-11 08:02 IST -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -531,9 +531,8 @@ function cityPage(c){
     var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     function yRain(v){ return base - (v / rainMax) * (base - top); }
     function yTemp(v){ return base - ((v - tLo) / (tHi - tLo)) * (base - top); }
-    var LM = 42, RM = 56, PW = W - LM - RM;   // right margin clears today's bar of the axis
-    // thirteen slots: the twelve months, then today
-    var slot = PW / 13;
+    var LM = 42, RM = 34, PW = W - LM - RM;
+    var slot = PW / 12;
     var bars = '', labels = '', tmaxPts = [], tminPts = [];
     cl.rain.forEach(function(v, i){
       var cx = LM + slot * i + slot / 2;
@@ -544,22 +543,14 @@ function cityPage(c){
       tmaxPts.push([cx, yTemp(cl.tmax[i])]);
       tminPts.push([cx, yTemp(cl.tmin[i])]);
     });
-    // today's own range, set against the months behind it
+    // today's range, drawn inside December: a thin red line, no label, no padding
     var today = (c.forecast && c.forecast.days && c.forecast.days[0]) || null;
     var todayMark = '';
     if (today && today.tmax != null && today.tmin != null){
-      var tx = LM + slot * 12 + slot / 2;
-      var yHi = yTemp(today.tmax), yLo = yTemp(today.tmin);
-      todayMark = '<rect x="' + (tx - 5).toFixed(1) + '" y="' + yHi.toFixed(1) + '" width="10" ' +
-                  'height="' + (yLo - yHi).toFixed(1) + '" rx="3" fill="#8a3f14"/>' +
-                  '<text x="' + tx.toFixed(1) + '" y="' + (yHi - 5).toFixed(1) + '" text-anchor="middle" ' +
-                  'font-family="JetBrains Mono, monospace" font-size="10.5" fill="#8a3f14">' +
-                  Math.round(today.tmax) + '&#176;</text>' +
-                  '<text x="' + tx.toFixed(1) + '" y="' + (yLo + 12).toFixed(1) + '" text-anchor="middle" ' +
-                  'font-family="JetBrains Mono, monospace" font-size="10.5" fill="#8a3f14">' +
-                  Math.round(today.tmin) + '&#176;</text>' +
-                  '<text x="' + tx.toFixed(1) + '" y="' + (base + 16) + '" text-anchor="middle" ' +
-                  'font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#8a3f14">Today</text>';
+      var tx = LM + slot * 11 + slot / 2;
+      todayMark = '<line x1="' + tx.toFixed(1) + '" y1="' + yTemp(today.tmax).toFixed(1) +
+                  '" x2="' + tx.toFixed(1) + '" y2="' + yTemp(today.tmin).toFixed(1) +
+                  '" stroke="#b3261e" stroke-width="2" stroke-linecap="butt"/>';
     }
     var band = 'M' + tmaxPts.map(function(p){ return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L') +
                ' L' + tminPts.slice().reverse().map(function(p){ return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L') + ' Z';
