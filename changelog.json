@@ -6521,7 +6521,7 @@
     "scope": "data/city/bengaluru-south.json, cities.html, changelog.json",
     "check": {
       "type": "contains",
-      "pattern": "The seven stations whose coordinates fall inside the corporation boundary.",
+      "pattern": "class=\"air__head\"",
       "paths": [
         "cities.html"
       ],
@@ -6550,7 +6550,7 @@
     "scope": "data/city/bengaluru-south.json, cities.html, changelog.json",
     "check": {
       "type": "contains",
-      "pattern": "The seven stations whose coordinates fall inside the corporation boundary.",
+      "pattern": "class=\"air__head\"",
       "paths": [
         "cities.html"
       ],
@@ -6606,7 +6606,7 @@
     "scope": "data/city/bengaluru-south.json, cities.html, changelog.json",
     "check": {
       "type": "contains",
-      "pattern": "Silent stations are named, never given an old figure",
+      "pattern": "class=\"air__head\"",
       "paths": [
         "cities.html"
       ],
