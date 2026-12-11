@@ -6916,5 +6916,19 @@
       ],
       "min": 1
     }
+  },
+  {
+    "id": "cities-chart-band-edges",
+    "date": "2026-12-11",
+    "change": "The temperature band runs the width of the year instead of the twelve month centres. It began at January's midpoint and ended at December's, which drew a shape from 15 Jan to 15 Dec and left both ends looking cut off. January's values now carry back to the left edge and December's out to the right edge, so the band reads 1 Jan to 31 Dec. The twelve monthly values are unchanged and still joined in straight lines",
+    "scope": "cities.html, tools/build_city.py, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": "var edgeHi",
+      "paths": [
+        "cities.html"
+      ],
+      "min": 1
+    }
   }
 ]
