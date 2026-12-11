@@ -6857,5 +6857,19 @@
       ],
       "min": 1
     }
+  },
+  {
+    "id": "cities-air-roster-survives-thin-feed",
+    "date": "2026-12-11",
+    "change": "tools/air_update.py no longer shrinks the roster when a feed is thin. It had been replacing the station list with whatever the feed carried, so a run whose feed held only the three CPCB stations silently deleted the four Airnet ones: on 10 Dec at 23:47 the card fell from seven stations to three and stayed there, and the range was computed from the survivors. A station missing from the feed now stays in the list marked not reporting, and the note is rebuilt each read instead of describing an older one. The four are restored, and the 06:45 read has five of seven reporting, 50 to 108",
+    "scope": "cities.html, data/city/bengaluru-south.json, tools/air_update.py, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": "Silent and given no figure",
+      "paths": [
+        "cities.html"
+      ],
+      "min": 1
+    }
   }
 ]

@@ -56,14 +56,25 @@ def main():
     with open(path, encoding='utf-8') as fh:
         city = json.load(fh)
 
-    known = {normalise(s['name']): s for s in city['air']['stations']}
-    rows, stamps = [], []
+    known = {normalise(s['name']): dict(s) for s in city['air']['stations']}
+    seen, stamps = set(), []
+
+    def blank(row):
+        # a station that is in the roster but not in this feed has not been
+        # measured, so it carries no figure. It is not dropped: a sensor that
+        # disappears from the list looks like it never existed.
+        row['aqi'] = None
+        row['band'] = 'not reporting'
+        row['pm25'] = None
+        row['pm10'] = None
+        return row
+
     for st in stations:
         lat, lon = st.get('lat'), st.get('lon')
         if lat is None or lon is None or not inside(lat, lon):
             continue
         key = normalise(st.get('name', ''))
-        row = dict(known.get(key, {'name': st.get('name'), 'net': (st.get('provider') or '').upper()}))
+        row = known.get(key) or {'name': st.get('name'), 'net': (st.get('provider') or '').upper()}
         row['name'] = row.get('name') or st.get('name')
         row['net'] = row.get('net') or (st.get('provider') or '').upper()
         row['lat'], row['lon'] = lat, lon
@@ -72,9 +83,17 @@ def main():
         pol = st.get('pollutants') or {}
         row['pm25'] = pol.get('pm25')
         row['pm10'] = pol.get('pm10')
-        rows.append(row)
+        known[key] = row
+        seen.add(key)
         if st.get('ts'):
             stamps.append(st['ts'])
+
+    # everything in the roster that this feed did not mention
+    for key, row in known.items():
+        if key not in seen:
+            blank(row)
+
+    rows = list(known.values())
 
     if not rows:
         sys.exit('no station in the feed is inside the boundary')
@@ -104,6 +123,14 @@ def main():
     if 'air quality from Mugilu' not in src:
         src = (src.rstrip('. ') + '; ' if src else '') + 'air quality from Mugilu, read %s' % as_of
     city['status']['source'] = src
+
+    # the note has to describe this read, not the one before it
+    silent = [r['name'] for r in rows if r['aqi'] is None]
+    note = ('The %d stations whose coordinates fall inside the corporation boundary, '
+            'kept by tools/inside_boundary.py. %d reported at this read.' % (len(rows), len(readings)))
+    if silent:
+        note += ' Silent and given no figure: %s.' % ', '.join(silent)
+    city['air']['note'] = note
 
     on = worst['aqi'] > 100
     for trig in city['status']['triggers']:
