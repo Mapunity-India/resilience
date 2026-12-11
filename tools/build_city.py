@@ -293,7 +293,17 @@ td.h{font-weight:600;white-space:nowrap}
 .res__src{font-family:var(--mono);font-size:10.5px;letter-spacing:.4px;color:var(--muted);opacity:.94;
  margin:auto 0 0;padding:8px 0 4px;border-top:1px solid #ece5d8;line-height:1.5}
 .res__f{font-family:var(--mono);font-size:10px;color:var(--muted);opacity:.96;white-space:nowrap}
-@media (max-width:900px){.firstrow{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .firstrow{grid-template-columns:1fr;grid-template-rows:none}
+  /* the explicit column 2 placements would make an implicit second column and
+     squeeze the cards into half the width */
+  .firstrow .climate,.firstrow .rightcol,.firstrow .seasoncard,.firstrow .res{grid-column:1;grid-row:auto}
+  .air{max-height:none !important}
+}
+@media (max-width:560px){
+  .statusbar{grid-template-columns:1fr;gap:8px}
+  .statusbar__when{justify-self:start}
+}
 .climate svg{width:100%;height:auto;display:block;margin-top:30px}
 .climate__head{display:flex;align-items:baseline;
  margin:-14px -18px 8px;padding:9.5px 18px;
@@ -346,6 +356,16 @@ td.h{font-weight:600;white-space:nowrap}
 .pick span{font-size:12.5px;color:var(--muted)}
 footer{margin:38px 0 40px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
 @media (max-width:820px){.measured{grid-template-columns:1fr}th,td{padding:9px 10px;font-size:12.5px}}
+.publine{margin:18px 0 0;padding-top:10px;border-top:1px solid var(--line);
+ font-family:var(--mono);font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;
+ color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* embed mode: the page fills the frame, with no header and no outer padding.
+   The header stays in the file so the archival snapshot keeps its structure */
+body.embed{margin:0;background:var(--paper)}
+body.embed .wrap{max-width:none;padding:0;margin:0}
+body.embed .header{display:none !important}   /* the hero rules carry !important */
+body.embed .footrule{margin:0}
+body.embed .publine{margin:0;padding:8px 14px 10px;background:var(--paper)}
 </style>
 </head>
 <body>
@@ -360,6 +380,7 @@ footer{margin:38px 0 40px;padding-top:16px;border-top:1px solid var(--line);font
   </header>
 
   <div id="view"></div>
+  <div class="publine"><span>Published by Mapunity</span><span>Bengaluru South City Corporation</span></div>
   <div class="footrule" aria-hidden="true"></div>
 
 </div>
@@ -800,6 +821,40 @@ document.addEventListener('click', function(ev){
 });
 render();
 markScroll();
+
+// Embed mode. ?embed=1 hides the header and the outer padding so the page fills
+// a frame edge to edge, and reports its height to the parent, which sizes the
+// iframe from it. Nothing else changes: the same markup and the same data serve
+// both the standalone page and the frame, and the header stays in the file.
+(function(){
+  var embed = /[?&]embed=1\b/.test(location.search);
+  if (embed) document.body.classList.add('embed');
+  if (window.parent === window) return;   // not framed: nothing to report to
+
+  var last = -1;
+  function report(){
+    var h = Math.max(document.documentElement.scrollHeight,
+                     document.body ? document.body.scrollHeight : 0);
+    if (h === last) return;
+    last = h;
+    parent.postMessage({ source: 'resilience', type: 'height', height: h }, '*');
+  }
+  function soon(){ report(); setTimeout(report, 60); setTimeout(report, 250); }
+
+  window.addEventListener('load', soon);
+  window.addEventListener('resize', soon);
+  if (window.ResizeObserver){
+    new ResizeObserver(report).observe(document.documentElement);
+  }
+  // a tab switch or a redraw changes the height without a resize
+  if (window.MutationObserver){
+    new MutationObserver(report).observe(document.body, {
+      childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style']
+    });
+  }
+  document.addEventListener('click', function(){ setTimeout(report, 40); }, true);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(soon);
+})();
 
 // The air list may not decide the height of the row it sits in. It is given the
 // room the chart card beside it leaves: the chart sets the row, the forecast

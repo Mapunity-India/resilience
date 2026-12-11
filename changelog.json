@@ -7031,5 +7031,19 @@
       ],
       "min": 1
     }
+  },
+  {
+    "id": "cities-embed-mode",
+    "date": "2026-12-11",
+    "change": "The page can be framed. ?embed=1 hides the header and collapses the wrap padding and max-width so it fills a frame edge to edge, and reports its height to the parent with postMessage on load, on resize, and on any change to the DOM, so a tab switch or a redraw moves the frame with it. Nothing else changes: the same markup, data and scripts serve both modes, and the header stays in the file so the archival snapshot keeps its structure. _headers keeps its Cache-Control and gains no X-Frame-Options. A quiet line naming Mapunity as publisher sits inside the body, so it survives the embed. Two narrow-width faults surfaced in the 380-pixel test and are fixed: the status bar did not stack below 560 pixels, and the explicit column placements left an implicit second column below 900",
+    "scope": "cities.html, tools/build_city.py, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": "type: 'height'",
+      "paths": [
+        "cities.html"
+      ],
+      "min": 1
+    }
   }
 ]
