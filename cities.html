@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- cities | built 2026-12-11 08:02 IST -->
+<!-- cities | built 2026-12-11 08:23 IST -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -548,9 +548,16 @@ function cityPage(c){
     var todayMark = '';
     if (today && today.tmax != null && today.tmin != null){
       var tx = LM + slot * 11 + slot / 2;
-      todayMark = '<line x1="' + tx.toFixed(1) + '" y1="' + yTemp(today.tmax).toFixed(1) +
-                  '" x2="' + tx.toFixed(1) + '" y2="' + yTemp(today.tmin).toFixed(1) +
-                  '" stroke="#b3261e" stroke-width="2" stroke-linecap="butt"/>';
+      var yTop = yTemp(today.tmax), yBot = yTemp(today.tmin);
+      var cap = 4;   // half the width of the end strokes
+      var red = ' stroke="#b3261e" stroke-width="2" stroke-linecap="butt"';
+      todayMark =
+        '<line x1="' + tx.toFixed(1) + '" y1="' + yTop.toFixed(1) +
+          '" x2="' + tx.toFixed(1) + '" y2="' + yBot.toFixed(1) + '"' + red + '/>' +
+        '<line x1="' + (tx - cap).toFixed(1) + '" y1="' + yTop.toFixed(1) +
+          '" x2="' + (tx + cap).toFixed(1) + '" y2="' + yTop.toFixed(1) + '"' + red + '/>' +
+        '<line x1="' + (tx - cap).toFixed(1) + '" y1="' + yBot.toFixed(1) +
+          '" x2="' + (tx + cap).toFixed(1) + '" y2="' + yBot.toFixed(1) + '"' + red + '/>';
     }
     var band = 'M' + tmaxPts.map(function(p){ return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L') +
                ' L' + tminPts.slice().reverse().map(function(p){ return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L') + ' Z';

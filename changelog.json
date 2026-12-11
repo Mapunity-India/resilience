@@ -6900,6 +6900,21 @@
         "cities.html"
       ],
       "min": 1
+    },
+    "superseded_by": "cities-chart-today-caps"
+  },
+  {
+    "id": "cities-chart-today-caps",
+    "date": "2026-12-11",
+    "change": "The red line in December gains a short stroke across each end, four pixels either side of it and the same weight, so it reads as a range from the low to the high rather than as a single mark at some temperature. No label, no padding, same red",
+    "scope": "cities.html, tools/build_city.py, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": "var cap = 4;",
+      "paths": [
+        "cities.html"
+      ],
+      "min": 1
     }
   }
 ]
