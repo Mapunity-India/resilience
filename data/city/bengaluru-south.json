@@ -595,8 +595,8 @@
     "caption": "The corporation outline, and the 28 places that held water in February 2017 and no longer do."
   },
   "status": {
-    "as_of": "11 Dec 2026, 07:49 IST",
-    "source": "IMD Bengaluru district rainfall summary for 10 Dec 2026; KWRIS basin storage of 11 Dec 2026; per-dam figures of 11 Dec 2026 from the Tamil Nadu reservoir portal; forecast from Open-Meteo, 11 Dec 2026; air quality from Mugilu, read 11 Dec 2026, 06:45 IST",
+    "as_of": "11 Dec 2026, 12:39 IST",
+    "source": "IMD Bengaluru district rainfall summary for 10 Dec 2026; KWRIS basin storage of 11 Dec 2026; per-dam figures of 11 Dec 2026 from the Tamil Nadu reservoir portal; forecast from Open-Meteo, 11 Dec 2026; air quality from Mugilu, read 11 Dec 2026, 11:45 IST",
     "triggers": [
       {
         "id": "rainfall",
@@ -616,7 +616,7 @@
       {
         "id": "air-quality",
         "state": "on",
-        "evidence": "Worst of the 5 stations reporting inside the corporation: Silk Board, AQI 108, moderate, at 06:45."
+        "evidence": "Worst of the 6 stations reporting inside the corporation: Silk Board, AQI 109, moderate, at 11:45."
       }
     ]
   },
@@ -1113,7 +1113,7 @@
     ]
   },
   "air": {
-    "as_of": "11 Dec 2026, 06:45 IST",
+    "as_of": "11 Dec 2026, 11:45 IST",
     "source": "Mugilu, via the OAQ broker; station readings of 17:45 IST on 10 Dec 2026 on CPCB and Airnet",
     "roster": "the seven stations inside the corporation boundary, from data/bscc-boundary.geojson, kept by tools/inside_boundary.py",
     "stations": [
@@ -1122,10 +1122,10 @@
         "net": "CPCB",
         "lat": 12.917348,
         "lon": 77.622813,
-        "aqi": 108,
+        "aqi": 109,
         "band": "moderate",
-        "pm25": 60,
-        "pm10": 99
+        "pm25": 32,
+        "pm10": 116
       },
       {
         "name": "Jayanagar 5th Block",
@@ -1134,38 +1134,48 @@
         "lon": 77.584908,
         "aqi": 100,
         "band": "satisfactory",
-        "pm25": 80,
-        "pm10": 109
+        "pm25": 31,
+        "pm10": 89
       },
       {
         "name": "AECS C Block Begur",
         "net": "Airnet",
         "lat": 12.873089,
         "lon": 77.634085,
-        "aqi": 79,
+        "aqi": 78,
         "band": "satisfactory",
-        "pm25": 51.117,
-        "pm10": 73.978
+        "pm25": 26.821,
+        "pm10": 51.278
       },
       {
         "name": "BTM Layout",
         "net": "CPCB",
         "lat": 12.9135218,
         "lon": 77.5950804,
-        "aqi": 77,
+        "aqi": 78,
         "band": "satisfactory",
-        "pm25": 35.65,
-        "pm10": 84.42
+        "pm25": 42.23,
+        "pm10": 59.02
       },
       {
         "name": "JP Nagar 7th phase",
         "net": "Airnet",
         "lat": 12.889933,
         "lon": 77.574451,
-        "aqi": 50,
+        "aqi": 48,
         "band": "good",
-        "pm25": 47.963,
+        "pm25": 16.5,
         "pm10": null
+      },
+      {
+        "name": "Kaikondrahalli",
+        "net": "Airnet",
+        "lat": 12.911006,
+        "lon": 77.683618,
+        "aqi": 33,
+        "band": "good",
+        "pm25": 19.901,
+        "pm10": 24.745
       },
       {
         "name": "JP Nagar 2nd phase",
@@ -1176,27 +1186,17 @@
         "band": "unknown",
         "pm25": null,
         "pm10": null
-      },
-      {
-        "name": "Kaikondrahalli",
-        "net": "Airnet",
-        "lat": 12.911006,
-        "lon": 77.683618,
-        "aqi": null,
-        "band": "not reporting",
-        "pm25": null,
-        "pm10": null
       }
     ],
     "worst": {
       "name": "Silk Board",
-      "aqi": 108,
+      "aqi": 109,
       "band": "moderate"
     },
-    "note": "The 7 stations whose coordinates fall inside the corporation boundary, kept by tools/inside_boundary.py. 5 reported at this read. Silent and given no figure: JP Nagar 2nd phase, Kaikondrahalli.",
+    "note": "The 7 stations whose coordinates fall inside the corporation boundary, kept by tools/inside_boundary.py. 6 reported at this read. Silent and given no figure: JP Nagar 2nd phase.",
     "range": [
-      50,
-      108
+      33,
+      109
     ]
   }
 }
