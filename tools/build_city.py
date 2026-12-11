@@ -556,8 +556,13 @@ function cityPage(c){
     var bars = '', labels = '', tmaxPts = [], tminPts = [];
     order.forEach(function(m, i){
       var cx = LM + slot * i + slot / 2;
-      bars += '<rect x="' + (cx - bw/2).toFixed(1) + '" y="' + yRain(cl.rain[m]).toFixed(1) + '" width="' + bw +
-              '" height="' + (base - yRain(cl.rain[m])).toFixed(1) + '" rx="2" fill="#8ab6d8"/>';
+      // the band runs fourteen slots to close the year, but the rain is one
+      // value per month: no bar for the December at the start or the January at
+      // the end, which would be the same months drawn twice
+      if (i >= 1 && i <= 12){
+        bars += '<rect x="' + (cx - bw/2).toFixed(1) + '" y="' + yRain(cl.rain[m]).toFixed(1) + '" width="' + bw +
+                '" height="' + (base - yRain(cl.rain[m])).toFixed(1) + '" rx="2" fill="#8ab6d8"/>';
+      }
       labels += '<text x="' + cx.toFixed(1) + '" y="' + (base + 16) + '" text-anchor="middle" ' +
                 'font-family="JetBrains Mono, monospace" font-size="11.5" fill="#2b2721">' + months[m] + '</text>';
       tmaxPts.push([cx, yTemp(cl.tmax[m])]);

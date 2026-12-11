@@ -6944,5 +6944,19 @@
       ],
       "min": 1
     }
+  },
+  {
+    "id": "cities-chart-no-repeat-bars",
+    "date": "2026-12-11",
+    "change": "The rain bars are drawn once per month: no bar in the December slot at the left or the January slot at the right, which are the same months drawn a second time to close the year. The band still runs the full fourteen slots, so the curve stays continuous across the join; only the repeated bars are gone",
+    "scope": "cities.html, tools/build_city.py, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": "if (i >= 1 && i <= 12)",
+      "paths": [
+        "cities.html"
+      ],
+      "min": 1
+    }
   }
 ]
