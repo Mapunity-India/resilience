@@ -6930,5 +6930,19 @@
       ],
       "min": 1
     }
+  },
+  {
+    "id": "cities-chart-dec-to-jan",
+    "date": "2026-12-11",
+    "change": "The chart runs from December to the January thirteen months later, fourteen slots, so the seasonal cycle closes on itself instead of being cut at 31 December. On a January to December axis the year boundary falls in the middle of the cool, dry stretch, which breaks the curve at the one place it is least interesting. December and January each appear twice, at both ends, and the band is continuous across the join. Today's line sits in the December slot at index twelve: measured in the render, the line is at 687 pixels and that bar's centre is 687",
+    "scope": "cities.html, tools/build_city.py, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": "var order = [11, 0, 1",
+      "paths": [
+        "cities.html"
+      ],
+      "min": 1
+    }
   }
 ]

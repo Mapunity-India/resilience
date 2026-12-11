@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- cities | built 2026-12-11 08:27 IST -->
+<!-- cities | built 2026-12-11 08:31 IST -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -532,22 +532,30 @@ function cityPage(c){
     function yRain(v){ return base - (v / rainMax) * (base - top); }
     function yTemp(v){ return base - ((v - tLo) / (tHi - tLo)) * (base - top); }
     var LM = 42, RM = 34, PW = W - LM - RM;
-    var slot = PW / 12;
+    // December to the January thirteen months later: the seasonal cycle closes on
+    // itself instead of being cut at 31 December, where the year boundary falls in
+    // the middle of the cool, dry stretch
+    var order = [11, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0];
+    var slot = PW / order.length;
     var bars = '', labels = '', tmaxPts = [], tminPts = [];
-    cl.rain.forEach(function(v, i){
+    order.forEach(function(m, i){
       var cx = LM + slot * i + slot / 2;
-      bars += '<rect x="' + (cx - bw/2).toFixed(1) + '" y="' + yRain(v).toFixed(1) + '" width="' + bw +
-              '" height="' + (base - yRain(v)).toFixed(1) + '" rx="2" fill="#8ab6d8"/>';
+      bars += '<rect x="' + (cx - bw/2).toFixed(1) + '" y="' + yRain(cl.rain[m]).toFixed(1) + '" width="' + bw +
+              '" height="' + (base - yRain(cl.rain[m])).toFixed(1) + '" rx="2" fill="#8ab6d8"/>';
       labels += '<text x="' + cx.toFixed(1) + '" y="' + (base + 16) + '" text-anchor="middle" ' +
-                'font-family="JetBrains Mono, monospace" font-size="11.5" fill="#2b2721">' + months[i] + '</text>';
-      tmaxPts.push([cx, yTemp(cl.tmax[i])]);
-      tminPts.push([cx, yTemp(cl.tmin[i])]);
+                'font-family="JetBrains Mono, monospace" font-size="11.5" fill="#2b2721">' + months[m] + '</text>';
+      tmaxPts.push([cx, yTemp(cl.tmax[m])]);
+      tminPts.push([cx, yTemp(cl.tmin[m])]);
     });
     // today's range, drawn inside December: a thin red line, no label, no padding
     var today = (c.forecast && c.forecast.days && c.forecast.days[0]) || null;
     var todayMark = '';
     if (today && today.tmax != null && today.tmin != null){
-      var tx = LM + slot * 11 + slot / 2;
+      var mNow = (today.d || '').split(' ')[1];
+      var mIdx = months.indexOf(mNow);
+      if (mIdx < 0) mIdx = 11;
+      var slotOf = function(m){ return m === 11 ? 12 : (m === 0 ? 1 : m + 1); };
+      var tx = LM + slot * slotOf(mIdx) + slot / 2;
       var yTop = yTemp(today.tmax), yBot = yTemp(today.tmin);
       var cap = 4;   // half the width of the end strokes
       var red = ' stroke="#b3261e" stroke-width="2" stroke-linecap="butt"';
@@ -562,8 +570,8 @@ function cityPage(c){
     // the band covers the whole year, not the twelve month centres: carry January's
     // value back to the left edge and December's out to the right edge, or the
     // shape reads as 15 Jan to 15 Dec and looks cut off at both ends
-    var edgeHi = [[LM, yTemp(cl.tmax[0])], [LM + PW, yTemp(cl.tmax[11])]];
-    var edgeLo = [[LM, yTemp(cl.tmin[0])], [LM + PW, yTemp(cl.tmin[11])]];
+    var edgeHi = [[LM, yTemp(cl.tmax[order[0]])], [LM + PW, yTemp(cl.tmax[order[order.length - 1]])]];
+    var edgeLo = [[LM, yTemp(cl.tmin[order[0]])], [LM + PW, yTemp(cl.tmin[order[order.length - 1]])]];
     var hiPts = [edgeHi[0]].concat(tmaxPts, [edgeHi[1]]);
     var loPts = [edgeLo[0]].concat(tminPts, [edgeLo[1]]);
     var band = 'M' + hiPts.map(function(p){ return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L') +
