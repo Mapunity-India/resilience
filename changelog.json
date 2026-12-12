@@ -7073,5 +7073,19 @@
       ],
       "min": 1
     }
+  },
+  {
+    "id": "cities-air-20261212-1845",
+    "date": "2026-12-12",
+    "change": "Evening air read, taken by hand after two scheduled runs reported success without committing. Six of seven stations report inside the boundary: 50 at JP Nagar 7th phase to 123 at Jayanagar 5th Block, with Silk Board 110, AECS C Block Begur 90, BTM Layout 84 and Kaikondrahalli 56 back in the feed. Air quality stays on, set by Jayanagar rather than Silk Board for a change",
+    "scope": "cities.html, data/city/bengaluru-south.json, tools/run-log.jsonl, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": "18:45 IST",
+      "paths": [
+        "cities.html"
+      ],
+      "min": 1
+    }
   }
 ]

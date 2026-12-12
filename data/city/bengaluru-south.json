@@ -595,8 +595,8 @@
     "caption": "The corporation outline, and the 28 places that held water in February 2017 and no longer do."
   },
   "status": {
-    "as_of": "12 Dec 2026, 07:36 IST",
-    "source": "IMD Bengaluru district rainfall summary for 11 Dec 2026; KWRIS basin storage of 11 Dec 2026; per-dam figures of 12 Dec 2026 from the Tamil Nadu reservoir portal; forecast from Open-Meteo, 12 Dec 2026; air quality from Mugilu, read 12 Dec 2026, 06:45 IST",
+    "as_of": "12 Dec 2026, 20:33 IST",
+    "source": "IMD Bengaluru district rainfall summary for 11 Dec 2026; KWRIS basin storage of 11 Dec 2026; per-dam figures of 12 Dec 2026 from the Tamil Nadu reservoir portal; forecast from Open-Meteo, 12 Dec 2026; air quality from Mugilu, read 12 Dec 2026, 18:45 IST",
     "triggers": [
       {
         "id": "rainfall",
@@ -616,7 +616,7 @@
       {
         "id": "air-quality",
         "state": "on",
-        "evidence": "Worst of the 6 stations reporting inside the corporation: Silk Board, AQI 109, moderate, at 06:45."
+        "evidence": "Worst of the 6 stations reporting inside the corporation: Jayanagar 5th Block, AQI 123, moderate, at 18:45."
       }
     ]
   },
@@ -1113,68 +1113,68 @@
     ]
   },
   "air": {
-    "as_of": "12 Dec 2026, 06:45 IST",
+    "as_of": "12 Dec 2026, 18:45 IST",
     "source": "Mugilu, via the OAQ broker; station readings of 17:45 IST on 10 Dec 2026 on CPCB and Airnet",
     "roster": "the seven stations inside the corporation boundary, from data/bscc-boundary.geojson, kept by tools/inside_boundary.py",
     "stations": [
-      {
-        "name": "Silk Board",
-        "net": "CPCB",
-        "lat": 12.917348,
-        "lon": 77.622813,
-        "aqi": 109,
-        "band": "moderate",
-        "pm25": 71,
-        "pm10": 138
-      },
       {
         "name": "Jayanagar 5th Block",
         "net": "CPCB",
         "lat": 12.920984,
         "lon": 77.584908,
-        "aqi": 96,
-        "band": "satisfactory",
-        "pm25": 86,
-        "pm10": 100
+        "aqi": 123,
+        "band": "moderate",
+        "pm25": 68,
+        "pm10": 133
       },
       {
-        "name": "BTM Layout",
+        "name": "Silk Board",
         "net": "CPCB",
-        "lat": 12.9135218,
-        "lon": 77.5950804,
-        "aqi": 76,
-        "band": "satisfactory",
-        "pm25": 34.97,
-        "pm10": 92.5
+        "lat": 12.917348,
+        "lon": 77.622813,
+        "aqi": 110,
+        "band": "moderate",
+        "pm25": 67,
+        "pm10": 207
       },
       {
         "name": "AECS C Block Begur",
         "net": "Airnet",
         "lat": 12.873089,
         "lon": 77.634085,
-        "aqi": 75,
+        "aqi": 90,
         "band": "satisfactory",
-        "pm25": 110.485,
-        "pm10": 139.005
+        "pm25": 112.497,
+        "pm10": 253.665
+      },
+      {
+        "name": "BTM Layout",
+        "net": "CPCB",
+        "lat": 12.9135218,
+        "lon": 77.5950804,
+        "aqi": 84,
+        "band": "satisfactory",
+        "pm25": 39.6,
+        "pm10": 85.41
       },
       {
         "name": "Kaikondrahalli",
         "net": "Airnet",
         "lat": 12.911006,
         "lon": 77.683618,
-        "aqi": 45,
-        "band": "good",
-        "pm25": 70.776,
-        "pm10": 77.988
+        "aqi": 56,
+        "band": "satisfactory",
+        "pm25": 46.03,
+        "pm10": 52.556
       },
       {
         "name": "JP Nagar 7th phase",
         "net": "Airnet",
         "lat": 12.889933,
         "lon": 77.574451,
-        "aqi": 41,
+        "aqi": 50,
         "band": "good",
-        "pm25": 42.722,
+        "pm25": 22.177,
         "pm10": null
       },
       {
@@ -1189,14 +1189,14 @@
       }
     ],
     "worst": {
-      "name": "Silk Board",
-      "aqi": 109,
+      "name": "Jayanagar 5th Block",
+      "aqi": 123,
       "band": "moderate"
     },
     "note": "The 7 stations whose coordinates fall inside the corporation boundary, kept by tools/inside_boundary.py. 6 reported at this read. Silent and given no figure: JP Nagar 2nd phase.",
     "range": [
-      41,
-      109
+      50,
+      123
     ]
   }
 }
