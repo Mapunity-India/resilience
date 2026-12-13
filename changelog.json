@@ -7133,5 +7133,19 @@
       ],
       "min": 1
     }
+  },
+  {
+    "id": "cities-header-title-alignment",
+    "date": "2026-12-13",
+    "change": "The title in the header sits one pixel left, so that MAPUNITY, City resilience and South Bengaluru all start on the same column. Measured in the render before the change, the first solid ink of the eyebrow and the standfirst fell on column 150 and the title on 151; the serif C curves away from its box edge, which made the title look indented against the two sans lines above and below it. All three now begin on 150",
+    "scope": "cities.html, tools/build_city.py, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": "margin:2px 0 2px -1px",
+      "paths": [
+        "cities.html"
+      ],
+      "min": 1
+    }
   }
 ]
