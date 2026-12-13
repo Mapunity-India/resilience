@@ -7072,7 +7072,8 @@
         "cities.html"
       ],
       "min": 1
-    }
+    },
+    "superseded_by": "cities-triggers-20261213-0733"
   },
   {
     "id": "cities-air-20261212-1845",
@@ -7082,6 +7083,21 @@
     "check": {
       "type": "contains",
       "pattern": "18:45 IST",
+      "paths": [
+        "cities.html"
+      ],
+      "min": 1
+    },
+    "superseded_by": "cities-triggers-20261213-0733"
+  },
+  {
+    "id": "cities-triggers-20261213-0733",
+    "date": "2026-12-13",
+    "change": "Morning trigger refresh for 13 December: rain 0.0 mm to 12 Dec against 0.4 normal, season 123.2 of 201.8, -39 per cent, off; Cauvery live storage 23.588 of 104.551 TMC, 22.6 per cent, on; forecast 30.6/16.1 C today with no rain over three days; air worst Jayanagar 5th Block 152, range 90 to 152 over the two stations reporting inside the boundary",
+    "scope": "cities.html, data/city/bengaluru-south.json, tools/run-log.jsonl, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": "05:45 IST",
       "paths": [
         "cities.html"
       ],
