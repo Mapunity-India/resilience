@@ -595,8 +595,8 @@
     "caption": "The corporation outline, and the 28 places that held water in February 2017 and no longer do."
   },
   "status": {
-    "as_of": "13 Dec 2026, 07:33 IST",
-    "source": "IMD Bengaluru district rainfall summary for 12 Dec 2026; KWRIS basin storage of 12 Dec 2026; per-dam figures of 12 Dec 2026 from the Tamil Nadu reservoir portal; forecast from Open-Meteo, 13 Dec 2026; air quality from Mugilu, read 13 Dec 2026, 05:45 IST",
+    "as_of": "13 Dec 2026, 12:31 IST",
+    "source": "IMD Bengaluru district rainfall summary for 12 Dec 2026; KWRIS basin storage of 12 Dec 2026; per-dam figures of 12 Dec 2026 from the Tamil Nadu reservoir portal; forecast from Open-Meteo, 13 Dec 2026; air quality from Mugilu, read 13 Dec 2026, 10:45 IST",
     "triggers": [
       {
         "id": "rainfall",
@@ -616,7 +616,7 @@
       {
         "id": "air-quality",
         "state": "on",
-        "evidence": "Worst of the 2 stations reporting inside the corporation: Jayanagar 5th Block, AQI 152, moderate, at 05:45."
+        "evidence": "Worst of the 4 stations reporting inside the corporation: Jayanagar 5th Block, AQI 149, moderate, at 10:45."
       }
     ]
   },
@@ -1113,7 +1113,7 @@
     ]
   },
   "air": {
-    "as_of": "13 Dec 2026, 05:45 IST",
+    "as_of": "13 Dec 2026, 10:45 IST",
     "source": "Mugilu, via the OAQ broker; station readings of 17:45 IST on 10 Dec 2026 on CPCB and Airnet",
     "roster": "the seven stations inside the corporation boundary, from data/bscc-boundary.geojson, kept by tools/inside_boundary.py",
     "stations": [
@@ -1122,36 +1122,46 @@
         "net": "CPCB",
         "lat": 12.920984,
         "lon": 77.584908,
-        "aqi": 152,
+        "aqi": 149,
         "band": "moderate",
-        "pm25": 79,
-        "pm10": 94
-      },
-      {
-        "name": "BTM Layout",
-        "net": "CPCB",
-        "lat": 12.9135218,
-        "lon": 77.5950804,
-        "aqi": 90,
-        "band": "satisfactory",
-        "pm25": 42.08,
-        "pm10": 97.05
-      },
-      {
-        "name": "Silk Board",
-        "net": "CPCB",
-        "lat": 12.917348,
-        "lon": 77.622813,
-        "aqi": null,
-        "band": "not reporting",
-        "pm25": null,
-        "pm10": null
+        "pm25": 82,
+        "pm10": 116
       },
       {
         "name": "AECS C Block Begur",
         "net": "Airnet",
         "lat": 12.873089,
         "lon": 77.634085,
+        "aqi": 108,
+        "band": "moderate",
+        "pm25": 55.299,
+        "pm10": 83.723
+      },
+      {
+        "name": "BTM Layout",
+        "net": "CPCB",
+        "lat": 12.9135218,
+        "lon": 77.5950804,
+        "aqi": 92,
+        "band": "satisfactory",
+        "pm25": 39.82,
+        "pm10": 91.73
+      },
+      {
+        "name": "JP Nagar 7th phase",
+        "net": "Airnet",
+        "lat": 12.889933,
+        "lon": 77.574451,
+        "aqi": 58,
+        "band": "satisfactory",
+        "pm25": 37.878,
+        "pm10": null
+      },
+      {
+        "name": "Silk Board",
+        "net": "CPCB",
+        "lat": 12.917348,
+        "lon": 77.622813,
         "aqi": null,
         "band": "not reporting",
         "pm25": null,
@@ -1168,35 +1178,25 @@
         "pm10": null
       },
       {
-        "name": "JP Nagar 7th phase",
-        "net": "Airnet",
-        "lat": 12.889933,
-        "lon": 77.574451,
-        "aqi": null,
-        "band": "not reporting",
-        "pm25": null,
-        "pm10": null
-      },
-      {
         "name": "JP Nagar 2nd phase",
         "net": "Airnet",
         "lat": 12.91225,
         "lon": 77.58696,
         "aqi": null,
-        "band": "not reporting",
+        "band": "unknown",
         "pm25": null,
         "pm10": null
       }
     ],
     "worst": {
       "name": "Jayanagar 5th Block",
-      "aqi": 152,
+      "aqi": 149,
       "band": "moderate"
     },
-    "note": "The 7 stations whose coordinates fall inside the corporation boundary, kept by tools/inside_boundary.py. 2 reported at this read. Silent and given no figure: Silk Board, AECS C Block Begur, Kaikondrahalli, JP Nagar 7th phase, JP Nagar 2nd phase.",
+    "note": "The 7 stations whose coordinates fall inside the corporation boundary, kept by tools/inside_boundary.py. 4 reported at this read. Silent and given no figure: Silk Board, Kaikondrahalli, JP Nagar 2nd phase.",
     "range": [
-      90,
-      152
+      58,
+      149
     ]
   }
 }

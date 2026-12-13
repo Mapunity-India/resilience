@@ -7102,6 +7102,21 @@
         "cities.html"
       ],
       "min": 1
+    },
+    "superseded_by": "cities-air-20261213-1231"
+  },
+  {
+    "id": "cities-air-20261213-1231",
+    "date": "2026-12-13",
+    "change": "Midday air read for 13 December, daily sources untouched. Four of the seven stations inside the boundary reported at 10:45 IST: Jayanagar 5th Block 149 moderate, AECS C Block Begur 108 moderate, BTM Layout 92, JP Nagar 7th phase 58, so the range moves from the morning's 90 to 152 to 58 to 149 and air quality stays on, set by Jayanagar. JP Nagar 2nd phase came back with no figure; Silk Board and Kaikondrahalli were not in the feed at this read.",
+    "scope": "cities.html, data/city/bengaluru-south.json, tools/run-log.jsonl, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": "10:45 IST",
+      "paths": [
+        "cities.html"
+      ],
+      "min": 1
     }
   }
 ]
