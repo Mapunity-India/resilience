@@ -42,7 +42,8 @@ body{margin:0;background:var(--warm);color:var(--ink);font-family:var(--body);li
  letter-spacing:2.5px !important;text-transform:uppercase !important;font-weight:700 !important;margin:0 0 6px !important}
 .header__title{font-family:var(--display) !important;font-size:40px !important;line-height:1.15 !important;
  font-weight:400 !important;margin:2px 0 2px -1px !important;color:var(--accent) !important;letter-spacing:0 !important}
-.header__sub{font-size:16px !important;line-height:1.55 !important;margin:0 !important}
+.header__sub{font-size:16px !important;line-height:1.55 !important;margin:0 !important;
+ padding-left:2px !important}
 .header__logo{position:absolute !important;right:-10px !important;bottom:9px !important;
  height:109px !important;width:auto !important;margin:0 !important;top:auto !important;flex:none !important}
 

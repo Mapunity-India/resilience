@@ -7147,5 +7147,19 @@
       ],
       "min": 1
     }
+  },
+  {
+    "id": "cities-standfirst-two-pixels",
+    "date": "2026-12-13",
+    "change": "The standfirst South Bengaluru moves two pixels right, so it sits just inside the title's left edge rather than hard against it: the serif C curves away from its box, and a sans line below it reads better set in by a hair. Measured: MAPUNITY and City resilience begin on column 150, South Bengaluru on 152",
+    "scope": "cities.html, tools/build_city.py, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": "padding-left:2px !important",
+      "paths": [
+        "cities.html"
+      ],
+      "min": 1
+    }
   }
 ]
