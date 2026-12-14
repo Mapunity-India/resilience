@@ -595,8 +595,8 @@
     "caption": "The corporation outline, and the 28 places that held water in February 2017 and no longer do."
   },
   "status": {
-    "as_of": "14 Dec 2026, 18:33 IST",
-    "source": "IMD Bengaluru district rainfall summary for 13 Dec 2026; KWRIS basin storage of 13 Dec 2026; per-dam figures of 12 Dec 2026 from the Tamil Nadu reservoir portal; forecast from Open-Meteo, 14 Dec 2026; air quality from Mugilu, read 14 Dec 2026, 16:30 IST",
+    "as_of": "14 Dec 2026, 22:24 IST",
+    "source": "IMD Bengaluru district rainfall summary for 13 Dec 2026; KWRIS basin storage of 13 Dec 2026; per-dam figures of 12 Dec 2026 from the Tamil Nadu reservoir portal; forecast from Open-Meteo, 14 Dec 2026; air quality from Mugilu, read 14 Dec 2026, 20:45 IST",
     "triggers": [
       {
         "id": "rainfall",
@@ -615,8 +615,8 @@
       },
       {
         "id": "air-quality",
-        "state": "off",
-        "evidence": "Worst of the 6 stations reporting inside the corporation: Silk Board, AQI 98, satisfactory, at 16:30."
+        "state": "on",
+        "evidence": "Worst of the 6 stations reporting inside the corporation: Silk Board, AQI 113, moderate, at 20:45."
       }
     ]
   },
@@ -1113,7 +1113,7 @@
     ]
   },
   "air": {
-    "as_of": "14 Dec 2026, 16:30 IST",
+    "as_of": "14 Dec 2026, 20:45 IST",
     "source": "Mugilu, via the OAQ broker; station readings of 17:45 IST on 10 Dec 2026 on CPCB and Airnet",
     "roster": "the seven stations inside the corporation boundary, from data/bscc-boundary.geojson, kept by tools/inside_boundary.py",
     "stations": [
@@ -1122,60 +1122,60 @@
         "net": "CPCB",
         "lat": 12.917348,
         "lon": 77.622813,
-        "aqi": 98,
-        "band": "satisfactory",
-        "pm25": 27,
-        "pm10": 75
+        "aqi": 113,
+        "band": "moderate",
+        "pm25": 60,
+        "pm10": 194
       },
       {
         "name": "Jayanagar 5th Block",
         "net": "CPCB",
         "lat": 12.920984,
         "lon": 77.584908,
-        "aqi": 96,
-        "band": "satisfactory",
-        "pm25": 43,
-        "pm10": 90
-      },
-      {
-        "name": "BTM Layout",
-        "net": "CPCB",
-        "lat": 12.9135218,
-        "lon": 77.5950804,
-        "aqi": 87,
-        "band": "satisfactory",
-        "pm25": 36.71,
-        "pm10": 57.79
+        "aqi": 110,
+        "band": "moderate",
+        "pm25": 68,
+        "pm10": 117
       },
       {
         "name": "AECS C Block Begur",
         "net": "Airnet",
         "lat": 12.873089,
         "lon": 77.634085,
-        "aqi": 74,
+        "aqi": 95,
         "band": "satisfactory",
-        "pm25": 26.845,
-        "pm10": 59.382
+        "pm25": 73.653,
+        "pm10": 163.865
       },
       {
-        "name": "JP Nagar 7th phase",
-        "net": "Airnet",
-        "lat": 12.889933,
-        "lon": 77.574451,
-        "aqi": 46,
-        "band": "good",
-        "pm25": 15.617,
-        "pm10": null
+        "name": "BTM Layout",
+        "net": "CPCB",
+        "lat": 12.9135218,
+        "lon": 77.5950804,
+        "aqi": 84,
+        "band": "satisfactory",
+        "pm25": 34.4,
+        "pm10": 107.41
       },
       {
         "name": "Kaikondrahalli",
         "net": "Airnet",
         "lat": 12.911006,
         "lon": 77.683618,
-        "aqi": 30,
+        "aqi": 69,
+        "band": "satisfactory",
+        "pm25": 41.424,
+        "pm10": 46.772
+      },
+      {
+        "name": "JP Nagar 7th phase",
+        "net": "Airnet",
+        "lat": 12.889933,
+        "lon": 77.574451,
+        "aqi": 45,
         "band": "good",
-        "pm25": 18.007,
-        "pm10": 22.554
+        "pm25": 28.872,
+        "pm10": null
       },
       {
         "name": "JP Nagar 2nd phase",
@@ -1190,13 +1190,13 @@
     ],
     "worst": {
       "name": "Silk Board",
-      "aqi": 98,
-      "band": "satisfactory"
+      "aqi": 113,
+      "band": "moderate"
     },
     "note": "The 7 stations whose coordinates fall inside the corporation boundary, kept by tools/inside_boundary.py. 6 reported at this read. Silent and given no figure: JP Nagar 2nd phase.",
     "range": [
-      30,
-      98
+      45,
+      113
     ]
   }
 }
