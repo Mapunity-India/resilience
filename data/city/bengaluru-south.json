@@ -595,8 +595,8 @@
     "caption": "The corporation outline, and the 28 places that held water in February 2017 and no longer do."
   },
   "status": {
-    "as_of": "14 Dec 2026, 12:37 IST",
-    "source": "IMD Bengaluru district rainfall summary for 13 Dec 2026; KWRIS basin storage of 13 Dec 2026; per-dam figures of 12 Dec 2026 from the Tamil Nadu reservoir portal; forecast from Open-Meteo, 14 Dec 2026; air quality from Mugilu, read 14 Dec 2026, 11:45 IST",
+    "as_of": "14 Dec 2026, 18:33 IST",
+    "source": "IMD Bengaluru district rainfall summary for 13 Dec 2026; KWRIS basin storage of 13 Dec 2026; per-dam figures of 12 Dec 2026 from the Tamil Nadu reservoir portal; forecast from Open-Meteo, 14 Dec 2026; air quality from Mugilu, read 14 Dec 2026, 16:30 IST",
     "triggers": [
       {
         "id": "rainfall",
@@ -615,8 +615,8 @@
       },
       {
         "id": "air-quality",
-        "state": "on",
-        "evidence": "Worst of the 5 stations reporting inside the corporation: Silk Board, AQI 128, moderate, at 11:45."
+        "state": "off",
+        "evidence": "Worst of the 6 stations reporting inside the corporation: Silk Board, AQI 98, satisfactory, at 16:30."
       }
     ]
   },
@@ -1113,7 +1113,7 @@
     ]
   },
   "air": {
-    "as_of": "14 Dec 2026, 11:45 IST",
+    "as_of": "14 Dec 2026, 16:30 IST",
     "source": "Mugilu, via the OAQ broker; station readings of 17:45 IST on 10 Dec 2026 on CPCB and Airnet",
     "roster": "the seven stations inside the corporation boundary, from data/bscc-boundary.geojson, kept by tools/inside_boundary.py",
     "stations": [
@@ -1122,49 +1122,49 @@
         "net": "CPCB",
         "lat": 12.917348,
         "lon": 77.622813,
-        "aqi": 128,
-        "band": "moderate",
-        "pm25": 48,
-        "pm10": 141
+        "aqi": 98,
+        "band": "satisfactory",
+        "pm25": 27,
+        "pm10": 75
       },
       {
         "name": "Jayanagar 5th Block",
         "net": "CPCB",
         "lat": 12.920984,
         "lon": 77.584908,
-        "aqi": 97,
+        "aqi": 96,
         "band": "satisfactory",
-        "pm25": 57,
-        "pm10": 111
+        "pm25": 43,
+        "pm10": 90
       },
       {
         "name": "BTM Layout",
         "net": "CPCB",
         "lat": 12.9135218,
         "lon": 77.5950804,
-        "aqi": 93,
+        "aqi": 87,
         "band": "satisfactory",
-        "pm25": 44.46,
-        "pm10": 62.37
+        "pm25": 36.71,
+        "pm10": 57.79
       },
       {
         "name": "AECS C Block Begur",
         "net": "Airnet",
         "lat": 12.873089,
         "lon": 77.634085,
-        "aqi": 79,
+        "aqi": 74,
         "band": "satisfactory",
-        "pm25": 27.741,
-        "pm10": 48.669
+        "pm25": 26.845,
+        "pm10": 59.382
       },
       {
         "name": "JP Nagar 7th phase",
         "net": "Airnet",
         "lat": 12.889933,
         "lon": 77.574451,
-        "aqi": 54,
-        "band": "satisfactory",
-        "pm25": 22.568,
+        "aqi": 46,
+        "band": "good",
+        "pm25": 15.617,
         "pm10": null
       },
       {
@@ -1172,10 +1172,10 @@
         "net": "Airnet",
         "lat": 12.911006,
         "lon": 77.683618,
-        "aqi": null,
-        "band": "not reporting",
-        "pm25": null,
-        "pm10": null
+        "aqi": 30,
+        "band": "good",
+        "pm25": 18.007,
+        "pm10": 22.554
       },
       {
         "name": "JP Nagar 2nd phase",
@@ -1190,13 +1190,13 @@
     ],
     "worst": {
       "name": "Silk Board",
-      "aqi": 128,
-      "band": "moderate"
+      "aqi": 98,
+      "band": "satisfactory"
     },
-    "note": "The 7 stations whose coordinates fall inside the corporation boundary, kept by tools/inside_boundary.py. 5 reported at this read. Silent and given no figure: Kaikondrahalli, JP Nagar 2nd phase.",
+    "note": "The 7 stations whose coordinates fall inside the corporation boundary, kept by tools/inside_boundary.py. 6 reported at this read. Silent and given no figure: JP Nagar 2nd phase.",
     "range": [
-      54,
-      128
+      30,
+      98
     ]
   }
 }
