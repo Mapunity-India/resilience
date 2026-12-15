@@ -7175,6 +7175,21 @@
         "cities.html"
       ],
       "min": 1
+    },
+    "superseded_by": "cities-triggers-20261215-0735"
+  },
+  {
+    "id": "cities-triggers-20261215-0735",
+    "date": "2026-12-15",
+    "change": "Morning trigger refresh for 15 December. Rain: IMD's district summary dated 14 December gives Bengaluru Urban 0.0 mm in the 24 hours to 14 December against a normal of 0.2 mm, and 123.2 mm for the season from 1 October against 202.9, a departure of -39 per cent, so the rainfall trigger stays off. Reservoirs: KWRIS answered and puts Cauvery live storage at 23.376 of 104.551 TMC, 22.4 per cent, on its 14 December reading, below the 30 per cent threshold and with no rain forecast over the three days shown, so water security stays on; the per-dam figures were not refetched, since the instruction takes them from the Tamil Nadu portal only when KWRIS fails, so the four dams keep their 12 December readings. Heat stays off, out of season, with the forecast maximum at 30.1 C. Air is read by the script at 05:45: three of the seven stations inside the corporation reporting, Silk Board the worst at 115 moderate, so air quality stays on, and AECS C Block Begur, Kaikondrahalli, JP Nagar 7th phase and JP Nagar 2nd phase carry no figure. Forecast from Open-Meteo at 12.97, 77.59: no rain on 15, 16 and 17 December, maxima 30.1, 29.3 and 29.4 C. The fingerprint is the reservoir headline as the page renders it, which the page embeds with the city data.",
+    "scope": "data/city/bengaluru-south.json, cities.html, tools/run-log.jsonl, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": "23.38 of 104.55",
+      "paths": [
+        "cities.html"
+      ],
+      "min": 1
     }
   }
 ]
