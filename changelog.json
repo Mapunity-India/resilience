@@ -7235,6 +7235,21 @@
         "cities.html"
       ],
       "min": 1
+    },
+    "superseded_by": "cities-triggers-20261219-0732"
+  },
+  {
+    "id": "cities-triggers-20261219-0732",
+    "date": "2026-12-19",
+    "change": "Morning trigger refresh for 19 December. Rain: IMD's district summary dated 18 December gives Bengaluru Urban 0.0 mm in the 24 hours to 18 December against a normal of 0.0 mm, and 123.2 mm for the season from 1 October against 203.9, a departure of -40 per cent, so the rainfall trigger stays off. Reservoirs: KWRIS puts Cauvery live storage at 22.728 of 104.551 TMC, 21.7 per cent, on its 19 December reading, below the 30 per cent threshold and with no rain forecast over the three days shown, so water security stays on; the per-dam figures come from the Tamil Nadu portal, dated 19 December: KRS 88.52 ft and 15075 M.Cft, Kabini 48.43 ft and 10463, Harangi 104.79 ft and 3625, Hemavathi 90.34 ft and 17058. Heat stays off, out of season, with the forecast maximum at 28.5 C. Air is read by the script at 05:45: only two of the seven stations inside the corporation reporting, Jayanagar 5th Block the worst at 111 moderate, so air quality stays on, and five stations carry no figure because they are absent from the feed altogether. Forecast from Open-Meteo at 12.97, 77.59: no rain on 19, 20 and 21 December, maxima 28.5, 27.2 and 27.5 C. The fingerprint is the reservoir headline as the page renders it, which the page embeds with the city data.",
+    "scope": "data/city/bengaluru-south.json, cities.html, tools/run-log.jsonl, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": "22.73 of 104.55",
+      "paths": [
+        "cities.html"
+      ],
+      "min": 1
     }
   }
 ]
