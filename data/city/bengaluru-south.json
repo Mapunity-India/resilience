@@ -595,8 +595,8 @@
     "caption": "The corporation outline, and the 28 places that held water in February 2017 and no longer do."
   },
   "status": {
-    "as_of": "20 Dec 2026, 13:09 IST",
-    "source": "IMD Bengaluru district rainfall summary for 19 Dec 2026; KWRIS basin storage of 20 Dec 2026; per-dam figures of 20 Dec 2026 from the Tamil Nadu reservoir portal; forecast from Open-Meteo, 20 Dec 2026; air quality from Mugilu, read 20 Dec 2026, 11:45 IST",
+    "as_of": "20 Dec 2026, 18:33 IST",
+    "source": "IMD Bengaluru district rainfall summary for 19 Dec 2026; KWRIS basin storage of 20 Dec 2026; per-dam figures of 20 Dec 2026 from the Tamil Nadu reservoir portal; forecast from Open-Meteo, 20 Dec 2026; air quality from Mugilu, read 20 Dec 2026, 16:45 IST",
     "triggers": [
       {
         "id": "rainfall",
@@ -616,7 +616,7 @@
       {
         "id": "air-quality",
         "state": "on",
-        "evidence": "Worst of the 6 stations reporting inside the corporation: Jayanagar 5th Block, AQI 123, moderate, at 11:45."
+        "evidence": "Worst of the 6 stations reporting inside the corporation: Jayanagar 5th Block, AQI 133, moderate, at 16:45."
       }
     ]
   },
@@ -1113,7 +1113,7 @@
     ]
   },
   "air": {
-    "as_of": "20 Dec 2026, 11:45 IST",
+    "as_of": "20 Dec 2026, 16:45 IST",
     "source": "Mugilu, via the OAQ broker; station readings of 06:45 IST on 20 Dec 2026 on CPCB and Airnet",
     "roster": "the seven stations inside the corporation boundary, from data/bscc-boundary.geojson, kept by tools/inside_boundary.py",
     "stations": [
@@ -1122,49 +1122,49 @@
         "net": "CPCB",
         "lat": 12.920984,
         "lon": 77.584908,
-        "aqi": 123,
+        "aqi": 133,
         "band": "moderate",
         "pm25": 65,
-        "pm10": 129
+        "pm10": 161
       },
       {
         "name": "Silk Board",
         "net": "CPCB",
         "lat": 12.917348,
         "lon": 77.622813,
-        "aqi": 113,
+        "aqi": 111,
         "band": "moderate",
-        "pm25": 48,
-        "pm10": 103
+        "pm25": 53,
+        "pm10": 110
       },
       {
         "name": "BTM Layout",
         "net": "CPCB",
         "lat": 12.9135218,
         "lon": 77.5950804,
-        "aqi": 92,
+        "aqi": 91,
         "band": "satisfactory",
-        "pm25": 42.34,
-        "pm10": 71.68
+        "pm25": 43.51,
+        "pm10": 78.98
       },
       {
         "name": "AECS C Block Begur",
         "net": "Airnet",
         "lat": 12.873089,
         "lon": 77.634085,
-        "aqi": 87,
+        "aqi": 84,
         "band": "satisfactory",
-        "pm25": 39.934,
-        "pm10": 63.843
+        "pm25": 38.587,
+        "pm10": 65.481
       },
       {
         "name": "JP Nagar 7th phase",
         "net": "Airnet",
         "lat": 12.889933,
         "lon": 77.574451,
-        "aqi": 61,
+        "aqi": 64,
         "band": "satisfactory",
-        "pm25": 33.092,
+        "pm25": 30.957,
         "pm10": null
       },
       {
@@ -1174,8 +1174,8 @@
         "lon": 77.683618,
         "aqi": 50,
         "band": "good",
-        "pm25": 30.175,
-        "pm10": 35.211
+        "pm25": 30.498,
+        "pm10": 35.422
       },
       {
         "name": "JP Nagar 2nd phase",
@@ -1190,13 +1190,13 @@
     ],
     "worst": {
       "name": "Jayanagar 5th Block",
-      "aqi": 123,
+      "aqi": 133,
       "band": "moderate"
     },
     "note": "The 7 stations whose coordinates fall inside the corporation boundary, kept by tools/inside_boundary.py. 6 reported at this read. Silent and given no figure: JP Nagar 2nd phase.",
     "range": [
       50,
-      123
+      133
     ]
   }
 }
