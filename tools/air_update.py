@@ -132,6 +132,18 @@ def main():
         note += ' Silent and given no figure: %s.' % ', '.join(silent)
     city['air']['note'] = note
 
+    # the air card prints this line next to as_of, so its reading time has to
+    # be this read's time and not the time of the read before it
+    if latest:
+        frag = 'station readings of %s on %s' % (t.strftime('%H:%M IST'),
+                                                 t.strftime('%d %b %Y').lstrip('0'))
+        asrc = city['air'].get('source') or ''
+        if re.search(r'station readings of \d{2}:\d{2} IST on \d{1,2} \w{3} \d{4}', asrc):
+            asrc = re.sub(r'station readings of \d{2}:\d{2} IST on \d{1,2} \w{3} \d{4}', frag, asrc)
+        else:
+            asrc = (asrc.rstrip('. ') + '; ' if asrc else '') + frag
+        city['air']['source'] = asrc
+
     on = worst['aqi'] > 100
     for trig in city['status']['triggers']:
         if trig['id'] == 'air-quality':
