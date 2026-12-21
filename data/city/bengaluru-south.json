@@ -595,8 +595,8 @@
     "caption": "The corporation outline, and the 28 places that held water in February 2017 and no longer do."
   },
   "status": {
-    "as_of": "21 Dec 2026, 13:58 IST",
-    "source": "IMD Bengaluru district rainfall summary for 20 Dec 2026; KWRIS basin storage of 20 Dec 2026; per-dam figures of 21 Dec 2026 from the Tamil Nadu reservoir portal; forecast from Open-Meteo, 21 Dec 2026; air quality from Mugilu, read 21 Dec 2026, 12:45 IST",
+    "as_of": "21 Dec 2026, 18:35 IST",
+    "source": "IMD Bengaluru district rainfall summary for 20 Dec 2026; KWRIS basin storage of 20 Dec 2026; per-dam figures of 21 Dec 2026 from the Tamil Nadu reservoir portal; forecast from Open-Meteo, 21 Dec 2026; air quality from Mugilu, read 21 Dec 2026, 16:30 IST",
     "triggers": [
       {
         "id": "rainfall",
@@ -616,7 +616,7 @@
       {
         "id": "air-quality",
         "state": "on",
-        "evidence": "Worst of the 6 stations reporting inside the corporation: Jayanagar 5th Block, AQI 119, moderate, at 12:45."
+        "evidence": "Worst of the 5 stations reporting inside the corporation: Jayanagar 5th Block, AQI 116, moderate, at 16:30."
       }
     ]
   },
@@ -1113,8 +1113,8 @@
     ]
   },
   "air": {
-    "as_of": "21 Dec 2026, 12:45 IST",
-    "source": "Mugilu, via the OAQ broker; station readings of 12:45 IST on 21 Dec 2026 on CPCB and Airnet",
+    "as_of": "21 Dec 2026, 16:30 IST",
+    "source": "Mugilu, via the OAQ broker; station readings of 16:30 IST on 21 Dec 2026 on CPCB and Airnet",
     "roster": "the seven stations inside the corporation boundary, from data/bscc-boundary.geojson, kept by tools/inside_boundary.py",
     "stations": [
       {
@@ -1122,49 +1122,39 @@
         "net": "CPCB",
         "lat": 12.920984,
         "lon": 77.584908,
-        "aqi": 119,
+        "aqi": 116,
         "band": "moderate",
-        "pm25": 65,
-        "pm10": 133
-      },
-      {
-        "name": "Silk Board",
-        "net": "CPCB",
-        "lat": 12.917348,
-        "lon": 77.622813,
-        "aqi": 115,
-        "band": "moderate",
-        "pm25": 48,
-        "pm10": 123
+        "pm25": 52,
+        "pm10": 121
       },
       {
         "name": "BTM Layout",
         "net": "CPCB",
         "lat": 12.9135218,
         "lon": 77.5950804,
-        "aqi": 91,
+        "aqi": 90,
         "band": "satisfactory",
-        "pm25": 47.69,
-        "pm10": 77.42
+        "pm25": 46,
+        "pm10": 83.3
       },
       {
         "name": "AECS C Block Begur",
         "net": "Airnet",
         "lat": 12.873089,
         "lon": 77.634085,
-        "aqi": 89,
+        "aqi": 87,
         "band": "satisfactory",
-        "pm25": 38,
-        "pm10": 64.79
+        "pm25": 38.126,
+        "pm10": 71.348
       },
       {
         "name": "JP Nagar 7th phase",
         "net": "Airnet",
         "lat": 12.889933,
         "lon": 77.574451,
-        "aqi": 77,
+        "aqi": 63,
         "band": "satisfactory",
-        "pm25": 32.438,
+        "pm25": 28.147,
         "pm10": null
       },
       {
@@ -1172,10 +1162,20 @@
         "net": "Airnet",
         "lat": 12.911006,
         "lon": 77.683618,
-        "aqi": 51,
-        "band": "satisfactory",
-        "pm25": 31.102,
-        "pm10": 36.531
+        "aqi": 50,
+        "band": "good",
+        "pm25": 29.978,
+        "pm10": 35.42
+      },
+      {
+        "name": "Silk Board",
+        "net": "CPCB",
+        "lat": 12.917348,
+        "lon": 77.622813,
+        "aqi": null,
+        "band": "not reporting",
+        "pm25": null,
+        "pm10": null
       },
       {
         "name": "JP Nagar 2nd phase",
@@ -1190,13 +1190,13 @@
     ],
     "worst": {
       "name": "Jayanagar 5th Block",
-      "aqi": 119,
+      "aqi": 116,
       "band": "moderate"
     },
-    "note": "The 7 stations whose coordinates fall inside the corporation boundary, kept by tools/inside_boundary.py. 6 reported at this read. Silent and given no figure: JP Nagar 2nd phase.",
+    "note": "The 7 stations whose coordinates fall inside the corporation boundary, kept by tools/inside_boundary.py. 5 reported at this read. Silent and given no figure: Silk Board, JP Nagar 2nd phase.",
     "range": [
-      51,
-      119
+      50,
+      116
     ]
   }
 }
