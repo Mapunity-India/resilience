@@ -164,6 +164,9 @@ def main():
         json.dump(city, fh, indent=2, ensure_ascii=False)
         fh.write('\n')
     subprocess.run([sys.executable, os.path.join(HERE, 'build_city.py')], cwd=ROOT, check=True)
+    # the public payload is built from the same data, in the same breath, so the
+    # API cannot lag the page it describes
+    subprocess.run([sys.executable, os.path.join(HERE, 'build_api.py')], cwd=ROOT, check=True)
     print('written and rebuilt')
 
 

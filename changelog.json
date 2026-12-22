@@ -7296,5 +7296,19 @@
       ],
       "min": 1
     }
+  },
+  {
+    "id": "api-city-payload",
+    "date": "2026-12-22",
+    "change": "A public payload per city at api/city/<slug>.json, built from the same data as the page by tools/build_api.py and rebuilt by the same run, so the two cannot drift. It carries the trigger state with the advisory sentences verbatim at the level in force, the air readings with a stations_reporting count, the reservoirs, the forecast, the climate normals, the events and the plan. _headers allows any origin to read /api/* and keeps no-cache. API.md states the contract, the two timestamps and the limits of the map block. City Latte has been taking copies of cities.html by hand; this replaces that",
+    "scope": "_headers, API.md, api/city/bengaluru-south.json, tools/build_api.py, tools/air_update.py, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": "Access-Control-Allow-Origin: *",
+      "paths": [
+        "_headers"
+      ],
+      "min": 1
+    }
   }
 ]

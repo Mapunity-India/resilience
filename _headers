@@ -9,3 +9,11 @@
 
 /*.json
   Cache-Control: no-cache, must-revalidate
+
+# The public payload. Read-only, non-personal, meant to be fetched by other
+# origins: City Latte draws parts of it on a different domain.
+/api/*
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Cache-Control: no-cache, must-revalidate
+  Content-Type: application/json; charset=utf-8
