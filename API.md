@@ -39,6 +39,7 @@ Do not read `generated_at` as the data's time.
 | key | contents |
 |---|---|
 | `city` | slug, name, authority, area, wards, lat/lon bounds |
+| `advisories` | the whole advisory map: every trigger, every level, officials and public sentences |
 | `status` | `as_of`, `source`, `in_force` (ids), and `triggers` |
 | `air` | range, worst station, `stations_reporting` / `stations_total`, per-station readings |
 | `reservoirs` | basin total and capacity in TMC, percent, the four dams, sources and their dates |
@@ -49,6 +50,31 @@ Do not read `generated_at` as the data's time.
 | `hazards` | hazard register, with the level in force where one is set |
 | `assets` | the infrastructure table |
 | `map` | see below |
+
+**Two ways to reach the words**
+
+`advisories` is the full map, keyed by trigger and level — the same shape the page's
+own renderer reads. Use it if you resolve the level yourself:
+
+```json
+"advisories": {
+  "version": 1,
+  "rules": ["…"],
+  "triggers": {
+    "air-quality": {
+      "label": "Air quality",
+      "levels": {
+        "Moderate": { "officials": ["…"], "public": ["…"] },
+        "Poor": { "…": "…" }
+      }
+    }
+  }
+}
+```
+
+`status.triggers[].advisory` is the same text **already resolved** to the level in
+force, so you do not have to decide which level applies. Both are generated from
+`data/advisories.json` in the same build; neither is ever composed.
 
 **Triggers carry the words**
 

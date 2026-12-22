@@ -70,6 +70,16 @@ def main():
                 "wards": c.get("wards"),
                 "bounds": c.get("bounds"),
             },
+            # the whole advisory map, keyed by trigger and level, exactly as the
+            # page's own renderer reads it. The per-trigger block below carries the
+            # level in force; this carries every level, for renderers that resolve
+            # the level themselves
+            "advisories": {
+                "version": advisories.get("version"),
+                "note": advisories.get("note"),
+                "rules": advisories.get("rules"),
+                "triggers": advisories.get("triggers"),
+            },
             "status": {
                 "as_of": c.get("status", {}).get("as_of"),
                 "source": c.get("status", {}).get("source"),

@@ -7310,5 +7310,19 @@
       ],
       "min": 1
     }
+  },
+  {
+    "id": "api-advisories-map",
+    "date": "2026-12-22",
+    "change": "The payload carries the whole advisory map at the top level, keyed by trigger and level, in the shape the page's own renderer reads. City Latte's renderer expected that map and found only the resolved block under status.triggers, so the recommendations came out empty and it built the map itself as a shim. Both routes now exist: advisories for a renderer that resolves the level, and status.triggers[].advisory already resolved. Additive, so schema_version stays 1",
+    "scope": "api/city/bengaluru-south.json, API.md, tools/build_api.py, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": "\"advisories\"",
+      "paths": [
+        "api/city/bengaluru-south.json"
+      ],
+      "min": 1
+    }
   }
 ]
