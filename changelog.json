@@ -7295,7 +7295,8 @@
         "cities.html"
       ],
       "min": 1
-    }
+    },
+    "superseded_by": "cities-triggers-20261223-0731"
   },
   {
     "id": "api-city-payload",
@@ -7321,6 +7322,20 @@
       "pattern": "\"advisories\"",
       "paths": [
         "api/city/bengaluru-south.json"
+      ],
+      "min": 1
+    }
+  },
+  {
+    "id": "cities-triggers-20261223-0731",
+    "date": "2026-12-23",
+    "change": "Morning trigger refresh for 23 December. Rain: IMD's cum_stats.pdf answered with a document dated 26 November 2026, and a second ask with a cache-busting query string returned a body still dated 8 September 2026, so no current figure was served and the rain readings are held at the 20 December ones: Bengaluru Urban 0.0 mm in the 24 hours to 20 December against a normal of 0.1 mm, and 123.2 mm for the season from 1 October against 204.1, a departure of -40 per cent, so the rainfall trigger stays off and its date is unchanged. Reservoirs: KWRIS puts Cauvery live storage at 22.258 of 104.551 TMC, 21.3 per cent, on its 22 December reading, below the 30 per cent threshold and with no rain forecast over the three days shown, so water security stays on; the per-dam figures come from the Tamil Nadu portal, dated 23 December: KRS 88.35 ft and 14979 M.Cft, Kabini 48.03 ft and 10278, Harangi 102.68 ft and 3476, Hemavathy 90.14 ft and 16946. Heat stays off, out of season, with the forecast maximum at 27.4 C. Air is read by the script at 05:45: one of the seven stations inside the corporation reporting, Jayanagar 5th Block the worst at 142 moderate, so air quality stays on, and six carry no figure because they are absent from this feed altogether. Forecast from Open-Meteo at 12.97, 77.59: no rain on 23, 24 and 25 December, maxima 27.4, 27.3 and 27.8 C. The fingerprint is the reservoir headline as the page renders it, which the page embeds with the city data.",
+    "scope": "data/city/bengaluru-south.json, cities.html, tools/run-log.jsonl, changelog.json",
+    "check": {
+      "type": "contains",
+      "pattern": "22.26 of 104.55",
+      "paths": [
+        "cities.html"
       ],
       "min": 1
     }
