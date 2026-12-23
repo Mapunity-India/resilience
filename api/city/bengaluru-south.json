@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-23T02:02:12+00:00",
+ "generated_at": "2026-12-23T07:09:51+00:00",
  "city": {
   "slug": "bengaluru-south",
   "name": "Bengaluru South",
@@ -164,8 +164,8 @@
   }
  },
  "status": {
-  "as_of": "23 Dec 2026, 07:31 IST",
-  "source": "IMD Bengaluru district rainfall summary for 20 Dec 2026, held; KWRIS basin storage of 22 Dec 2026; per-dam figures of 23 Dec 2026 from the Tamil Nadu reservoir portal; forecast from Open-Meteo, 23 Dec 2026; air quality from Mugilu, read 23 Dec 2026, 05:45 IST",
+  "as_of": "23 Dec 2026, 12:39 IST",
+  "source": "IMD Bengaluru district rainfall summary for 20 Dec 2026, held; KWRIS basin storage of 22 Dec 2026; per-dam figures of 23 Dec 2026 from the Tamil Nadu reservoir portal; forecast from Open-Meteo, 23 Dec 2026; air quality from Mugilu, read 23 Dec 2026, 11:45 IST",
   "in_force": [
    "water-security",
    "air-quality"
@@ -236,7 +236,7 @@
     "label": "Air quality",
     "state": "on",
     "level": "Moderate",
-    "evidence": "Worst of the 1 stations reporting inside the corporation: Jayanagar 5th Block, AQI 142, moderate, at 05:45.",
+    "evidence": "Worst of the 5 stations reporting inside the corporation: Jayanagar 5th Block, AQI 107, moderate, at 11:45.",
     "advisory": {
      "officials": [
       "Sprinkle the arterial roads and the junctions where dust collects.",
@@ -253,59 +253,59 @@
   ]
  },
  "air": {
-  "as_of": "23 Dec 2026, 05:45 IST",
+  "as_of": "23 Dec 2026, 11:45 IST",
   "range": [
-   142,
-   142
+   50,
+   107
   ],
   "worst": {
    "name": "Jayanagar 5th Block",
-   "aqi": 142,
+   "aqi": 107,
    "band": "moderate"
   },
-  "stations_reporting": 1,
+  "stations_reporting": 5,
   "stations_total": 7,
-  "note": "The 7 stations whose coordinates fall inside the corporation boundary, kept by tools/inside_boundary.py. 1 reported at this read. Silent and given no figure: AECS C Block Begur, JP Nagar 7th phase, Silk Board, Kaikondrahalli, BTM Layout, JP Nagar 2nd phase.",
-  "source": "Mugilu, via the OAQ broker; station readings of 05:45 IST on 23 Dec 2026 on CPCB and Airnet",
+  "note": "The 7 stations whose coordinates fall inside the corporation boundary, kept by tools/inside_boundary.py. 5 reported at this read. Silent and given no figure: BTM Layout, JP Nagar 2nd phase.",
+  "source": "Mugilu, via the OAQ broker; station readings of 11:45 IST on 23 Dec 2026 on CPCB and Airnet",
   "stations": [
    {
     "name": "Jayanagar 5th Block",
     "net": "CPCB",
     "lat": 12.920984,
     "lon": 77.584908,
-    "aqi": 142,
+    "aqi": 107,
     "band": "moderate",
-    "pm25": 95,
-    "pm10": 96
-   },
-   {
-    "name": "AECS C Block Begur",
-    "net": "Airnet",
-    "lat": 12.873089,
-    "lon": 77.634085,
-    "aqi": null,
-    "band": "not reporting",
     "pm25": null,
-    "pm10": null
-   },
-   {
-    "name": "JP Nagar 7th phase",
-    "net": "Airnet",
-    "lat": 12.889933,
-    "lon": 77.574451,
-    "aqi": null,
-    "band": "not reporting",
-    "pm25": null,
-    "pm10": null
+    "pm10": 125
    },
    {
     "name": "Silk Board",
     "net": "CPCB",
     "lat": 12.917348,
     "lon": 77.622813,
-    "aqi": null,
-    "band": "not reporting",
-    "pm25": null,
+    "aqi": 102,
+    "band": "moderate",
+    "pm25": 45,
+    "pm10": 103
+   },
+   {
+    "name": "AECS C Block Begur",
+    "net": "Airnet",
+    "lat": 12.873089,
+    "lon": 77.634085,
+    "aqi": 64,
+    "band": "satisfactory",
+    "pm25": 38.961,
+    "pm10": 62.281
+   },
+   {
+    "name": "JP Nagar 7th phase",
+    "net": "Airnet",
+    "lat": 12.889933,
+    "lon": 77.574451,
+    "aqi": 55,
+    "band": "satisfactory",
+    "pm25": 33.08,
     "pm10": null
    },
    {
@@ -313,10 +313,10 @@
     "net": "Airnet",
     "lat": 12.911006,
     "lon": 77.683618,
-    "aqi": null,
-    "band": "not reporting",
-    "pm25": null,
-    "pm10": null
+    "aqi": 50,
+    "band": "good",
+    "pm25": 30.265,
+    "pm10": 35.156
    },
    {
     "name": "BTM Layout",
@@ -334,7 +334,7 @@
     "lat": 12.91225,
     "lon": 77.58696,
     "aqi": null,
-    "band": "not reporting",
+    "band": "unknown",
     "pm25": null,
     "pm10": null
    }
