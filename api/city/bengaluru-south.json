@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-23T19:28:17+00:00",
+ "generated_at": "2026-12-24T02:02:53+00:00",
  "city": {
   "slug": "bengaluru-south",
   "name": "Bengaluru South",
@@ -164,8 +164,8 @@
   }
  },
  "status": {
-  "as_of": "24 Dec 2026, 00:58 IST",
-  "source": "IMD Bengaluru district rainfall summary for 20 Dec 2026, held; KWRIS basin storage of 22 Dec 2026; per-dam figures of 23 Dec 2026 from the Tamil Nadu reservoir portal; forecast from Open-Meteo, 23 Dec 2026; air quality from Mugilu, read 23 Dec 2026, 23:45 IST",
+  "as_of": "24 Dec 2026, 07:31 IST",
+  "source": "IMD Bengaluru district rainfall summary for 20 Dec 2026, held; KWRIS basin storage of 23 Dec 2026; per-dam figures of 24 Dec 2026 from the Tamil Nadu reservoir portal; forecast from Open-Meteo, 24 Dec 2026; air quality from Mugilu, read 24 Dec 2026, 05:45 IST",
   "in_force": [
    "water-security",
    "air-quality"
@@ -195,7 +195,7 @@
     "label": "Heat",
     "state": "off",
     "level": "Heat wave",
-    "evidence": "Out of season: the heat window closed on 31 May. The forecast maximum today is 27.4 C.",
+    "evidence": "Out of season: the heat window closed on 31 May. The forecast maximum today is 27.0 C.",
     "advisory": {
      "officials": [
       "Open the water kiosks.",
@@ -215,7 +215,7 @@
     "label": "Water security",
     "state": "on",
     "level": "Below normal",
-    "evidence": "Cauvery live storage 22.26 of 104.55 TMC, 21.3 per cent, on the 22 Dec basin reading from KWRIS. Below the 30 per cent threshold, with no rain forecast over the three days shown. The four dams' readings are of 23 Dec, from the Tamil Nadu reservoir portal.",
+    "evidence": "Cauvery live storage 22.18 of 104.55 TMC, 21.2 per cent, on the 23 Dec basin reading from KWRIS. Below the 30 per cent threshold, with no rain forecast over the three days shown. The four dams' readings are of 24 Dec, from the Tamil Nadu reservoir portal.",
     "advisory": {
      "officials": [
       "Enable treated water for streets, parks, carwash",
@@ -236,7 +236,7 @@
     "label": "Air quality",
     "state": "on",
     "level": "Moderate",
-    "evidence": "Worst of the 5 stations reporting inside the corporation: Jayanagar 5th Block, AQI 147, moderate, at 23:45.",
+    "evidence": "Worst of the 2 stations reporting inside the corporation: Jayanagar 5th Block, AQI 136, moderate, at 05:45.",
     "advisory": {
      "officials": [
       "Sprinkle the arterial roads and the junctions where dust collects.",
@@ -253,69 +253,69 @@
   ]
  },
  "air": {
-  "as_of": "23 Dec 2026, 23:45 IST",
+  "as_of": "24 Dec 2026, 05:45 IST",
   "range": [
-   79,
-   147
+   113,
+   136
   ],
   "worst": {
    "name": "Jayanagar 5th Block",
-   "aqi": 147,
+   "aqi": 136,
    "band": "moderate"
   },
-  "stations_reporting": 5,
+  "stations_reporting": 2,
   "stations_total": 7,
-  "note": "The 7 stations whose coordinates fall inside the corporation boundary, kept by tools/inside_boundary.py. 5 reported at this read. Silent and given no figure: BTM Layout, JP Nagar 2nd phase.",
-  "source": "Mugilu, via the OAQ broker; station readings of 23:45 IST on 23 Dec 2026 on CPCB and Airnet",
+  "note": "The 7 stations whose coordinates fall inside the corporation boundary, kept by tools/inside_boundary.py. 2 reported at this read. Silent and given no figure: AECS C Block Begur, Kaikondrahalli, JP Nagar 7th phase, BTM Layout, JP Nagar 2nd phase.",
+  "source": "Mugilu, via the OAQ broker; station readings of 05:45 IST on 24 Dec 2026 on CPCB and Airnet",
   "stations": [
    {
     "name": "Jayanagar 5th Block",
     "net": "CPCB",
     "lat": 12.920984,
     "lon": 77.584908,
-    "aqi": 147,
+    "aqi": 136,
     "band": "moderate",
-    "pm25": 79,
-    "pm10": 107
+    "pm25": 84,
+    "pm10": 96
    },
    {
     "name": "Silk Board",
     "net": "CPCB",
     "lat": 12.917348,
     "lon": 77.622813,
-    "aqi": 112,
+    "aqi": 113,
     "band": "moderate",
-    "pm25": null,
-    "pm10": 118
+    "pm25": 42,
+    "pm10": 106
    },
    {
     "name": "AECS C Block Begur",
     "net": "Airnet",
     "lat": 12.873089,
     "lon": 77.634085,
-    "aqi": 104,
-    "band": "moderate",
-    "pm25": 61.964,
-    "pm10": 88.549
+    "aqi": null,
+    "band": "not reporting",
+    "pm25": null,
+    "pm10": null
    },
    {
     "name": "Kaikondrahalli",
     "net": "Airnet",
     "lat": 12.911006,
     "lon": 77.683618,
-    "aqi": 97,
-    "band": "satisfactory",
-    "pm25": 58.324,
-    "pm10": 65.214
+    "aqi": null,
+    "band": "not reporting",
+    "pm25": null,
+    "pm10": null
    },
    {
     "name": "JP Nagar 7th phase",
     "net": "Airnet",
     "lat": 12.889933,
     "lon": 77.574451,
-    "aqi": 79,
-    "band": "satisfactory",
-    "pm25": 47.571,
+    "aqi": null,
+    "band": "not reporting",
+    "pm25": null,
     "pm10": null
    },
    {
@@ -334,7 +334,7 @@
     "lat": 12.91225,
     "lon": 77.58696,
     "aqi": null,
-    "band": "unknown",
+    "band": "not reporting",
     "pm25": null,
     "pm10": null
    }
@@ -342,78 +342,78 @@
  },
  "reservoirs": {
   "basin": "Cauvery",
-  "as_of": "22 Dec 2026",
-  "live_tmc": 22.258,
+  "as_of": "23 Dec 2026",
+  "live_tmc": 22.182,
   "capacity_tmc": 104.551,
-  "percent": 21.3,
+  "percent": 21.2,
   "dams": [
    {
     "name": "KRS",
-    "inflow": 446,
-    "outflow": 697,
-    "level_ft": 88.35,
+    "inflow": 444,
+    "outflow": 695,
+    "level_ft": 88.3,
     "full_ft": 124.8,
-    "as_of": "23 Dec 2026",
-    "storage_tmc": 14.979,
-    "storage_mcft": 14979
+    "as_of": "24 Dec 2026",
+    "storage_tmc": 14.95,
+    "storage_mcft": 14950
    },
    {
     "name": "Kabini",
-    "inflow": 114,
+    "inflow": 125,
     "outflow": 700,
-    "level_ft": 48.03,
+    "level_ft": 47.91,
     "full_ft": 65.0,
-    "as_of": "23 Dec 2026",
-    "storage_tmc": 10.278,
-    "storage_mcft": 10278
+    "as_of": "24 Dec 2026",
+    "storage_tmc": 10.223,
+    "storage_mcft": 10223
    },
    {
     "name": "Harangi",
-    "inflow": 84,
-    "outflow": 350,
-    "level_ft": 102.68,
+    "inflow": 154,
+    "outflow": 100,
+    "level_ft": 102.71,
     "full_ft": 129.0,
-    "as_of": "23 Dec 2026",
-    "storage_tmc": 3.476,
-    "storage_mcft": 3476
+    "as_of": "24 Dec 2026",
+    "storage_tmc": 3.477,
+    "storage_mcft": 3477
    },
    {
     "name": "Hemavathi",
-    "inflow": 29,
+    "inflow": 30,
     "outflow": 300,
-    "level_ft": 90.14,
+    "level_ft": 90.09,
     "full_ft": 117.0,
-    "as_of": "23 Dec 2026",
-    "storage_tmc": 16.946,
-    "storage_mcft": 16946
+    "as_of": "24 Dec 2026",
+    "storage_tmc": 16.917,
+    "storage_mcft": 16917
    }
   ],
-  "note": "The basin figure is live storage. It is refreshed from KWRIS on 22 Dec 2026. The four dams' readings are of 23 Dec 2026, from the Tamil Nadu reservoir portal.",
+  "note": "The basin figure is live storage. It is refreshed from KWRIS on 23 Dec 2026. The four dams' readings are of 24 Dec 2026, from the Tamil Nadu reservoir portal.",
   "source_basin": "KWRIS, Water Resources Department",
   "source_dams": "Tamil Nadu reservoir portal",
-  "dams_as_of": "23 Dec 2026"
+  "dams_as_of": "24 Dec 2026"
  },
  "forecast": {
   "source": "Open-Meteo model",
-  "as_of": "23 Dec 2026",
+  "as_of": "24 Dec 2026",
   "days": [
-   {
-    "d": "23 Dec",
-    "rain": 0.0,
-    "tmax": 27.4,
-    "tmin": 16.3
-   },
    {
     "d": "24 Dec",
     "rain": 0.0,
-    "tmax": 27.3,
-    "tmin": 15.1
+    "tmax": 27.0,
+    "tmin": 15.6
    },
    {
     "d": "25 Dec",
     "rain": 0.0,
-    "tmax": 27.8,
-    "tmin": 15.8
+    "tmax": 29.4,
+    "tmin": 16.4
+   },
+   {
+    "d": "26 Dec",
+    "rain": 0.0,
+    "tmax": 29.2,
+    "tmin": 16.9
    }
   ]
  },
