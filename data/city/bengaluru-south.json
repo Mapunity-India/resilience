@@ -595,8 +595,8 @@
     "caption": "The corporation outline, and the 28 places that held water in February 2017 and no longer do."
   },
   "status": {
-    "as_of": "25 Dec 2026, 12:30 IST",
-    "source": "IMD Bengaluru district rainfall summary for 20 Dec 2026, held; KWRIS basin storage of 24 Dec 2026; per-dam figures of 25 Dec 2026 from the Tamil Nadu reservoir portal; forecast from Open-Meteo, 25 Dec 2026; air quality from Mugilu, read 25 Dec 2026, 10:45 IST",
+    "as_of": "25 Dec 2026, 14:08 IST",
+    "source": "IMD Bengaluru district rainfall summary for 20 Dec 2026, held; KWRIS basin storage of 24 Dec 2026; per-dam figures of 25 Dec 2026 from the Tamil Nadu reservoir portal; forecast from Open-Meteo, 25 Dec 2026; air quality from Mugilu, read 25 Dec 2026, 12:30 IST",
     "triggers": [
       {
         "id": "rainfall",
@@ -616,7 +616,7 @@
       {
         "id": "air-quality",
         "state": "on",
-        "evidence": "Worst of the 2 stations reporting inside the corporation: Jayanagar 5th Block, AQI 101, moderate, at 10:45."
+        "evidence": "Worst of the 2 stations reporting inside the corporation: Jayanagar 5th Block, AQI 101, moderate, at 12:30."
       }
     ]
   },
@@ -1113,8 +1113,8 @@
     ]
   },
   "air": {
-    "as_of": "25 Dec 2026, 10:45 IST",
-    "source": "Mugilu, via the OAQ broker; station readings of 10:45 IST on 25 Dec 2026 on CPCB and Airnet",
+    "as_of": "25 Dec 2026, 12:30 IST",
+    "source": "Mugilu, via the OAQ broker; station readings of 12:30 IST on 25 Dec 2026 on CPCB and Airnet",
     "roster": "the seven stations inside the corporation boundary, from data/bscc-boundary.geojson, kept by tools/inside_boundary.py",
     "stations": [
       {
@@ -1124,8 +1124,8 @@
         "lon": 77.584908,
         "aqi": 101,
         "band": "moderate",
-        "pm25": null,
-        "pm10": 104
+        "pm25": 75,
+        "pm10": 111
       },
       {
         "name": "Silk Board",
@@ -1134,8 +1134,8 @@
         "lon": 77.622813,
         "aqi": 99,
         "band": "satisfactory",
-        "pm25": 48,
-        "pm10": 91
+        "pm25": 60,
+        "pm10": 110
       },
       {
         "name": "AECS C Block Begur",
