@@ -595,8 +595,8 @@
     "caption": "The corporation outline, and the 28 places that held water in February 2017 and no longer do."
   },
   "status": {
-    "as_of": "24 Dec 2026, 18:39 IST",
-    "source": "IMD Bengaluru district rainfall summary for 20 Dec 2026, held; KWRIS basin storage of 23 Dec 2026; per-dam figures of 24 Dec 2026 from the Tamil Nadu reservoir portal; forecast from Open-Meteo, 24 Dec 2026; air quality from Mugilu, read 24 Dec 2026, 17:30 IST",
+    "as_of": "25 Dec 2026, 07:36 IST",
+    "source": "IMD Bengaluru district rainfall summary for 20 Dec 2026, held; KWRIS basin storage of 24 Dec 2026; per-dam figures of 25 Dec 2026 from the Tamil Nadu reservoir portal; forecast from Open-Meteo, 25 Dec 2026; air quality from Mugilu, read 25 Dec 2026, 06:45 IST",
     "triggers": [
       {
         "id": "rainfall",
@@ -606,17 +606,17 @@
       {
         "id": "heat-wave",
         "state": "off",
-        "evidence": "Out of season: the heat window closed on 31 May. The forecast maximum today is 27.0 C."
+        "evidence": "Out of season: the heat window closed on 31 May. The forecast maximum today is 29.3 C."
       },
       {
         "id": "water-security",
         "state": "on",
-        "evidence": "Cauvery live storage 22.18 of 104.55 TMC, 21.2 per cent, on the 23 Dec basin reading from KWRIS. Below the 30 per cent threshold, with no rain forecast over the three days shown. The four dams' readings are of 24 Dec, from the Tamil Nadu reservoir portal."
+        "evidence": "Cauvery live storage 22.11 of 104.55 TMC, 21.1 per cent, on the 24 Dec basin reading from KWRIS. Below the 30 per cent threshold, with no rain forecast over the three days shown. The four dams' readings are of 25 Dec, from the Tamil Nadu reservoir portal."
       },
       {
         "id": "air-quality",
         "state": "on",
-        "evidence": "Worst of the 2 stations reporting inside the corporation: Silk Board, AQI 110, moderate, at 17:30."
+        "evidence": "Worst of the 2 stations reporting inside the corporation: Silk Board, AQI 104, moderate, at 06:45."
       }
     ]
   },
@@ -1037,84 +1037,84 @@
   },
   "reservoirs": {
     "basin": "Cauvery",
-    "as_of": "23 Dec 2026",
-    "live_tmc": 22.182,
+    "as_of": "24 Dec 2026",
+    "live_tmc": 22.106,
     "capacity_tmc": 104.551,
-    "percent": 21.2,
+    "percent": 21.1,
     "dams": [
       {
         "name": "KRS",
-        "inflow": 444,
-        "outflow": 695,
-        "level_ft": 88.3,
+        "inflow": 508,
+        "outflow": 693,
+        "level_ft": 88.26,
         "full_ft": 124.8,
-        "as_of": "24 Dec 2026",
-        "storage_tmc": 14.95,
-        "storage_mcft": 14950
+        "as_of": "25 Dec 2026",
+        "storage_tmc": 14.927,
+        "storage_mcft": 14927
       },
       {
         "name": "Kabini",
-        "inflow": 125,
+        "inflow": 129,
         "outflow": 700,
-        "level_ft": 47.91,
+        "level_ft": 47.79,
         "full_ft": 65.0,
-        "as_of": "24 Dec 2026",
-        "storage_tmc": 10.223,
-        "storage_mcft": 10223
+        "as_of": "25 Dec 2026",
+        "storage_tmc": 10.169,
+        "storage_mcft": 10169
       },
       {
         "name": "Harangi",
-        "inflow": 154,
+        "inflow": 148,
         "outflow": 100,
-        "level_ft": 102.71,
+        "level_ft": 102.73,
         "full_ft": 129.0,
-        "as_of": "24 Dec 2026",
-        "storage_tmc": 3.477,
-        "storage_mcft": 3477
+        "as_of": "25 Dec 2026",
+        "storage_tmc": 3.478,
+        "storage_mcft": 3478
       },
       {
         "name": "Hemavathi",
         "inflow": 30,
         "outflow": 300,
-        "level_ft": 90.09,
+        "level_ft": 90.04,
         "full_ft": 117.0,
-        "as_of": "24 Dec 2026",
-        "storage_tmc": 16.917,
-        "storage_mcft": 16917
+        "as_of": "25 Dec 2026",
+        "storage_tmc": 16.889,
+        "storage_mcft": 16889
       }
     ],
-    "note": "The basin figure is live storage. It is refreshed from KWRIS on 23 Dec 2026. The four dams' readings are of 24 Dec 2026, from the Tamil Nadu reservoir portal.",
+    "note": "The basin figure is live storage. It is refreshed from KWRIS on 24 Dec 2026. The four dams' readings are of 25 Dec 2026, from the Tamil Nadu reservoir portal.",
     "source_basin": "KWRIS, Water Resources Department",
     "source_dams": "Tamil Nadu reservoir portal",
-    "dams_as_of": "24 Dec 2026"
+    "dams_as_of": "25 Dec 2026"
   },
   "forecast": {
     "source": "Open-Meteo model",
-    "as_of": "24 Dec 2026",
+    "as_of": "25 Dec 2026",
     "days": [
-      {
-        "d": "24 Dec",
-        "rain": 0.0,
-        "tmax": 27.0,
-        "tmin": 15.6
-      },
       {
         "d": "25 Dec",
         "rain": 0.0,
-        "tmax": 29.4,
-        "tmin": 16.4
+        "tmax": 29.3,
+        "tmin": 17.3
       },
       {
         "d": "26 Dec",
         "rain": 0.0,
-        "tmax": 29.2,
-        "tmin": 16.9
+        "tmax": 28.7,
+        "tmin": 17.0
+      },
+      {
+        "d": "27 Dec",
+        "rain": 0.0,
+        "tmax": 28.9,
+        "tmin": 16.6
       }
     ]
   },
   "air": {
-    "as_of": "24 Dec 2026, 17:30 IST",
-    "source": "Mugilu, via the OAQ broker; station readings of 17:30 IST on 24 Dec 2026 on CPCB and Airnet",
+    "as_of": "25 Dec 2026, 06:45 IST",
+    "source": "Mugilu, via the OAQ broker; station readings of 06:45 IST on 25 Dec 2026 on CPCB and Airnet",
     "roster": "the seven stations inside the corporation boundary, from data/bscc-boundary.geojson, kept by tools/inside_boundary.py",
     "stations": [
       {
@@ -1122,20 +1122,20 @@
         "net": "CPCB",
         "lat": 12.917348,
         "lon": 77.622813,
-        "aqi": 110,
+        "aqi": 104,
         "band": "moderate",
-        "pm25": 36,
-        "pm10": 91
+        "pm25": 49,
+        "pm10": 86
       },
       {
         "name": "Jayanagar 5th Block",
         "net": "CPCB",
         "lat": 12.920984,
         "lon": 77.584908,
-        "aqi": 109,
+        "aqi": 103,
         "band": "moderate",
-        "pm25": 65,
-        "pm10": 165
+        "pm25": null,
+        "pm10": 76
       },
       {
         "name": "AECS C Block Begur",
@@ -1190,13 +1190,13 @@
     ],
     "worst": {
       "name": "Silk Board",
-      "aqi": 110,
+      "aqi": 104,
       "band": "moderate"
     },
     "note": "The 7 stations whose coordinates fall inside the corporation boundary, kept by tools/inside_boundary.py. 2 reported at this read. Silent and given no figure: AECS C Block Begur, Kaikondrahalli, JP Nagar 7th phase, BTM Layout, JP Nagar 2nd phase.",
     "range": [
-      109,
-      110
+      103,
+      104
     ]
   }
 }
