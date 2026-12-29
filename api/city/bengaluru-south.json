@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T23:12:18+00:00",
+ "generated_at": "2026-12-29T02:05:53+00:00",
  "city": {
   "slug": "bengaluru-south",
   "name": "Bengaluru South",
@@ -164,8 +164,8 @@
   }
  },
  "status": {
-  "as_of": "29 Dec 2026, 04:42 IST",
-  "source": "IMD Bengaluru district rainfall summary for 20 Dec 2026, held; KWRIS basin storage of 27 Dec 2026; per-dam figures of 28 Dec 2026 from the Tamil Nadu reservoir portal; forecast from Open-Meteo, 28 Dec 2026; air quality from Mugilu, read 29 Dec 2026, 03:45 IST",
+  "as_of": "29 Dec 2026, 07:35 IST",
+  "source": "IMD Bengaluru district rainfall summary for 20 Dec 2026, held; KWRIS basin storage of 28 Dec 2026; per-dam figures of 29 Dec 2026 from the Tamil Nadu reservoir portal; forecast from Open-Meteo, 29 Dec 2026; air quality from Mugilu, read 29 Dec 2026, 05:45 IST",
   "in_force": [
    "water-security"
   ],
@@ -194,7 +194,7 @@
     "label": "Heat",
     "state": "off",
     "level": "Heat wave",
-    "evidence": "Out of season: the heat window closed on 31 May. The forecast maximum today is 28.1 C.",
+    "evidence": "Out of season: the heat window closed on 31 May. The forecast maximum today is 29.4 C.",
     "advisory": {
      "officials": [
       "Open the water kiosks.",
@@ -214,7 +214,7 @@
     "label": "Water security",
     "state": "on",
     "level": "Below normal",
-    "evidence": "Cauvery live storage 21.99 of 104.55 TMC, 21.0 per cent, on the 27 Dec basin reading from KWRIS. Below the 30 per cent threshold; the forecast carries 1.6 mm on 30 Dec and none on the two days before. The four dams' readings are of 28 Dec, from the Tamil Nadu reservoir portal.",
+    "evidence": "Cauvery live storage 21.66 of 104.55 TMC, 20.7 per cent, on the 28 Dec basin reading from KWRIS. Below the 30 per cent threshold; the forecast carries 1.8 mm on 30 Dec and 0.4 mm on 29 Dec. The four dams' readings are of 29 Dec, from the Tamil Nadu reservoir portal.",
     "advisory": {
      "officials": [
       "Enable treated water for streets, parks, carwash",
@@ -235,7 +235,7 @@
     "label": "Air quality",
     "state": "off",
     "level": "Moderate",
-    "evidence": "Worst of the 2 stations reporting inside the corporation: BTM Layout, AQI 71, satisfactory, at 03:45.",
+    "evidence": "Worst of the 2 stations reporting inside the corporation: BTM Layout, AQI 72, satisfactory, at 05:45.",
     "advisory": {
      "officials": [
       "Sprinkle the arterial roads and the junctions where dust collects.",
@@ -252,40 +252,40 @@
   ]
  },
  "air": {
-  "as_of": "29 Dec 2026, 03:45 IST",
+  "as_of": "29 Dec 2026, 05:45 IST",
   "range": [
-   53,
-   71
+   57,
+   72
   ],
   "worst": {
    "name": "BTM Layout",
-   "aqi": 71,
+   "aqi": 72,
    "band": "satisfactory"
   },
   "stations_reporting": 2,
   "stations_total": 7,
   "note": "The 7 stations whose coordinates fall inside the corporation boundary, kept by tools/inside_boundary.py. 2 reported at this read. Silent and given no figure: Jayanagar 5th Block, AECS C Block Begur, Kaikondrahalli, JP Nagar 7th phase, JP Nagar 2nd phase.",
-  "source": "Mugilu, via the OAQ broker; station readings of 03:45 IST on 29 Dec 2026 on CPCB and Airnet",
+  "source": "Mugilu, via the OAQ broker; station readings of 05:45 IST on 29 Dec 2026 on CPCB and Airnet",
   "stations": [
    {
     "name": "BTM Layout",
     "net": "CPCB",
     "lat": 12.9135218,
     "lon": 77.5950804,
-    "aqi": 71,
+    "aqi": 72,
     "band": "satisfactory",
-    "pm25": 36.07,
-    "pm10": 78.41
+    "pm25": 38.82,
+    "pm10": 68.9
    },
    {
     "name": "Silk Board",
     "net": "CPCB",
     "lat": 12.917348,
     "lon": 77.622813,
-    "aqi": 53,
+    "aqi": 57,
     "band": "satisfactory",
-    "pm25": 31,
-    "pm10": 53
+    "pm25": 25,
+    "pm10": 57
    },
    {
     "name": "Jayanagar 5th Block",
@@ -341,78 +341,78 @@
  },
  "reservoirs": {
   "basin": "Cauvery",
-  "as_of": "27 Dec 2026",
-  "live_tmc": 21.991,
+  "as_of": "28 Dec 2026",
+  "live_tmc": 21.664,
   "capacity_tmc": 104.551,
-  "percent": 21.0,
+  "percent": 20.7,
   "dams": [
    {
     "name": "KRS",
-    "inflow": 505,
-    "outflow": 690,
-    "level_ft": 88.18,
+    "inflow": 501,
+    "outflow": 686,
+    "level_ft": 88.1,
     "full_ft": 124.8,
-    "as_of": "28 Dec 2026",
-    "storage_tmc": 14.882,
-    "storage_mcft": 14882
+    "as_of": "29 Dec 2026",
+    "storage_tmc": 14.836,
+    "storage_mcft": 14836
    },
    {
     "name": "Kabini",
-    "inflow": 110,
-    "outflow": 629,
-    "level_ft": 47.56,
+    "inflow": 133,
+    "outflow": 600,
+    "level_ft": 47.36,
     "full_ft": 65.0,
-    "as_of": "28 Dec 2026",
-    "storage_tmc": 10.065,
-    "storage_mcft": 10065
+    "as_of": "29 Dec 2026",
+    "storage_tmc": 9.975,
+    "storage_mcft": 9975
    },
    {
     "name": "Harangi",
     "inflow": 148,
     "outflow": 100,
-    "level_ft": 102.77,
+    "level_ft": 102.81,
     "full_ft": 129.0,
-    "as_of": "28 Dec 2026",
-    "storage_tmc": 3.48,
-    "storage_mcft": 3480
+    "as_of": "29 Dec 2026",
+    "storage_tmc": 3.482,
+    "storage_mcft": 3482
    },
    {
     "name": "Hemavathi",
-    "inflow": 29,
-    "outflow": 300,
-    "level_ft": 89.94,
+    "inflow": 39,
+    "outflow": 310,
+    "level_ft": 89.84,
     "full_ft": 117.0,
-    "as_of": "28 Dec 2026",
-    "storage_tmc": 16.833,
-    "storage_mcft": 16833
+    "as_of": "29 Dec 2026",
+    "storage_tmc": 16.777,
+    "storage_mcft": 16777
    }
   ],
-  "note": "The basin figure is live storage. It is refreshed from KWRIS on 27 Dec 2026. The four dams' readings are of 28 Dec 2026, from the Tamil Nadu reservoir portal.",
+  "note": "The basin figure is live storage. It is refreshed from KWRIS on 28 Dec 2026. The four dams' readings are of 29 Dec 2026, from the Tamil Nadu reservoir portal.",
   "source_basin": "KWRIS, Water Resources Department",
   "source_dams": "Tamil Nadu reservoir portal",
-  "dams_as_of": "28 Dec 2026"
+  "dams_as_of": "29 Dec 2026"
  },
  "forecast": {
   "source": "Open-Meteo model",
-  "as_of": "28 Dec 2026",
+  "as_of": "29 Dec 2026",
   "days": [
    {
-    "d": "28 Dec",
-    "rain": 0.0,
-    "tmax": 28.1,
-    "tmin": 17.2
-   },
-   {
     "d": "29 Dec",
-    "rain": 0.0,
-    "tmax": 29.5,
-    "tmin": 19.1
+    "rain": 0.4,
+    "tmax": 29.4,
+    "tmin": 18.7
    },
    {
     "d": "30 Dec",
-    "rain": 1.6,
-    "tmax": 28.1,
-    "tmin": 19.8
+    "rain": 1.8,
+    "tmax": 27.6,
+    "tmin": 19.3
+   },
+   {
+    "d": "31 Dec",
+    "rain": 0.0,
+    "tmax": 29.9,
+    "tmin": 19.2
    }
   ]
  },
