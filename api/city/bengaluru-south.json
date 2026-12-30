@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-30T02:09:55+00:00",
+ "generated_at": "2026-12-30T07:03:33+00:00",
  "city": {
   "slug": "bengaluru-south",
   "name": "Bengaluru South",
@@ -164,8 +164,8 @@
   }
  },
  "status": {
-  "as_of": "30 Dec 2026, 07:39 IST",
-  "source": "IMD Bengaluru district rainfall summary for 20 Dec 2026, held; KWRIS basin storage of 29 Dec 2026; per-dam figures of 30 Dec 2026 from the Tamil Nadu reservoir portal; forecast from Open-Meteo, 30 Dec 2026; air quality from Mugilu, read 30 Dec 2026, 06:45 IST",
+  "as_of": "30 Dec 2026, 12:33 IST",
+  "source": "IMD Bengaluru district rainfall summary for 20 Dec 2026, held; KWRIS basin storage of 29 Dec 2026; per-dam figures of 30 Dec 2026 from the Tamil Nadu reservoir portal; forecast from Open-Meteo, 30 Dec 2026; air quality from Mugilu, read 30 Dec 2026, 10:45 IST",
   "in_force": [
    "water-security"
   ],
@@ -235,7 +235,7 @@
     "label": "Air quality",
     "state": "off",
     "level": "Moderate",
-    "evidence": "Worst of the 3 stations reporting inside the corporation: BTM Layout, AQI 64, satisfactory, at 06:45.",
+    "evidence": "Worst of the 3 stations reporting inside the corporation: BTM Layout, AQI 62, satisfactory, at 10:45.",
     "advisory": {
      "officials": [
       "Sprinkle the arterial roads and the junctions where dust collects.",
@@ -252,40 +252,40 @@
   ]
  },
  "air": {
-  "as_of": "30 Dec 2026, 06:45 IST",
+  "as_of": "30 Dec 2026, 10:45 IST",
   "range": [
    34,
-   64
+   62
   ],
   "worst": {
    "name": "BTM Layout",
-   "aqi": 64,
+   "aqi": 62,
    "band": "satisfactory"
   },
   "stations_reporting": 3,
   "stations_total": 7,
   "note": "The 7 stations whose coordinates fall inside the corporation boundary, kept by tools/inside_boundary.py. 3 reported at this read. Silent and given no figure: AECS C Block Begur, Kaikondrahalli, JP Nagar 7th phase, JP Nagar 2nd phase.",
-  "source": "Mugilu, via the OAQ broker; station readings of 06:45 IST on 30 Dec 2026 on CPCB and Airnet",
+  "source": "Mugilu, via the OAQ broker; station readings of 10:45 IST on 30 Dec 2026 on CPCB and Airnet",
   "stations": [
    {
     "name": "BTM Layout",
     "net": "CPCB",
     "lat": 12.9135218,
     "lon": 77.5950804,
-    "aqi": 64,
+    "aqi": 62,
     "band": "satisfactory",
-    "pm25": 31.23,
-    "pm10": 49.54
+    "pm25": 32.19,
+    "pm10": 55.59
    },
    {
     "name": "Silk Board",
     "net": "CPCB",
     "lat": 12.917348,
     "lon": 77.622813,
-    "aqi": 56,
+    "aqi": 55,
     "band": "satisfactory",
     "pm25": 10,
-    "pm10": 29
+    "pm10": 63
    },
    {
     "name": "Jayanagar 5th Block",
@@ -294,7 +294,7 @@
     "lon": 77.584908,
     "aqi": 34,
     "band": "good",
-    "pm25": 14,
+    "pm25": 18,
     "pm10": null
    },
    {
