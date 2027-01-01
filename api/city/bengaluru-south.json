@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2027-01-01T02:04:32+00:00",
+ "generated_at": "2027-01-01T07:08:57+00:00",
  "city": {
   "slug": "bengaluru-south",
   "name": "Bengaluru South",
@@ -164,8 +164,8 @@
   }
  },
  "status": {
-  "as_of": "1 Jan 2027, 07:33 IST",
-  "source": "IMD Bengaluru district rainfall summary for 20 Dec 2026, held; KWRIS basin storage of 29 Dec 2026; per-dam figures of 1 Jan 2027 from the Tamil Nadu reservoir portal; forecast from Open-Meteo, 1 Jan 2027; air quality from Mugilu, read 1 Jan 2027, 05:30 IST",
+  "as_of": "1 Jan 2027, 12:38 IST",
+  "source": "IMD Bengaluru district rainfall summary for 20 Dec 2026, held; KWRIS basin storage of 29 Dec 2026; per-dam figures of 1 Jan 2027 from the Tamil Nadu reservoir portal; forecast from Open-Meteo, 1 Jan 2027; air quality from Mugilu, read 1 Jan 2027, 11:45 IST",
   "in_force": [
    "water-security"
   ],
@@ -235,7 +235,7 @@
     "label": "Air quality",
     "state": "off",
     "level": "Moderate",
-    "evidence": "Worst of the 3 stations reporting inside the corporation: Silk Board, AQI 76, satisfactory, at 05:30.",
+    "evidence": "Worst of the 3 stations reporting inside the corporation: Silk Board, AQI 79, satisfactory, at 11:45.",
     "advisory": {
      "officials": [
       "Sprinkle the arterial roads and the junctions where dust collects.",
@@ -252,50 +252,50 @@
   ]
  },
  "air": {
-  "as_of": "1 Jan 2027, 05:30 IST",
+  "as_of": "1 Jan 2027, 11:45 IST",
   "range": [
-   64,
-   76
+   68,
+   79
   ],
   "worst": {
    "name": "Silk Board",
-   "aqi": 76,
+   "aqi": 79,
    "band": "satisfactory"
   },
   "stations_reporting": 3,
   "stations_total": 7,
   "note": "The 7 stations whose coordinates fall inside the corporation boundary, kept by tools/inside_boundary.py. 3 reported at this read. Silent and given no figure: AECS C Block Begur, Kaikondrahalli, JP Nagar 7th phase, JP Nagar 2nd phase.",
-  "source": "Mugilu, via the OAQ broker; station readings of 05:30 IST on 1 Jan 2027 on CPCB and Airnet",
+  "source": "Mugilu, via the OAQ broker; station readings of 11:45 IST on 1 Jan 2027 on CPCB and Airnet",
   "stations": [
    {
     "name": "Silk Board",
     "net": "CPCB",
     "lat": 12.917348,
     "lon": 77.622813,
-    "aqi": 76,
+    "aqi": 79,
     "band": "satisfactory",
-    "pm25": 36,
-    "pm10": 62
+    "pm25": 33,
+    "pm10": 99
    },
    {
     "name": "Jayanagar 5th Block",
     "net": "CPCB",
     "lat": 12.920984,
     "lon": 77.584908,
-    "aqi": 65,
+    "aqi": 70,
     "band": "satisfactory",
-    "pm25": null,
-    "pm10": 48
+    "pm25": 37,
+    "pm10": 92
    },
    {
     "name": "BTM Layout",
     "net": "CPCB",
     "lat": 12.9135218,
     "lon": 77.5950804,
-    "aqi": 64,
+    "aqi": 68,
     "band": "satisfactory",
-    "pm25": 33.62,
-    "pm10": 65.42
+    "pm25": 39.54,
+    "pm10": 62.94
    },
    {
     "name": "AECS C Block Begur",
